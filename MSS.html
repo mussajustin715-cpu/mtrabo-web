@@ -1,0 +1,453 @@
+<div class="mss-portal">
+  <header class="mss-top">
+    <div class="mss-brand">
+      <span class="mss-mark">MSS</span>
+      <div>
+        <h1>Owner Support &amp; Issue Desk</h1>
+        <p>Report app issues or send direct messages to the owner</p>
+      </div>
+    </div>
+    <nav class="mss-nav">
+      <button type="button" class="nav-tab active" onclick="switchView('submit')">Submit Report</button>
+      <button type="button" class="nav-tab" onclick="switchView('inbox')">Owner Inbox (<span id="report-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <!-- User View: Submit an issue or message -->
+  <section id="view-submit" class="mss-view active">
+    <div class="mss-card">
+      <h2>Something not working right?</h2>
+      <p class="mss-muted">Select a topic and send details directly to the owner.</p>
+
+      <div class="topic-bar" id="topic-bar">
+        <button type="button" class="topic-pill active" data-topic="App Bug">App Bug</button>
+        <button type="button" class="topic-pill" data-topic="Posts &amp; Media">Posts &amp; Media</button>
+        <button type="button" class="topic-pill" data-topic="Account &amp; Login">Account &amp; Login</button>
+        <button type="button" class="topic-pill" data-topic="Payments &amp; Shop">Payments &amp; Shop</button>
+        <button type="button" class="topic-pill" data-topic="Direct Message">Direct Message</button>
+      </div>
+
+      <form id="issue-form" class="mss-form">
+        <label for="reporter-name">Your Name or User ID</label>
+        <input type="text" id="reporter-name" placeholder="e.g. Mussa Justine or MTR-104" required />
+
+        <label for="screen-area">Affected Screen or Feature</label>
+        <input type="text" id="screen-area" placeholder="e.g. Publish Post, Feed, Profile" />
+
+        <label for="priority-level">Priority</label>
+        <select id="priority-level">
+          <option value="Normal">Normal</option>
+          <option value="High">High</option>
+          <option value="Critical">Critical</option>
+        </select>
+
+        <label for="issue-message">Message / Issue Details</label>
+        <textarea id="issue-message" rows="4" placeholder="Describe what is not working or what you want to tell the owner..." required></textarea>
+
+        <button type="submit" class="btn-primary">Send to Owner</button>
+      </form>
+    </div>
+
+    <div class="mss-card">
+      <h3>Submitted Reports</h3>
+      <div id="user-reports-list"></div>
+    </div>
+  </section>
+
+  <!-- Owner View: Review reports, update status, and reply -->
+  <section id="view-inbox" class="mss-view">
+    <div class="mss-card">
+      <div class="inbox-header">
+        <div>
+          <h2>Owner Inbox</h2>
+          <p class="mss-muted">Review incoming items, update status, and save owner responses.</p>
+        </div>
+        <select id="status-filter" onchange="renderReports()">
+          <option value="ALL">All Statuses</option>
+          <option value="Open">Open</option>
+          <option value="In Review">In Review</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+      </div>
+      <div id="owner-reports-list"></div>
+    </div>
+  </section>
+</div>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  body {
+    margin: 0;
+    padding: 12px;
+    background: #eef1f5;
+    color: #111827;
+  }
+  .mss-portal {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .mss-top {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    margin-bottom: 14px;
+  }
+  .mss-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .mss-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mss-brand h1 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .mss-brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #4b5563;
+  }
+  .mss-nav {
+    display: flex;
+    gap: 8px;
+  }
+  .nav-tab {
+    flex: 1;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 8px;
+    background: #e5e7eb;
+    color: #111827;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .nav-tab.active {
+    background: #0f766e;
+    color: #ffffff;
+  }
+  .mss-view {
+    display: none;
+  }
+  .mss-view.active {
+    display: block;
+  }
+  .mss-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+    margin-bottom: 14px;
+  }
+  .mss-card h2,
+  .mss-card h3 {
+    margin: 0 0 6px;
+  }
+  .mss-muted {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #4b5563;
+  }
+  .topic-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .topic-pill {
+    padding: 7px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    background: #f9fafb;
+    color: #111827;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .topic-pill.active {
+    background: #ccfbf1;
+    border-color: #0f766e;
+    color: #0f766e;
+  }
+  .mss-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mss-form label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .mss-form input,
+  .mss-form select,
+  .mss-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .btn-primary {
+    margin-top: 10px;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .inbox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .inbox-header select {
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+  }
+  .report-box {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f9fafb;
+  }
+  .report-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .status-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .status-Open {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .status-In {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .status-Resolved {
+    background: #d1fae5;
+    color: #065f46;
+  }
+  .report-meta {
+    font-size: 12px;
+    color: #4b5563;
+    margin-bottom: 6px;
+  }
+  .report-text {
+    font-size: 14px;
+    margin-bottom: 8px;
+    white-space: pre-line;
+  }
+  .owner-note {
+    background: #f0fdfa;
+    border-left: 3px solid #0f766e;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .owner-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #d1d5db;
+  }
+  .owner-actions input,
+  .owner-actions select {
+    padding: 7px 9px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .owner-actions input {
+    flex: 1;
+    min-width: 180px;
+  }
+  .btn-save {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = "mss_owner_reports_v1";
+  let activeTopic = "App Bug";
+
+  function getReports() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveReports(items) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }
+
+  function escapeText(value) {
+    const el = document.createElement("div");
+    el.textContent = value || "";
+    return el.innerHTML;
+  }
+
+  function switchView(viewName) {
+    document.querySelectorAll(".nav-tab").forEach((btn, i) => {
+      btn.classList.toggle("active", (i === 0 && viewName === "submit") || (i === 1 && viewName === "inbox"));
+    });
+    document.getElementById("view-submit").classList.toggle("active", viewName === "submit");
+    document.getElementById("view-inbox").classList.toggle("active", viewName === "inbox");
+    renderReports();
+  }
+
+  document.querySelectorAll(".topic-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".topic-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeTopic = pill.dataset.topic;
+    });
+  });
+
+  document.getElementById("issue-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const items = getReports();
+    const entry = {
+      id: "RPT-" + Math.floor(100000 + Math.random() * 900000),
+      topic: activeTopic,
+      sender: document.getElementById("reporter-name").value.trim(),
+      area: document.getElementById("screen-area").value.trim() || "General",
+      priority: document.getElementById("priority-level").value,
+      details: document.getElementById("issue-message").value.trim(),
+      status: "Open",
+      ownerReply: "",
+      createdAt: new Date().toLocaleString()
+    };
+
+    items.unshift(entry);
+    saveReports(items);
+    this.reset();
+    renderReports();
+    alert("Report submitted (" + entry.id + ").");
+  });
+
+  function updateReport(id) {
+    const statusInput = document.getElementById("status-" + id);
+    const replyInput = document.getElementById("reply-" + id);
+    const items = getReports();
+    const record = items.find((item) => item.id === id);
+    if (!record) return;
+
+    record.status = statusInput.value;
+    record.ownerReply = replyInput.value.trim();
+    saveReports(items);
+    renderReports();
+    alert("Updated report " + id + ".");
+  }
+
+  function renderReports() {
+    const items = getReports();
+    document.getElementById("report-count").textContent = items.length;
+
+    const userContainer = document.getElementById("user-reports-list");
+    if (items.length === 0) {
+      userContainer.innerHTML = `<p class="mss-muted">No reports submitted yet.</p>`;
+    } else {
+      userContainer.innerHTML = items
+        .map(
+          (item) => `
+          <div class="report-box">
+            <div class="report-top">
+              <strong>#${escapeText(item.id)} &bull; ${escapeText(item.topic)}</strong>
+              <span class="status-tag status-${escapeText(item.status.split(" ")[0])}">${escapeText(item.status)}</span>
+            </div>
+            <div class="report-meta">From: ${escapeText(item.sender)} | Area: ${escapeText(item.area)} | ${escapeText(item.createdAt)}</div>
+            <div class="report-text">${escapeText(item.details)}</div>
+            ${
+              item.ownerReply
+                ? `<div class="owner-note"><strong>Owner Reply:</strong> ${escapeText(item.ownerReply)}</div>`
+                : ""
+            }
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    const filterValue = document.getElementById("status-filter").value;
+    const filtered = filterValue === "ALL" ? items : items.filter((item) => item.status === filterValue);
+    const ownerContainer = document.getElementById("owner-reports-list");
+
+    if (filtered.length === 0) {
+      ownerContainer.innerHTML = `<p class="mss-muted">No matching reports found.</p>`;
+    } else {
+      ownerContainer.innerHTML = filtered
+        .map(
+          (item) => `
+          <div class="report-box">
+            <div class="report-top">
+              <strong>#${escapeText(item.id)} &bull; ${escapeText(item.topic)} (${escapeText(item.priority)})</strong>
+              <span class="status-tag status-${escapeText(item.status.split(" ")[0])}">${escapeText(item.status)}</span>
+            </div>
+            <div class="report-meta">Sender: <strong>${escapeText(item.sender)}</strong> | Area: ${escapeText(item.area)} | ${escapeText(item.createdAt)}</div>
+            <div class="report-text">${escapeText(item.details)}</div>
+            <div class="owner-actions">
+              <select id="status-${escapeText(item.id)}">
+                <option value="Open" ${item.status === "Open" ? "selected" : ""}>Open</option>
+                <option value="In Review" ${item.status === "In Review" ? "selected" : ""}>In Review</option>
+                <option value="Resolved" ${item.status === "Resolved" ? "selected" : ""}>Resolved</option>
+              </select>
+              <input type="text" id="reply-${escapeText(item.id)}" value="${escapeText(item.ownerReply)}" placeholder="Write owner reply..." />
+              <button type="button" class="btn-save" onclick="updateReport('${escapeText(item.id)}')">Save</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+  }
+
+  renderReports();
+</script>

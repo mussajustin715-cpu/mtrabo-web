@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MTRABO - Payments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(170deg, #131822 0%, #19202e 55%, #121720 100%);
+            color: #f1f5f9;
+            padding: 14px 12px 36px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .pay-wrap {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            height: fit-content;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1e2636;
+            border: 1px solid #303c54;
+            padding: 11px 14px;
+            border-radius: 14px;
+        }
+
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: #283348;
+            border: 1px solid #3b4b68;
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .secure-tag {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+            padding: 4px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #1e2636;
+            border: 1px solid #303c54;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+        }
+
+        .section-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #93c5fd;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            border-bottom: 1px solid #2b364c;
+            font-size: 13.5px;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            padding-top: 10px;
+            font-weight: 800;
+            font-size: 15px;
+            color: #fde047;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .method-btn {
+            background: #253044;
+            border: 1px solid #384763;
+            color: #e2e8f0;
+            border-radius: 11px;
+            padding: 10px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .method-btn.active {
+            background: rgba(37, 99, 235, 0.25);
+            border-color: #3b82f6;
+            color: #ffffff;
+        }
+
+        .form-group {
+            margin-bottom: 11px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            background: #141923;
+            border: 1px solid #2e3b52;
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: #ffffff;
+            font-size: 13.5px;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: #3b82f6;
+        }
+
+        .pay-submit-btn {
+            width: 100%;
+            background: #2563eb;
+            border: none;
+            color: #ffffff;
+            padding: 13px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .pay-submit-btn:active {
+            transform: scale(0.98);
+            background: #1d4ed8;
+        }
+
+        .receipt-box {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 11px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid #10b981;
+            color: #a7f3d0;
+            font-size: 12.5px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="pay-wrap">
+    <div class="top-bar">
+        <div class="top-left">
+            <button type="button" class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
+            <span class="page-title">Payments</span>
+        </div>
+        <span class="secure-tag"><i class="fas fa-lock"></i> CHECKOUT</span>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="card">
+        <div class="section-label">Order Summary</div>
+        <div class="summary-row">
+            <span>Item / Listing</span>
+            <strong id="itemTitle">MTRABO Store Order</strong>
+        </div>
+        <div class="summary-row">
+            <span>Seller</span>
+            <span id="sellerName">mussa justine</span>
+        </div>
+        <div class="summary-row">
+            <span>Amount Due</span>
+            <span id="amountDisplay">Tsh 450,000/=</span>
+        </div>
+    </div>
+
+    <!-- Payment Method & Details -->
+    <div class="card">
+        <div class="section-label">Select Payment Method</div>
+        <div class="method-grid">
+            <button type="button" class="method-btn active" data-method="Mobile Money" onclick="selectMethod(this)">
+                <i class="fas fa-mobile-screen-button"></i>
+                <span>Mobile Money</span>
+            </button>
+            <button type="button" class="method-btn" data-method="Bank Card" onclick="selectMethod(this)">
+                <i class="fas fa-credit-card"></i>
+                <span>Bank Card</span>
+            </button>
+            <button type="button" class="method-btn" data-method="Pay on Delivery" onclick="selectMethod(this)">
+                <i class="fas fa-truck"></i>
+                <span>On Delivery</span>
+            </button>
+        </div>
+
+        <form id="paymentForm" onsubmit="processPayment(event)">
+            <div class="form-group">
+                <label for="payerName">Payer Full Name</label>
+                <input type="text" id="payerName" class="form-input" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="payerPhone" id="paymentDetailLabel">Mobile Money Number</label>
+                <input type="text" id="payerPhone" class="form-input" placeholder="e.g. 0712345678 or card/delivery note" required>
+            </div>
+
+            <div class="form-group">
+                <label for="payAmount">Amount (Tsh)</label>
+                <input type="number" id="payAmount" class="form-input" value="450000" min="100" required oninput="updateAmountDisplay()">
+            </div>
+
+            <button type="submit" class="pay-submit-btn">
+                <i class="fas fa-check-circle"></i>
+                <span>Proceed to Pay</span>
+            </button>
+        </form>
+
+        <div class="receipt-box" id="receiptBox"></div>
+    </div>
+</div>
+
+<script>
+    let selectedMethod = 'Mobile Money';
+
+    function selectMethod(btn) {
+        document.querySelectorAll('.method-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedMethod = btn.getAttribute('data-method');
+
+        const label = document.getElementById('paymentDetailLabel');
+        const input = document.getElementById('payerPhone');
+
+        if (selectedMethod === 'Mobile Money') {
+            label.textContent = 'Mobile Money Number';
+            input.placeholder = 'e.g. 0712345678';
+        } else if (selectedMethod === 'Bank Card') {
+            label.textContent = 'Card Reference / Last 4 Digits';
+            input.placeholder = 'Enter card reference';
+        } else {
+            label.textContent = 'Delivery Phone & Location';
+            input.placeholder = 'e.g. 0712345678 - City / Town';
+        }
+    }
+
+    function updateAmountDisplay() {
+        const raw = Number(document.getElementById('payAmount').value || 0);
+        const formatted = raw.toLocaleString('en-US');
+        document.getElementById('amountDisplay').textContent = `Tsh ${formatted}/=`;
+    }
+
+    function processPayment(event) {
+        event.preventDefault();
+        const name = document.getElementById('payerName').value.trim();
+        const detail = document.getElementById('payerPhone').value.trim();
+        const amount = Number(document.getElementById('payAmount').value || 0).toLocaleString('en-US');
+        const refCode = 'PAY-' + Math.floor(100000 + Math.random() * 900000);
+
+        const receipt = document.getElementById('receiptBox');
+        receipt.style.display = 'block';
+        receipt.innerHTML = `
+            <strong>Payment Request Recorded</strong><br>
+            Reference: <strong>${refCode}</strong><br>
+            Method: <strong>${selectedMethod}</strong><br>
+            Payer: ${name} (${detail})<br>
+            Amount: <strong>Tsh ${amount}/=</strong>
+        `;
+    }
+
+    function goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = '../../home.html';
+        }
+    }
+</script>
+
+</body>
+</html>

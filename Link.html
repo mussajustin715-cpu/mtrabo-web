@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MTRABO - Link Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(170deg, #131822 0%, #19202e 55%, #121720 100%);
+            color: #f1f5f9;
+            padding: 14px 12px 36px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .links-wrap {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            height: fit-content;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1e2636;
+            border: 1px solid #303c54;
+            padding: 11px 14px;
+            border-radius: 14px;
+        }
+
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: #283348;
+            border: 1px solid #3b4b68;
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .verified-badge {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #1e2636;
+            border: 1px solid #303c54;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+        }
+
+        .section-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #93c5fd;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .helper-note {
+            font-size: 12px;
+            color: #cbd5e1;
+            line-height: 1.45;
+            margin-bottom: 12px;
+            background: #151b26;
+            border: 1px solid #2b3850;
+            border-radius: 10px;
+            padding: 9px 11px;
+        }
+
+        .step-box {
+            background: #161d2a;
+            border: 1px solid #2c384f;
+            border-radius: 12px;
+            padding: 11px;
+            margin-bottom: 10px;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .step-num {
+            background: #2563eb;
+            color: #ffffff;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+        }
+
+        .step-row {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 8px;
+        }
+
+        .step-select,
+        .step-input {
+            width: 100%;
+            background: #111620;
+            border: 1px solid #32415c;
+            border-radius: 9px;
+            padding: 9px 10px;
+            color: #ffffff;
+            font-size: 12.5px;
+            outline: none;
+        }
+
+        .step-select:focus,
+        .step-input:focus {
+            border-color: #3b82f6;
+        }
+
+        .step-status {
+            margin-top: 6px;
+            font-size: 11.5px;
+            min-height: 16px;
+            color: #94a3b8;
+        }
+
+        .step-status.ok {
+            color: #6ee7b7;
+        }
+
+        .step-status.err {
+            color: #fca5a5;
+        }
+
+        .save-btn {
+            width: 100%;
+            background: #2563eb;
+            border: none;
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .save-btn:active {
+            transform: scale(0.98);
+            background: #1d4ed8;
+        }
+
+        .saved-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .saved-link-item {
+            background: #151b26;
+            border: 1px solid #2b3850;
+            border-radius: 10px;
+            padding: 9px 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .saved-link-item a {
+            color: #60a5fa;
+            text-decoration: none;
+            word-break: break-all;
+            font-weight: 600;
+        }
+
+        .alert-box {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            line-height: 1.45;
+        }
+
+        .alert-box.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+        }
+
+        .alert-box.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="links-wrap">
+    <div class="top-bar">
+        <div class="top-left">
+            <button type="button" class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
+            <span class="page-title">Link Steps (1 - 5)</span>
+        </div>
+        <span class="verified-badge"><i class="fas fa-shield-check"></i> KNOWN PLATFORMS</span>
+    </div>
+
+    <div class="card">
+        <div class="section-label">
+            <span>5 Link Entry Steps</span>
+            <span>Tanzania & Global</span>
+        </div>
+
+        <div class="helper-note">
+            Fill up to 5 separate links using well-known platforms (WhatsApp, Instagram, Facebook, TikTok, YouTube, X, LinkedIn, Telegram, or recognized .tz / trusted domains). Unknown or suspicious domains are blocked.
+        </div>
+
+        <form id="linksForm" onsubmit="saveFiveLinks(event)">
+            <div id="fiveStepsContainer"></div>
+
+            <button type="submit" class="save-btn">
+                <i class="fas fa-check-circle"></i>
+                <span>Validate & Save 5 Links</span>
+            </button>
+        </form>
+
+        <div class="alert-box" id="resultAlert"></div>
+    </div>
+
+    <div class="card">
+        <div class="section-label">
+            <span>Saved Verified Links</span>
+            <span id="savedCountLabel">0 / 5</span>
+        </div>
+        <div class="saved-list" id="savedLinksList">
+            <div class="helper-note" style="margin-bottom:0;">No verified links saved yet.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ALLOWED_PLATFORMS = {
+        whatsapp: { label: 'WhatsApp', domains: ['wa.me', 'whatsapp.com', 'api.whatsapp.com', 'chat.whatsapp.com'] },
+        instagram: { label: 'Instagram', domains: ['instagram.com', 'www.instagram.com'] },
+        facebook: { label: 'Facebook', domains: ['facebook.com', 'www.facebook.com', 'm.facebook.com', 'fb.watch'] },
+        tiktok: { label: 'TikTok', domains: ['tiktok.com', 'www.tiktok.com', 'vm.tiktok.com'] },
+        youtube: { label: 'YouTube', domains: ['youtube.com', 'www.youtube.com', 'youtu.be'] },
+        x: { label: 'X (Twitter)', domains: ['x.com', 'www.x.com', 'twitter.com', 'www.twitter.com'] },
+        telegram: { label: 'Telegram', domains: ['t.me', 'telegram.me', 'telegram.org'] },
+        linkedin: { label: 'LinkedIn', domains: ['linkedin.com', 'www.linkedin.com'] },
+        tz_trusted: { label: 'Recognized TZ / Official Site', domains: [] }
+    };
+
+    const ALL_KNOWN_DOMAINS = Object.values(ALLOWED_PLATFORMS)
+        .flatMap((p) => p.domains);
+
+    function buildFiveSteps() {
+        const container = document.getElementById('fiveStepsContainer');
+        container.innerHTML = '';
+
+        for (let i = 1; i <= 5; i++) {
+            const box = document.createElement('div');
+            box.className = 'step-box';
+            box.innerHTML = `
+                <div class="step-header">
+                    <span>Link Slot #${i}</span>
+                    <span class="step-num">STEP ${i}</span>
+                </div>
+                <div class="step-row">
+                    <select class="step-select" id="platform_${i}" onchange="validateSingleStep(${i})">
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="tiktok">TikTok</option>
+                        <option value="youtube">YouTube</option>
+                        <option value="x">X (Twitter)</option>
+                        <option value="telegram">Telegram</option>
+                        <option value="linkedin">LinkedIn</option>
+                        <option value="tz_trusted">Recognized .tz / Official</option>
+                    </select>
+                    <input type="url" class="step-input" id="url_${i}" placeholder="https://..." oninput="validateSingleStep(${i})">
+                </div>
+                <div class="step-status" id="status_${i}">Optional link #${i}</div>
+            `;
+            container.appendChild(box);
+        }
+    }
+
+    function normalizeUrl(raw) {
+        const trimmed = raw.trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return 'https://' + trimmed;
+    }
+
+    function isKnownAndSafeUrl(rawUrl, platformKey) {
+        const normalized = normalizeUrl(rawUrl);
+        let parsed;
+        try {
+            parsed = new URL(normalized);
+        } catch (e) {
+            return { valid: false, reason: 'Invalid URL format.' };
+        }
+
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+            return { valid: false, reason: 'Only HTTP/HTTPS links are allowed.' };
+        }
+
+        const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+        if (!host || !host.includes('.')) {
+            return { valid: false, reason: 'Unknown domain.' };
+        }
+
+        const chosen = ALLOWED_PLATFORMS[platformKey];
+        if (platformKey === 'tz_trusted') {
+            const isRecognizedDomain =
+                host.endsWith('.co.tz') ||
+                host.endsWith('.or.tz') ||
+                host.endsWith('.go.tz') ||
+                host.endsWith('.ac.tz') ||
+                ALL_KNOWN_DOMAINS.some((d) => host === d.replace(/^www\./, '') || host.endsWith('.' + d.replace(/^www\./, '')));
+
+            if (!isRecognizedDomain) {
+                return { valid: false, reason: 'Unrecognized site. Use a known platform or verified .tz domain.' };
+            }
+            return { valid: true, url: normalized, label: chosen.label };
+        }
+
+        const allowedList = (chosen && chosen.domains) ? chosen.domains.map((d) => d.replace(/^www\./, '')) : [];
+        const matchesPlatform = allowedList.some((d) => host === d || host.endsWith('.' + d));
+
+        if (!matchesPlatform) {
+            return { valid: false, reason: `Link does not match ${chosen ? chosen.label : 'selected platform'}.` };
+        }
+
+        return { valid: true, url: normalized, label: chosen.label };
+    }
+
+    function validateSingleStep(stepIndex) {
+        const platformKey = document.getElementById(`platform_${stepIndex}`).value;
+        const inputEl = document.getElementById(`url_${stepIndex}`);
+        const statusEl = document.getElementById(`status_${stepIndex}`);
+        const val = inputEl.value.trim();
+
+        if (!val) {
+            statusEl.className = 'step-status';
+            statusEl.textContent = `Optional link #${stepIndex}`;
+            return { empty: true, valid: true };
+        }
+
+        const check = isKnownAndSafeUrl(val, platformKey);
+        if (!check.valid) {
+            statusEl.className = 'step-status err';
+            statusEl.textContent = check.reason;
+            return { empty: false, valid: false, reason: check.reason };
+        }
+
+        statusEl.className = 'step-status ok';
+        statusEl.textContent = `Verified ${check.label} link`;
+        return { empty: false, valid: true, url: check.url, label: check.label, step: stepIndex };
+    }
+
+    function saveFiveLinks(event) {
+        event.preventDefault();
+        const alertBox = document.getElementById('resultAlert');
+        const verifiedItems = [];
+
+        for (let i = 1; i <= 5; i++) {
+            const res = validateSingleStep(i);
+            if (!res.empty && !res.valid) {
+                alertBox.className = 'alert-box error';
+                alertBox.innerHTML = `<strong>Step ${i} Rejected:</strong> ${res.reason}`;
+                return;
+            }
+            if (!res.empty && res.valid) {
+                verifiedItems.push(res);
+            }
+        }
+
+        try {
+            localStorage.setItem('mtrabo_five_links', JSON.stringify(verifiedItems));
+        } catch (e) {
+            // Storage fallback
+        }
+
+        renderSavedLinks(verifiedItems);
+        alertBox.className = 'alert-box success';
+        alertBox.innerHTML = `<strong>Saved Successfully:</strong> ${verifiedItems.length} of 5 link steps verified and saved.`;
+    }
+
+    function renderSavedLinks(items) {
+        const listEl = document.getElementById('savedLinksList');
+        const countLabel = document.getElementById('savedCountLabel');
+        countLabel.textContent = `${items.length} / 5`;
+
+        if (!items || items.length === 0) {
+            listEl.innerHTML = `<div class="helper-note" style="margin-bottom:0;">No verified links saved yet.</div>`;
+            return;
+        }
+
+        listEl.innerHTML = '';
+        items.forEach((item) => {
+            const row = document.createElement('div');
+            row.className = 'saved-link-item';
+            row.innerHTML = `
+                <div>
+                    <strong>Step ${item.step} (${item.label})</strong><br>
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.url}</a>
+                </div>
+                <i class="fas fa-circle-check" style="color:#10b981;"></i>
+            `;
+            listEl.appendChild(row);
+        });
+    }
+
+    function loadExistingLinks() {
+        try {
+            const raw = localStorage.getItem('mtrabo_five_links');
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return;
+
+            parsed.forEach((item) => {
+                if (item.step >= 1 && item.step <= 5) {
+                    const input = document.getElementById(`url_${item.step}`);
+                    if (input && item.url) {
+                        input.value = item.url;
+                        validateSingleStep(item.step);
+                    }
+                }
+            });
+            renderSavedLinks(parsed);
+        } catch (e) {
+            // Storage fallback
+        }
+    }
+
+    function goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = '../../home.html';
+        }
+    }
+
+    buildFiveSteps();
+    loadExistingLinks();
+</script>
+
+</body>
+</html>

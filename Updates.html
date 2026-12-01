@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MTRABO - Updates</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(170deg, #131822 0%, #19202e 55%, #121720 100%);
+            color: #f1f5f9;
+            padding: 14px 12px 36px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .updates-wrap {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            height: fit-content;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1e2636;
+            border: 1px solid #303c54;
+            padding: 11px 14px;
+            border-radius: 14px;
+        }
+
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: #283348;
+            border: 1px solid #3b4b68;
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .lock-pill {
+            background: rgba(59, 130, 246, 0.18);
+            border: 1px solid #60a5fa;
+            color: #93c5fd;
+            padding: 4px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #1e2636;
+            border: 1px solid #303c54;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+        }
+
+        .section-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #93c5fd;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Locked Core System Items (Immutable across updates and users) */
+        .locked-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .locked-item {
+            background: #151b26;
+            border: 1px solid #2b3850;
+            border-radius: 11px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .locked-info strong {
+            display: block;
+            font-size: 13px;
+            color: #ffffff;
+        }
+
+        .locked-info span {
+            font-size: 11.5px;
+            color: #94a3b8;
+        }
+
+        .locked-badge {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+            padding: 3px 8px;
+            border-radius: 7px;
+            font-size: 10.5px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Add / Push Update Form */
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: #141923;
+            border: 1px solid #2e3b52;
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: #ffffff;
+            font-size: 13.5px;
+            outline: none;
+        }
+
+        .form-textarea {
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: #3b82f6;
+        }
+
+        .update-btn {
+            width: 100%;
+            background: #2563eb;
+            border: none;
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 11px;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .update-btn:active {
+            transform: scale(0.98);
+            background: #1d4ed8;
+        }
+
+        /* Dynamic Updates Feed */
+        .updates-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .update-entry {
+            background: #182030;
+            border: 1px solid #2f3c54;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .update-entry-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            gap: 8px;
+        }
+
+        .update-author {
+            font-size: 13px;
+            font-weight: 700;
+            color: #93c5fd;
+        }
+
+        .update-time {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .update-body {
+            font-size: 13px;
+            color: #f1f5f9;
+            line-height: 1.45;
+        }
+    </style>
+</head>
+<body>
+
+<div class="updates-wrap">
+    <div class="top-bar">
+        <div class="top-left">
+            <button type="button" class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
+            <span class="page-title">Updates</span>
+        </div>
+        <span class="lock-pill"><i class="fas fa-shield-halved"></i> PROTECTED CORE</span>
+    </div>
+
+    <!-- Fixed / Protected System Settings (Cannot be overwritten or changed) -->
+    <div class="card">
+        <div class="section-label">
+            <span>Protected System Baseline</span>
+            <span>Immutable</span>
+        </div>
+        <div class="locked-list" id="lockedCoreList"></div>
+    </div>
+
+    <!-- Publish / Apply Update Form -->
+    <div class="card">
+        <div class="section-label">
+            <span>Push New Update</span>
+            <span>User / Account</span>
+        </div>
+        <form id="updateForm" onsubmit="pushUpdate(event)">
+            <div class="form-group">
+                <label for="updaterName">Updater / Account Name</label>
+                <input type="text" id="updaterName" class="form-input" placeholder="e.g. mussa justine or secondary account" required>
+            </div>
+
+            <div class="form-group">
+                <label for="updateNote">Update Details</label>
+                <textarea id="updateNote" class="form-textarea" placeholder="Write update details without altering locked system rules..." required></textarea>
+            </div>
+
+            <button type="submit" class="update-btn">
+                <i class="fas fa-rotate"></i>
+                <span>Apply Update</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- Active Updates List -->
+    <div class="card">
+        <div class="section-label">
+            <span>Recorded Updates</span>
+            <span id="updateCountLabel">1 Item</span>
+        </div>
+        <div class="updates-feed" id="updatesFeed">
+            <div class="update-entry">
+                <div class="update-entry-head">
+                    <span class="update-author">mussa justine</span>
+                    <span class="update-time">Initial Baseline</span>
+                </div>
+                <div class="update-body">Core system parameters are locked and preserved across account updates.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Frozen configuration object: Object.freeze prevents modification of preset properties
+    const LOCKED_CORE_CONFIG = Object.freeze([
+        Object.freeze({ id: 'CORE-01', title: 'Platform Identity', detail: 'MTRABO core structure locked' }),
+        Object.freeze({ id: 'CORE-02', title: 'Preset Rules & Layout', detail: 'Protected against user or account overwrite' }),
+        Object.freeze({ id: 'CORE-03', title: 'Update Isolation', detail: 'New updates append safely without mutating locked items' })
+    ]);
+
+    let totalUpdates = 1;
+
+    function renderLockedCore() {
+        const container = document.getElementById('lockedCoreList');
+        container.innerHTML = '';
+
+        LOCKED_CORE_CONFIG.forEach((item) => {
+            const row = document.createElement('div');
+            row.className = 'locked-item';
+            row.innerHTML = `
+                <div class="locked-info">
+                    <strong>${item.title} (${item.id})</strong>
+                    <span>${item.detail}</span>
+                </div>
+                <span class="locked-badge"><i class="fas fa-lock"></i> LOCKED</span>
+            `;
+            container.appendChild(row);
+        });
+    }
+
+    function pushUpdate(event) {
+        event.preventDefault();
+
+        // Re-assert frozen core state before and after any update
+        renderLockedCore();
+
+        const author = document.getElementById('updaterName').value.trim();
+        const note = document.getElementById('updateNote').value.trim();
+        if (!author || !note) return;
+
+        const feed = document.getElementById('updatesFeed');
+        const now = new Date();
+        const stamp = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        const entry = document.createElement('div');
+        entry.className = 'update-entry';
+        entry.innerHTML = `
+            <div class="update-entry-head">
+                <span class="update-author">${author}</span>
+                <span class="update-time">${stamp}</span>
+            </div>
+            <div class="update-body">${note}</div>
+        `;
+
+        feed.prepend(entry);
+        totalUpdates++;
+        document.getElementById('updateCountLabel').textContent = `${totalUpdates} Items`;
+        document.getElementById('updateForm').reset();
+    }
+
+    function goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = '../../home.html';
+        }
+    }
+
+    renderLockedCore();
+</script>
+
+</body>
+</html>

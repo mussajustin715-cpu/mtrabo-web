@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTRABO - Notifications</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #121212;
+      color: #f4f4f5;
+      margin: 0;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background-color: #27272a;
+      color: #e4e4e7;
+    }
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .notif-card {
+      background-color: #1e1e24;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
+      border-radius: 8px;
+    }
+    .notif-card.unread {
+      background-color: #262632;
+    }
+    .notif-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .notif-time {
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>Notifications</h2>
+    <div class="actions">
+      <button class="btn" id="test-notif-btn">Test Notification</button>
+      <button class="btn secondary" id="clear-notif-btn">Clear All</button>
+    </div>
+  </div>
+
+  <div class="notif-list" id="notif-list"></div>
+
+  <!-- Custom unique sound file for MTRABO -->
+  <audio id="mtrabo-sound" src="/sounds/mtrabo-alert.mp3" preload="auto"></audio>
+
+  <script>
+    const notifListEl = document.getElementById("notif-list");
+    const soundEl = document.getElementById("mtrabo-sound");
+    const testBtn = document.getElementById("test-notif-btn");
+    const clearBtn = document.getElementById("clear-notif-btn");
+
+    // Unique fallback chime if /sounds/mtrabo-alert.mp3 is not found yet
+    function playFallbackChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [587.33, 880]; // D5 -> A5 unique MTRABO chime
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.15, ctx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.12 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.12);
+          osc.stop(ctx.currentTime + idx * 0.12 + 0.26);
+        });
+      } catch (e) {
+        // Audio playback blocked before user interaction
+      }
+    }
+
+    function playMtraboNotificationSound() {
+      if (!soundEl) {
+        playFallbackChime();
+        return;
+      }
+      soundEl.currentTime = 0;
+      soundEl.play().catch(() => {
+        playFallbackChime();
+      });
+    }
+
+    function addMtraboNotification(title, message, playSound = true) {
+      const card = document.createElement("div");
+      card.className = "notif-card unread";
+
+      const now = new Date().toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      card.innerHTML = `
+        <div class="notif-title">${title}</div>
+        <div>${message}</div>
+        <div class="notif-time">Just now · ${now}</div>
+      `;
+
+      notifListEl.prepend(card);
+
+      if (playSound) {
+        playMtraboNotificationSound();
+      }
+    }
+
+    // Initial notification without sound on page load
+    addMtraboNotification(
+      "Welcome to MTRABO",
+      "Your notifications feed is ready.",
+      false
+    );
+
+    // Test button to trigger a new notification with MTRABO's unique sound
+    testBtn.addEventListener("click", () => {
+      addMtraboNotification(
+        "New Follower",
+        "Someone started following you on MTRABO."
+      );
+    });
+
+    // Clear all notifications
+    clearBtn.addEventListener("click", () => {
+      notifListEl.innerHTML = "";
+    });
+
+    // Call this function when a real notification arrives from your backend/API:
+    // addMtraboNotification("Notification Title", "Notification message", true);
+  </script>
+</body>
+</html>

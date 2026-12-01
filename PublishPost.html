@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MTRABO - Public Post View</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Main container proportional to standard mobile social media screens */
+        .post-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            max-height: 850px;
+            background-color: #111;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* Video or Image Background (Remains clearly visible without obstruction) */
+        .media-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .media-wrapper video,
+        .media-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Subtle gradient overlay so text remains readable over video */
+        .gradient-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.55) 0%,
+                rgba(0, 0, 0, 0) 20%,
+                rgba(0, 0, 0, 0) 65%,
+                rgba(0, 0, 0, 0.85) 100%
+            );
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* 1. TOP HEADER: Profile Avatar, Username, and Follow Button */
+        .top-header {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .username {
+            font-weight: 700;
+            font-size: 16px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            cursor: pointer;
+        }
+
+        .follow-btn {
+            background-color: transparent;
+            color: #fff;
+            border: 1.5px solid #fff;
+            padding: 5px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .follow-btn.following {
+            background-color: #28a745;
+            border-color: #28a745;
+            color: #fff;
+        }
+
+        /* 2. RIGHT SIDEBAR: Business Info (Business, Tsh/, Phone, Buy Now, Delivery) */
+        .business-sidebar {
+            position: absolute;
+            right: 12px;
+            bottom: 105px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .biz-item {
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-align: right;
+            min-width: 120px;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .biz-item:active {
+            transform: scale(0.94);
+        }
+
+        .biz-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #ccc;
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        .biz-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .biz-price {
+            border-left: 3px solid #ffc107;
+        }
+        .biz-price .biz-value {
+            color: #ffc107;
+        }
+
+        .biz-buy {
+            background: #ff2e55;
+            border: none;
+            text-align: center;
+        }
+        .biz-buy .biz-value {
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .biz-phone {
+            border-left: 3px solid #25D366;
+        }
+
+        /* 3. PRODUCT CAPTION (Bottom Left) */
+        .post-caption {
+            position: absolute;
+            left: 15px;
+            bottom: 95px;
+            right: 145px;
+            z-index: 10;
+            font-size: 14px;
+            line-height: 1.4;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+        }
+
+        /* 4. BOTTOM ACTION BAR: Like, Comment, Share, Save */
+        .bottom-actions {
+            position: absolute;
+            bottom: 15px;
+            left: 12px;
+            right: 12px;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .action-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .action-count {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 8px 4px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .action-box:active .action-btn {
+            transform: scale(0.92);
+        }
+
+        .action-box.liked .action-btn {
+            background: #ff2e55;
+            border-color: #ff2e55;
+        }
+
+        .action-box.saved .action-btn {
+            background: #ffc107;
+            border-color: #ffc107;
+            color: #000;
+        }
+
+        /* Modals for Comments and Purchase Order */
+        .modal {
+            display: none;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #1c1c1e;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            padding: 20px;
+            z-index: 30;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.8);
+            animation: slideUp 0.25s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .modal input, .modal button.submit-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+        }
+
+        .modal input {
+            background: #2c2c2e;
+            color: #fff;
+        }
+
+        .modal button.submit-btn {
+            background: #ff2e55;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .comment-list {
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .comment-item {
+            padding: 6px 0;
+            border-bottom: 1px solid #2c2c2e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="post-container">
+    <!-- CLEARLY VISIBLE VIDEO OR IMAGE BACKGROUND -->
+    <div class="media-wrapper" id="mediaWrapper">
+        <video id="postVideo" src="https://assets.mixkit.co/videos/preview/mixkit-man-holding-a-smartphone-in-the-street-34563-large.mp4" autoplay loop muted playsinline></video>
+    </div>
+
+    <div class="gradient-overlay"></div>
+
+    <!-- 1. TOP: Profile Avatar, Username, and Follow -->
+    <div class="top-header">
+        <img src="https://ui-avatars.com/api/?name=Mussa+Justine&background=ff2e55&color=fff" alt="Profile" class="avatar" onclick="openProfile()">
+        <span class="username" onclick="openProfile()">mussa justine</span>
+        <button class="follow-btn" id="followBtn" onclick="toggleFollow()">Follow</button>
+    </div>
+
+    <!-- 2. RIGHT SIDEBAR: Business Details -->
+    <div class="business-sidebar">
+        <!-- Business Category -->
+        <div class="biz-item" onclick="showInfo('Business Category: Mobile Phones & Electronics Store')">
+            <span class="biz-label">Business</span>
+            <span class="biz-value">Mobile Store</span>
+        </div>
+
+        <!-- Price (Tsh/) -->
+        <div class="biz-item biz-price" onclick="openBuyModal()">
+            <span class="biz-label">Price (Tsh/)</span>
+            <span class="biz-value">Tsh 450,000/=</span>
+        </div>
+
+        <!-- Phone -->
+        <div class="biz-item biz-phone" onclick="callSeller('+255700000000')">
+            <span class="biz-label">Phone</span>
+            <span class="biz-value"><i class="fas fa-phone-alt"></i> Call Now</span>
+        </div>
+
+        <!-- Buy Now -->
+        <div class="biz-item biz-buy" onclick="openBuyModal()">
+            <span class="biz-value"><i class="fas fa-shopping-bag"></i> Buy Now</span>
+        </div>
+
+        <!-- Delivery -->
+        <div class="biz-item" onclick="showInfo('Delivery Service: Nationwide shipping across all regions, free local delivery!')">
+            <span class="biz-label">Delivery</span>
+            <span class="biz-value"><i class="fas fa-truck"></i> Nationwide</span>
+        </div>
+    </div>
+
+    <!-- Short Product Description (Bottom Left) -->
+    <div class="post-caption">
+        <strong>mussa justine</strong><br>
+        Brand new smartphones available in our store at an affordable price. Place your order now! 🔥📱
+    </div>
+
+    <!-- 3. BOTTOM BAR: Like, Comment, Share, Save -->
+    <div class="bottom-actions">
+        <!-- Like -->
+        <div class="action-box" id="likeBox" onclick="toggleLike()">
+            <span class="action-count" id="likeCount">1K</span>
+            <div class="action-btn">Like</div>
+        </div>
+
+        <!-- Comment -->
+        <div class="action-box" onclick="openCommentModal()">
+            <span class="action-count" id="commentCount">22</span>
+            <div class="action-btn">Comment</div>
+        </div>
+
+        <!-- Share -->
+        <div class="action-box" onclick="sharePost()">
+            <span class="action-count" id="shareCount">34</span>
+            <div class="action-btn">Share</div>
+        </div>
+
+        <!-- Save -->
+        <div class="action-box" id="saveBox" onclick="toggleSave()">
+            <span class="action-count" id="saveCount">7</span>
+            <div class="action-btn">Save</div>
+        </div>
+    </div>
+
+    <!-- COMMENT MODAL -->
+    <div class="modal" id="commentModal">
+        <div class="modal-header">
+            <h4>Comments</h4>
+            <button class="close-modal" onclick="closeModals()">&times;</button>
+        </div>
+        <div class="comment-list" id="commentList">
+            <div class="comment-item"><strong>John:</strong> Is this product still available?</div>
+            <div class="comment-item"><strong>Sarah:</strong> Please share your WhatsApp number.</div>
+        </div>
+        <input type="text" id="commentInput" placeholder="Write a comment...">
+        <button class="submit-btn" onclick="postComment()">Post Comment</button>
+    </div>
+
+    <!-- BUY NOW MODAL -->
+    <div class="modal" id="buyModal">
+        <div class="modal-header">
+            <h4>Order This Product</h4>
+            <button class="close-modal" onclick="closeModals()">&times;</button>
+        </div>
+        <p style="font-size: 14px; color: #ccc;">Product: <strong>Smartphone Deal</strong><br>Price: <strong style="color:#ffc107;">Tsh 450,000/=</strong></p>
+        <input type="text" id="buyerName" placeholder="Your full name">
+        <input type="tel" id="buyerPhone" placeholder="Your phone number (e.g. +255712...)">
+        <input type="text" id="buyerLocation" placeholder="Your delivery address (City / Region)">
+        <button class="submit-btn" onclick="submitOrder()">Confirm Order Now</button>
+    </div>
+</div>
+
+<script>
+    // 1. Follow Command
+    let isFollowing = false;
+    function toggleFollow() {
+        const btn = document.getElementById('followBtn');
+        isFollowing = !isFollowing;
+        if (isFollowing) {
+            btn.textContent = 'Following';
+            btn.classList.add('following');
+        } else {
+            btn.textContent = 'Follow';
+            btn.classList.remove('following');
+        }
+    }
+
+    // 2. Like Command
+    let isLiked = false;
+    let likes = 1000;
+    function toggleLike() {
+        const box = document.getElementById('likeBox');
+        const countEl = document.getElementById('likeCount');
+        isLiked = !isLiked;
+        
+        if (isLiked) {
+            likes++;
+            box.classList.add('liked');
+            countEl.textContent = likes === 1001 ? '1,001' : likes;
+        } else {
+            likes--;
+            box.classList.remove('liked');
+            countEl.textContent = '1K';
+        }
+    }
+
+    // 3. Save Command
+    let isSaved = false;
+    let saves = 7;
+    function toggleSave() {
+        const box = document.getElementById('saveBox');
+        const countEl = document.getElementById('saveCount');
+        isSaved = !isSaved;
+
+        if (isSaved) {
+            saves++;
+            box.classList.add('saved');
+        } else {
+            saves--;
+            box.classList.remove('saved');
+        }
+        countEl.textContent = saves;
+    }
+
+    // 4. Share Command
+    let shares = 34;
+    function sharePost() {
+        shares++;
+        document.getElementById('shareCount').textContent = shares;
+        if (navigator.share) {
+            navigator.share({
+                title: 'Product on MTRABO',
+                text: 'Check out this great product from mussa justine!',
+                url: window.location.href
+            });
+        } else {
+            alert('Post link copied! You can now share it with your friends.');
+        }
+    }
+
+    // 5. Call Seller Command
+    function callSeller(phoneNumber) {
+        window.location.href = 'tel:' + phoneNumber;
+    }
+
+    // 6. Modal Commands (Comment & Buy Now)
+    function openCommentModal() {
+        closeModals();
+        document.getElementById('commentModal').style.display = 'block';
+    }
+
+    function openBuyModal() {
+        closeModals();
+        document.getElementById('buyModal').style.display = 'block';
+    }
+
+    function closeModals() {
+        document.getElementById('commentModal').style.display = 'none';
+        document.getElementById('buyModal').style.display = 'none';
+    }
+
+    let comments = 22;
+    function postComment() {
+        const input = document.getElementById('commentInput');
+        const text = input.value.trim();
+        if (text !== '') {
+            const list = document.getElementById('commentList');
+            const newItem = document.createElement('div');
+            newItem.className = 'comment-item';
+            newItem.innerHTML = `<strong>You:</strong> ${text}`;
+            list.appendChild(newItem);
+            input.value = '';
+            
+            comments++;
+            document.getElementById('commentCount').textContent = comments;
+        }
+    }
+
+    function submitOrder() {
+        const name = document.getElementById('buyerName').value;
+        const phone = document.getElementById('buyerPhone').value;
+        if (!name || !phone) {
+            alert('Please enter your full name and phone number.');
+            return;
+        }
+        alert(`Thank you ${name}! Your order has been sent to the seller (mussa justine). They will contact you at ${phone}.`);
+        closeModals();
+    }
+
+    function showInfo(message) {
+        alert(message);
+    }
+
+    function openProfile() {
+        alert('Opening mussa justine business profile...');
+    }
+
+    // Tap video to mute/unmute audio without pausing playback
+    document.getElementById('mediaWrapper').addEventListener('click', function() {
+        const video = document.getElementById('postVideo');
+        if (video) {
+            video.muted = !video.muted;
+        }
+    });
+</script>
+
+</body>
+</html>

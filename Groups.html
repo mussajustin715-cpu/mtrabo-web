@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groups - M-Trabo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .groups-app {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .top-bar h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .top-bar p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #475569;
+    }
+    .filter-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-controls select,
+    .filter-controls input {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    /* Grid ya magrupu 6 yenye designs tofauti */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .group-card {
+      border-radius: 14px;
+      padding: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .group-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+    .group-card.selected {
+      outline: 3px solid #0f172a;
+    }
+
+    /* Design 1: M-Trabo Official (Modern Royal Blue) */
+    .design-m-trabo {
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      border: none;
+    }
+    /* Design 2: Staff & Operations (Clean Slate Corporate) */
+    .design-staff {
+      background: #1e293b;
+      color: #f8fafc;
+      border-left: 6px solid #38bdf8;
+    }
+    /* Design 3: Gold & Mining Hub (Rich Gold & Dark Accent) */
+    .design-gold {
+      background: linear-gradient(145deg, #fef3c7, #fde68a);
+      color: #451a03;
+      border: 2px solid #d97706;
+    }
+    /* Design 4: Business & Trade (Crisp Emerald Commerce) */
+    .design-business {
+      background: #ecfdf5;
+      color: #064e3b;
+      border: 1px solid #10b981;
+      border-top: 5px solid #059669;
+    }
+    /* Design 5: Agribusiness & Farming (Earthy Olive/Green) */
+    .design-agri {
+      background: #f7fee7;
+      color: #365314;
+      border: 1px dashed #65a30d;
+    }
+    /* Design 6: Tech, Skills & Jobs (Violet Innovation) */
+    .design-tech {
+      background: #f5f3ff;
+      color: #3b0764;
+      border: 1px solid #8b5cf6;
+      border-right: 5px solid #7c3aed;
+    }
+
+    .group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .group-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .design-gold .group-badge,
+    .design-business .group-badge,
+    .design-agri .group-badge,
+    .design-tech .group-badge {
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .group-title {
+      margin: 6px 0 4px;
+      font-size: 17px;
+    }
+    .group-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: 0.92;
+    }
+    .group-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(128, 128, 128, 0.25);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-join {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .btn-join.joined {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    /* Sehemu ya grupu lililochaguliwa na machapisho yake */
+    .active-group-panel {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .active-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .post-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .post-box input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .btn-post {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .group-post-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .group-post-meta {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="groups-app">
+    <div class="top-bar">
+      <div>
+        <h1>M-Trabo Groups Hub</h1>
+        <p>Choose a group category, join the community, and post inside your group</p>
+      </div>
+      <div class="filter-controls">
+        <select id="category-filter" onchange="renderGroups()">
+          <option value="ALL">All 6 Group Types</option>
+          <option value="Official">Official</option>
+          <option value="Staff">Staff</option>
+          <option value="Gold">Gold &amp; Mining</option>
+          <option value="Business">Business</option>
+          <option value="Agribusiness">Agribusiness</option>
+          <option value="Tech &amp; Jobs">Tech &amp; Jobs</option>
+        </select>
+        <input type="text" id="search-group" placeholder="Search group..." oninput="renderGroups()" />
+      </div>
+    </div>
+
+    <div id="groups-grid" class="groups-grid"></div>
+
+    <div id="active-group-panel" class="active-group-panel"></div>
+  </div>
+
+  <script>
+    const GROUPS_STORAGE_KEY = "mtrabo_groups_state_v1";
+
+    const defaultGroups = [
+      {
+        id: "m-trabo",
+        name: "M-Trabo Official",
+        category: "Official",
+        designClass: "design-m-trabo",
+        tag: "Platform Community",
+        description: "Official updates, announcements, and general M-Trabo member discussions.",
+        members: 1240,
+        joined: true,
+        posts: [
+          { author: "M-Trabo Admin", text: "Karibu kwenye grupu rasmi la M-Trabo!", time: "Today" }
+        ]
+      },
+      {
+        id: "staff-ops",
+        name: "Staff & Operations",
+        category: "Staff",
+        designClass: "design-staff",
+        tag: "Team & Moderators",
+        description: "Dedicated workspace for team coordination, moderation, and operations.",
+        members: 28,
+        joined: false,
+        posts: [
+          { author: "Operations Lead", text: "Shift and moderation guidelines updated for this week.", time: "Today" }
+        ]
+      },
+      {
+        id: "gold-mining",
+        name: "Gold & Mining Hub",
+        category: "Gold",
+        designClass: "design-gold",
+        tag: "Gold & Minerals",
+        description: "For gold miners, dealers, buyers, and mineral market updates.",
+        members: 865,
+        joined: false,
+        posts: [
+          { author: "Gold Desk", text: "Share mineral market updates, refining tips, and trade notices.", time: "Today" }
+        ]
+      },
+      {
+        id: "business-trade",
+        name: "Business & Trade",
+        category: "Business",
+        designClass: "design-business",
+        tag: "Commerce Only",
+        description: "Strictly for business owners, suppliers, pricing, and commercial deals.",
+        members: 1590,
+        joined: false,
+        posts: [
+          { author: "Trade Board", text: "Post your business offers, wholesale items, and delivery info.", time: "Today" }
+        ]
+      },
+      {
+        id: "agribusiness",
+        name: "Agribusiness & Farming",
+        category: "Agribusiness",
+        designClass: "design-agri",
+        tag: "Farming & Produce",
+        description: "Connecting farmers, buyers, inputs, seasonal tips, and harvest markets.",
+        members: 640,
+        joined: false,
+        posts: [
+          { author: "Agri Network", text: "Discuss crop seasons, livestock, and direct farm produce buyers.", time: "Today" }
+        ]
+      },
+      {
+        id: "tech-jobs",
+        name: "Tech, Skills & Jobs",
+        category: "Tech & Jobs",
+        designClass: "design-tech",
+        tag: "Careers & Skills",
+        description: "Digital skills, software/app builders, job openings, and practical training.",
+        members: 930,
+        joined: false,
+        posts: [
+          { author: "Skills Hub", text: "Share opportunities, practical skills, and project collaborations.", time: "Today" }
+        ]
+      }
+    ];
+
+    function loadGroups() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(GROUPS_STORAGE_KEY));
+        return Array.isArray(saved) && saved.length ? saved : defaultGroups;
+      } catch {
+        return defaultGroups;
+      }
+    }
+
+    let groupsData = loadGroups();
+    let selectedGroupId = groupsData[0].id;
+
+    function persistGroups() {
+      localStorage.setItem(GROUPS_STORAGE_KEY, JSON.stringify(groupsData));
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str || "";
+      return div.innerHTML;
+    }
+
+    function toggleJoin(event, groupId) {
+      event.stopPropagation();
+      const group = groupsData.find((g) => g.id === groupId);
+      if (!group) return;
+      group.joined = !group.joined;
+      group.members += group.joined ? 1 : -1;
+      persistGroups();
+      renderGroups();
+      renderActiveGroup();
+    }
+
+    function selectGroup(groupId) {
+      selectedGroupId = groupId;
+      renderGroups();
+      renderActiveGroup();
+    }
+
+    function addGroupPost(event) {
+      event.preventDefault();
+      const input = document.getElementById("group-post-input");
+      const content = input.value.trim();
+      if (!content) return;
+
+      const group = groupsData.find((g) => g.id === selectedGroupId);
+      if (!group) return;
+
+      group.posts.unshift({
+        author: "You",
+        text: content,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+
+      input.value = "";
+      persistGroups();
+      renderActiveGroup();
+    }
+
+    function renderGroups() {
+      const catFilter = document.getElementById("category-filter").value;
+      const query = document.getElementById("search-group").value.trim().toLowerCase();
+
+      const filtered = groupsData.filter((g) => {
+        const matchCat = catFilter === "ALL" || g.category === catFilter;
+        const matchText =
+          !query ||
+          g.name.toLowerCase().includes(query) ||
+          g.description.toLowerCase().includes(query) ||
+          g.tag.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      const grid = document.getElementById("groups-grid");
+      grid.innerHTML = filtered
+        .map(
+          (g) => `
+          <div class="group-card ${g.designClass} ${g.id === selectedGroupId ? "selected" : ""}" onclick="selectGroup('${g.id}')">
+            <div>
+              <div class="group-head">
+                <span class="group-badge">${escapeHtml(g.tag)}</span>
+                <span>${g.members.toLocaleString()} members</span>
+              </div>
+              <h2 class="group-title">${escapeHtml(g.name)}</h2>
+              <p class="group-desc">${escapeHtml(g.description)}</p>
+            </div>
+            <div class="group-footer">
+              <span>${g.id === selectedGroupId ? "Active View" : "Click to open"}</span>
+              <button type="button" class="btn-join ${g.joined ? "joined" : ""}" onclick="toggleJoin(event, '${g.id}')">
+                ${g.joined ? "Joined" : "Join Group"}
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderActiveGroup() {
+      const group = groupsData.find((g) => g.id === selectedGroupId) || groupsData[0];
+      const panel = document.getElementById("active-group-panel");
+
+      panel.innerHTML = `
+        <div class="active-group-header">
+          <div>
+            <h2 style="margin:0;">${escapeHtml(group.name)}</h2>
+            <small style="color:#475569;">${escapeHtml(group.tag)} &bull; ${group.members.toLocaleString()} members</small>
+          </div>
+          <button type="button" class="btn-join ${group.joined ? "joined" : ""}" onclick="toggleJoin(event, '${group.id}')">
+            ${group.joined ? "Joined" : "Join Group"}
+          </button>
+        </div>
+
+        <form class="post-box" onsubmit="addGroupPost(event)">
+          <input id="group-post-input" type="text" placeholder="Write a post in ${escapeHtml(group.name)}..." required />
+          <button type="submit" class="btn-post">Post to Group</button>
+        </form>
+
+        <div>
+          ${group.posts
+            .map(
+              (p) => `
+              <div class="group-post-item">
+                <div class="group-post-meta"><strong>${escapeHtml(p.author)}</strong> &bull; ${escapeHtml(p.time)}</div>
+                <div>${escapeHtml(p.text)}</div>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    renderGroups();
+    renderActiveGroup();
+  </script>
+</body>
+</html>

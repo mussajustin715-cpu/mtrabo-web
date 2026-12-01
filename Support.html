@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MTRABO - Help & Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(170deg, #131822 0%, #19202e 55%, #121720 100%);
+            color: #f1f5f9;
+            padding: 14px 12px 36px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .support-wrap {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            height: fit-content;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1e2636;
+            border: 1px solid #303c54;
+            padding: 11px 14px;
+            border-radius: 14px;
+        }
+
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: #283348;
+            border: 1px solid #3b4b68;
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .chat-link-btn {
+            background: #2563eb;
+            border: none;
+            color: #ffffff;
+            padding: 7px 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card {
+            background: #1e2636;
+            border: 1px solid #303c54;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+        }
+
+        .section-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #93c5fd;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .guide-box {
+            background: #151b26;
+            border: 1px solid #2b3850;
+            border-radius: 11px;
+            padding: 11px 12px;
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 11px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            background: #141923;
+            border: 1px solid #2e3b52;
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: #ffffff;
+            font-size: 13.5px;
+            outline: none;
+        }
+
+        .form-textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: #3b82f6;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #2563eb;
+            border: none;
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+            background: #1d4ed8;
+        }
+
+        .confirmation-box {
+            display: none;
+            margin-top: 12px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+            font-size: 12.5px;
+            line-height: 1.45;
+        }
+
+        .ticket-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .ticket-item {
+            background: #161d2a;
+            border: 1px solid #2c384f;
+            border-radius: 11px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            line-height: 1.45;
+        }
+
+        .ticket-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            font-weight: 700;
+            color: #93c5fd;
+        }
+
+        .ticket-status {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #60a5fa;
+            color: #bfdbfe;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 10.5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="support-wrap">
+    <div class="top-bar">
+        <div class="top-left">
+            <button type="button" class="back-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i></button>
+            <span class="page-title">Help & Support</span>
+        </div>
+        <button type="button" class="chat-link-btn" onclick="goToChats()">
+            <i class="fas fa-message"></i>
+            <span>Chats</span>
+        </button>
+    </div>
+
+    <!-- How to Fill Support Request Properly -->
+    <div class="card">
+        <div class="section-label">
+            <span>How to Fill Support</span>
+            <span>Clear Steps</span>
+        </div>
+        <div class="guide-box">
+            1. Choose the exact topic that matches your issue.<br>
+            2. Enter your full name and a working phone or email.<br>
+            3. Describe what happened, what page you were on, and what you expected.
+        </div>
+    </div>
+
+    <!-- Support Request Form -->
+    <div class="card">
+        <div class="section-label">
+            <span>Submit Support Request</span>
+            <span>MTRABO Desk</span>
+        </div>
+
+        <form id="supportForm" onsubmit="submitSupportTicket(event)">
+            <div class="form-group">
+                <label for="supportTopic">Support Topic</label>
+                <select id="supportTopic" class="form-select">
+                    <option value="Account & Sign In">Account & Sign In</option>
+                    <option value="Posts, Photos & Live">Posts, Photos & Live</option>
+                    <option value="Payments & Orders">Payments & Orders</option>
+                    <option value="Chats & Messages">Chats & Messages</option>
+                    <option value="Settings & Language">Settings & Language</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="supportName">Your Full Name</label>
+                <input type="text" id="supportName" class="form-input" placeholder="e.g. mussa just

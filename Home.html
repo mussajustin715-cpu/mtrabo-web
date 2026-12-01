@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTRABO - Home</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.22), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(250, 204, 21, 0.14), transparent 35%),
+        linear-gradient(165deg, #071530 0%, #050d1e 55%, #020611 100%);
+      color: #f8fafc;
+      padding: 12px 10px 48px;
+      overflow-x: hidden;
+    }
+
+    .home-shell {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 6px;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .brand-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logo-text {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes mtraboSpinEarth {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .earth-badge {
+      position: relative;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #7dd3fc 0%, #0284c7 55%, #1e3a8a 100%);
+      border: 1.5px solid #bae6fd;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      animation: mtraboSpinEarth 14s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .earth-badge::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      width: 7px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(74, 222, 128, 0.88);
+    }
+
+    .header-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-pill {
+      padding: 6px 11px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .top-pill.secondary {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+    }
+
+    /* Cards */
+    .panel-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
+      padding: 15px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Profile Row with Editable Photo */
+    .profile-top-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .count-box {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 13px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .count-box strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .count-box span {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .avatar-picker-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      cursor: pointer;
+    }
+
+    .profile-photo-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: 2.5px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .profile-photo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cam-change-tag {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      background: #facc15;
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1.5px solid #0f172a;
+    }
+
+    .profile-center-info {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .profile-display-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .profile-role-text {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .change-photo-link {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .nav-action-btn {
+      padding: 11px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-action-btn.primary-biz {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      border-color: transparent;
+    }
+
+    /* Post Composer */
+    .composer-heading {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .input-field, .textarea-field {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(2, 6, 23, 0.8);
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+      margin-bottom: 9px;
+    }
+
+    .textarea-field {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    .input-field:focus, .textarea-field:focus {
+      border-color: #38bdf8;
+    }
+
+    /* Song (Max 15s) & Effects Studio */
+    .media-studio {
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 13px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .studio-toggle-btn {
+      padding: 6px 11px;
+      border: none;
+      border-radius: 8px;
+      background: #7c3aed;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .studio-body {
+      display: none;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .studio-body.open {
+      display: block;
+    }
+
+    .studio-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .effect-drop {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+    }
+
+    /* Large Media Preview & Feed Display */
+    .large-media-preview {
+      margin-top: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #020617;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: none;
+    }
+
+    .large-media-preview.visible {
+      display: block;
+    }
+
+    .large-media-preview img,
+    .large-media-preview video {
+      width: 100%;
+      min-height: 280px;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .composer-left-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cmd-btn {
+      padding: 9px 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .cmd-photo { background: #2563eb; }
+    .cmd-video { background: #be185d; }
+    .cmd-live  { background: #dc2626; }
+    .cmd-post  { background: linear-gradient(90deg, #2563eb, #0284c7); padding: 10px 16px; }
+
+    /* Feed Card & Large Video/Photo */
+    .feed-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .feed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .feed-user-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feed-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .feed-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .price-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .feed-caption {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .feed-tags {
+      font-size: 11px;
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+
+    .feed-large-media {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #020617;
+      margin-bottom: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .feed-large-media img,
+    .feed-large-media video {
+      width: 100%;
+      min-height: 320px;
+      max-height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feed-bottom-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 10px;
+    }
+
+    .feed-action {
+      padding: 8px;
+      border: none;
+      border-radius: 9px;
+      background: rgba(30, 41, 59, 0.92);
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Full-screen Live Camera Modal with Two Clear Front/Back Switch Buttons */
+    #mtraboLiveOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+      z-index: 99999;
+      flex-direction: column;
+    }
+
+    #mtraboLiveStreamVid {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .live-top-status {
+      position: absolute;
+      top: 18px;
+      left: 16px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .live-bottom-panel {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+    }
+
+    .cam-two-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .cam-opt-btn {
+      padding: 11px 12px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cam-opt-btn.active-cam {
+      background: #0284c7;
+      border-color: #7dd3fc;
+    }
+
+    .live-main-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .live-action-pill {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* Chat & Video Call Modal */
+    #mtraboChatPopup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      z-index: 99998;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .chat-window {
+      width: 100%;
+      max-width: 430px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 82vh;
+    }
+
+    .chat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: linear-gradient(90deg, #1d4ed8, #0284c7);
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 180px;
+    }
+
+    .chat-bottom {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: #020617;
+      border-top: 1px solid #1e293b;
+    }
+
+    .chat-field {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="home-shell">
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="brand-cluster">
+        <span class="brand-logo-text">MTRABO</span>
+        <span class="earth-badge" title="MTRABO Global"></span>
+      </div>
+      <div class="header-btns">
+        <button id="btnTopGroups" type="button" class="top-pill">Groups</button>
+        <button id="btnTopSettings" type="button" class="top-pill secondary">Settings</button>
+      </div>
+    </div>
+
+    <!-- Profile Card with Photo Change + Business / Chats / Support -->
+    <div class="panel-card">
+      <div class="profile-top-grid">
+        <div id="followersStatCard" class="count-box">
+          <strong id="followersNum">128</strong>
+          <span>Followers</span>
+        </div>
+
+        <div id="avatarChangeTrigger" class="avatar-picker-wrap" title="Change Profile Photo">
+          <div id="profilePhotoBox" class="profile-photo-circle">MJ</div>
+          <span class="cam-change-tag">Edit</span>
+        </div>
+
+        <div id="followingStatCard" class="count-box">
+          <strong id="followingNum">64</strong>
+          <span>Following</span>
+        </div>
+      </div>
+
+      <div class="profile-center-info">
+        <div id="displayMemberName" class="profile-display-name">mussa justine</div>
+        <div id="displayMemberRole" class="profile-role-text">MTRABO Member · Public Feed</div>
+        <button id="btnChangeProfilePhoto" type="button" class="change-photo-link">Change Profile Photo</button>
+      </div>
+
+      <div class="action-row-3">
+        <button id="btnBusinessPost" type="button" class="nav-action-btn primary-biz">Business Post</button>
+        <button id="btnOpenChats" type="button" class="nav-action-btn">Chats</button>
+        <button id="btnOpenSupport" type="button" class="nav-action-btn">Support</button>
+      </div>
+    </div>
+
+    <!-- Create a Post + Song (Max 15s) + Effects + Large Photo/Video -->
+    <div class="panel-card">
+      <div class="composer-heading">Create a Post</div>
+      <input id="inputTopText" type="text" class="input-field" placeholder="Top text on photo or video (optional)" />
+      <input id="inputPriceTsh" type="text" class="input-field" placeholder="Product price / amount (e.g. Tsh 25,000/=)" />
+      <textarea id="inputPostCaption" class="textarea-field" placeholder="What is on your mind today?"></textarea>
+
+      <!-- Media Studio -->
+      <div class="media-studio">
+        <div class="studio-header">
+          <button id="btnToggleStudio" type="button" class="studio-toggle-btn">Edit Media (Song &amp; Effects)</button>
+          <span id="labelActiveEffect" style="font-size:11px; color:#a5b4fc; font-weight:700;">Effect: Normal</span>
+        </div>
+
+        <div id="studioDrawer" class="studio-body">
+          <div class="studio-line">
+            <span>Short Song (Max 15s):</span>
+            <input id="inputShortAudio" type="file" accept="audio/*" style="max-width:170px; font-size:11px;" />
+          </div>
+
+          <div class="studio-line">
+            <span id="labelClipStart">0s</span>
+            <input id="rangeClipStart" type="range" min="0" max="60" value="0" step="1" style="flex:1;" />
+            <button id="btnPreview15s" type="button" class="cmd-btn" style="background:#16a34a; padding:5px 10px; font-size:11px;">
+              Preview 15s
+            </button>
+          </div>
+
+          <div class="studio-line" style="margin-bottom:0;">
+            <span>Effect:</span>
+            <select id="selectEffectFilter" class="effect-drop">
+              <option value="none">Normal</option>
+              <option value="contrast(1.22) saturate(1.25)">Vivid Pop</option>
+              <option value="brightness(1.08) contrast(1.06)">Bright Glow</option>
+              <option value="sepia(0.35) contrast(1.1)">Warm Retro</option>
+              <option value="grayscale(1) contrast(1.2)">Classic B&amp;W</option>
+            </select>
+          </div>
+
+          <div id="labelSongChosen" style="margin-top:6px; font-size:11px; color:#94a3b8;">No short song selected</div>
+          <audio id="audioClipPlayer" preload="metadata"></audio>
+        </div>
+      </div>
+
+      <!-- Large Selected Photo/Video Preview -->
+      <div id="composerMediaPreview" class="large-media-preview"></div>
+
+      <div class="composer-footer">
+        <div class="composer-left-btns">
+          <button id="btnSelectPhoto" type="button" class="cmd-btn cmd-photo">Photo</button>
+          <button id="btnSelectVideo" type="button" class="cmd-btn cmd-video">Video</button>
+          <button id="btnLaunchLive" type="button" class="cmd-btn cmd-live">Live</button>
+        </div>
+        <button id="btnPublishFeedPost" type="button" class="cmd-btn cmd-post">Post</button>
+      </div>
+    </div>
+
+    <!-- Feed Stream -->
+    <div id="homeFeedStream">
+      <div class="feed-card">
+        <div class="feed-top">
+          <div class="feed-user-box">
+            <div class="feed-avatar">MJ</div>
+            <div>
+              <div style="font-size:13px; font-weight:800;">mussa justine</div>
+              <div style="font-size:11px; color:#94a3b8;">Public · Just now</div>
+            </div>
+          </div>
+          <span class="price-badge">Tsh 45,000/=</span>
+        </div>
+        <div class="feed-caption">
+          Welcome to MTRABO home feed. Share large photos, videos, top text notes, and product prices clearly.
+        </div>
+        <div class="feed-bottom-bar">
+          <button type="button" class="feed-action" onclick="this.textContent='Like (13)'">Like (12)</button>
+          <button type="button" class="feed-action">Comment (1)</button>
+          <button type="button" class="feed-action">Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Inputs -->
+  <input id="fileProfilePhoto" type="file" accept="image/*" style="display:none;" />
+  <input id="fileFeedPhoto" type="file" accept="image/*" style="display:none;" />
+  <input id="fileFeedVideo" type="file" accept="video/*" style="display:none;" />
+  <input id="fileBusinessMedia" type="file" accept="image/*,video/*" style="display:none;" />
+
+  <!-- Full-screen Live Camera Modal with Two Clear Front / Back Buttons -->
+  <div id="mtraboLiveOverlay">
+    <video id="mtraboLiveStreamVid" autoplay playsinline muted></video>
+    <div id="liveCamIndicator" class="live-top-status">FRONT CAMERA (READY)</div>
+
+    <div class="live-bottom-panel">
+      <div class="cam-two-options">
+        <button id="btnFrontCamOpt" type="button" class="cam-opt-btn active-cam">Front Camera</button>
+        <button id="btnBackCamOpt" type="button" class="cam-opt-btn">Back Camera</button>
+      </div>
+
+      <div class="live-main-controls">
+        <button id="btnStartStopBroadcast" type="button" class="live-action-pill" style="background:#dc2626;">Start Live</button>
+        <button id="btnExitLiveCam" type="button" class="live-action-pill" style="background:#334155;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chats & Video Call Modal -->
+  <div id="mtraboChatPopup">
+    <div class="chat-window">
+      <div class="chat-top">
+        <div>
+          <div style="font-size:14px; font-weight:800;">MTRABO Chats</div>
+          <div style="font-size:11px; opacity:0.9;">Messages &amp; Video Call</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="btnStartCall" type="button" class="cmd-btn" style="background:#16a34a; padding:6px 10px; font-size:11px;">Video Call</button>
+          <button id="btnCloseChat" type="button" class="cmd-btn" style="background:rgba(15,23,42,0.5); padding:6px 10px; font-size:11px;">Close</button>
+        </div>
+      </div>
+
+      <div id="callBannerBar" style="display:none; padding:8px 12px; background:#14532d; color:#dcfce7; font-size:12px; justify-content:space-between; align-items:center;">
+        <span>Video call connecting...</span>
+        <button id="btnHangupCall" type="button" class="cmd-btn" style="background:#dc2626; padding:4px 8px; font-size:11px;">End</button>
+      </div>
+
+      <div id="chatMsgList" class="chat-body">
+        <div style="align-self:flex-start; background:#1e293b; padding:8px 12px; border-radius:12px 12px 12px 2px; font-size:12px; max-width:82%;">
+          Karibu MTRABO Chats. Tuma ujumbe au anza video call.
+        </div>
+      </div>
+
+      <form id="chatSubmitForm" class="chat-bottom">
+        <input id="chatTypeBox" type="text" class="chat-field" placeholder="Type a message..." />
+        <button type="submit" class="cmd-btn cmd-photo" style="border-radius:999px; padding:8px 14px;">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const profileBox = document.getElementById("profilePhotoBox");
+      const fileProfilePhoto = document.getElementById("fileProfilePhoto");
+      let savedProfileImgData = "";
+
+      function applyAvatarPhoto(src) {
+        if (!src) return;
+        savedProfileImgData = src;
+        profileBox.innerHTML = '<img src="' + src + '" alt="Profile Photo" />';
+        try {
+          localStorage.setItem("mtrabo_profile_photo", src);
+        } catch (e) {}
+      }
+
+      // Load saved user account & profile photo
+      try {
+        const activeAcc = JSON.parse(localStorage.getItem("mtrabo_active_account") || "null");
+        if (activeAcc && activeAcc.fullName) {
+          document.getElementById("displayMemberName").textContent = activeAcc.fullName;
+        }
+        const savedPhoto = localStorage.getItem("mtrabo_profile_photo");
+        if (savedPhoto) {
+          applyAvatarPhoto(savedPhoto);
+        }
+      } catch (e) {}
+
+      // Change Profile Photo from Gallery
+      function triggerProfilePhotoPick() {
+        fileProfilePhoto.click();
+      }
+      document.getElementById("avatarChangeTrigger").onclick = triggerProfilePhotoPick;
+      document.getElementById("btnChangeProfilePhoto").onclick = triggerProfilePhotoPick;
+
+      fileProfilePhoto.onchange = function () {
+        const f = fileProfilePhoto.files && fileProfilePhoto.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          if (ev.target && ev.target.result) {
+            applyAvatarPhoto(ev.target.result);
+          }
+        };
+        reader.readAsDataURL(f);
+      };
+
+      // Top navigation
+      document.getElementById("btnTopGroups").onclick = function () {
+        window.location.href = "Groups.html";
+      };
+      document.getElementById("btnTopSettings").onclick = function () {
+        window.location.href = "Setting and privacy.html";
+      };
+
+      // Business Post -> gallery first then PublishPost.html
+      const bizInput = document.getElementById("fileBusinessMedia");
+      document.getElementById("btnBusinessPost").onclick = function () {
+        bizInput.click();
+      };
+      bizInput.onchange = function () {
+        if (bizInput.files && bizInput.files[0]) {
+          try {
+            sessionStorage.setItem("mtrabo_biz_file", bizInput.files[0].name);
+          } catch (e) {}
+          window.location.href = "PublishPost.html";
+        }
+      };
+
+      // Chats & Video Call
+      const chatPopup = document.getElementById("mtraboChatPopup");
+      const callBannerBar = document.getElementById("callBannerBar");
+      const chatMsgList = document.getElementById("chatMsgList");
+      const chatTypeBox = document.getElementById("chatTypeBox");
+
+      document.getElementById("btnOpenChats").onclick = function () {
+        chatPopup.style.display = "flex";
+      };
+      document.getElementById("btnCloseChat").onclick = function () {
+        chatPopup.style.display = "none";
+      };
+      document.getElementById("btnStartCall").onclick = function () {
+        callBannerBar.style.display = "flex";
+      };
+      document.getElementById("btnHangupCall").onclick = function () {
+        callBannerBar.style.display = "none";
+      };
+      document.getElementById("chatSubmitForm").onsubmit = function (e) {
+        e.preventDefault();
+        const msg = chatTypeBox.value.trim();
+        if (!msg) return;
+        const div = document.createElement("div");
+        div.style.cssText = "align-self:flex-end; background:#2563eb; color:#fff; padding:8px 12px; border-radius:12px 12px 2px 12px; font-size:12px; max-width:82%;";
+        div.textContent = msg;
+        chatMsgList.appendChild(div);
+        chatTypeBox.value = "";
+        chatMsgList.scrollTop = chatMsgList.scrollHeight;
+      };
+
+      // Support navigation
+      document.getElementById("btnOpenSupport").onclick = function () {
+        window.location.href = "Support.html";
+      };
+
+      // Live Camera with Two Clear Front / Back Switch Buttons
+      const liveOverlay = document.getElementById("mtraboLiveOverlay");
+      const liveStreamVid = document.getElementById("mtraboLiveStreamVid");
+      const liveCamIndicator = document.getElementById("liveCamIndicator");
+      const btnFrontCamOpt = document.getElementById("btnFrontCamOpt");
+      const btnBackCamOpt = document.getElementById("btnBackCamOpt");
+      const btnStartStopBroadcast = document.getElementById("btnStartStopBroadcast");
+
+      let activeFacingMode = "user";
+      let mediaStreamObj = null;
+      let broadcasting = false;
+
+      function updateCamOptionButtons(mode) {
+        if (mode === "user") {
+          btnFrontCamOpt.className = "cam-opt-btn active-cam";
+          btnBackCamOpt.className = "cam-opt-btn";
+        } else {
+          btnBackCamOpt.className = "cam-opt-btn active-cam";
+          btnFrontCamOpt.className = "cam-opt-btn";
+        }
+      }
+
+      async function startCameraView(mode) {
+        activeFacingMode = mode;
+        updateCamOptionButtons(mode);
+        if (mediaStreamObj) {
+          mediaStreamObj.getTracks().forEach(function (track) { track.stop(); });
+        }
+        try {
+          mediaStreamObj = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: mode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+            audio: true
+          });
+          liveStreamVid.srcObject = mediaStreamObj;
+          liveStreamVid.style.transform = mode === "user" ? "scaleX(-1)" : "scaleX(1)";
+          broadcasting = false;
+          liveCamIndicator.style.background = "rgba(15, 23, 42, 0.92)";
+          liveCamIndicator.textContent = (mode === "user" ? "FRONT CAMERA" : "BACK CAMERA") + " (READY)";
+          btnStartStopBroadcast.textContent = "Start Live";
+          liveOverlay.style.display = "flex";
+        } catch (err) {
+          alert("Camera permission needed or open on HTTPS / localhost.");
+        }
+      }
+
+      document.getElementById("btnLaunchLive").onclick = function () {
+        startCameraView(activeFacingMode);
+      };
+
+      btnFrontCamOpt.onclick = function () {
+        startCameraView("user");
+      };
+
+      btnBackCamOpt.onclick = function () {
+        startCameraView("environment");
+      };
+
+      btnStartStopBroadcast.onclick = function () {
+        broadcasting = !broadcasting;
+        if (broadcasting) {
+          liveCamIndicator.style.background = "rgba(220, 38, 38, 0.95)";
+          liveCamIndicator.textContent = "LIVE NOW (" + (activeFacingMode === "user" ? "FRONT" : "BACK") + ")";
+          btnStartStopBroadcast.textContent = "Stop Live";
+        } else {
+          liveCamIndicator.style.background = "rgba(15, 23, 42, 0.92)";
+          liveCamIndicator.textContent = "PREVIEW PAUSED";
+          btnStartStopBroadcast.textContent = "Start Live";
+        }
+      };
+
+      document.getElementById("btnExitLiveCam").onclick = function () {
+        if (mediaStreamObj) {
+          mediaStreamObj.getTracks().forEach(function (track) { track.stop(); });
+          mediaStreamObj = null;
+        }
+        liveStreamVid.srcObject = null;
+        broadcasting = false;
+        liveOverlay.style.display = "none";
+      };
+
+      // Media Studio: Short Song (Max 15s) & Effects
+      const studioDrawer = document.getElementById("studioDrawer");
+      const audioPlayer = document.getElementById("audioClipPlayer");
+      const rangeClipStart = document.getElementById("rangeClipStart");
+      const labelClipStart = document.getElementById("labelClipStart");
+      const selectEffectFilter = document.getElementById("selectEffectFilter");
+      const labelActiveEffect = document.getElementById("labelActiveEffect");
+      const labelSongChosen = document.getElementById("labelSongChosen");
+
+      let clipStartSeconds = 0;
+      let clipTimerHandle = null;
+      let songFileName = "";
+      let draftMediaUrl = "";
+      let draftMediaType = "";
+
+      document.getElementById("btnToggleStudio").onclick = function () {
+        studioDrawer.classList.toggle("open");
+      };
+
+      document.getElementById("inputShortAudio").onchange = function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        songFileName = f.name;
+        audioPlayer.src = URL.createObjectURL(f);
+        labelSongChosen.textContent = "Song: " + f.name + " (Max 15s)";
+      };
+
+      rangeClipStart.oninput = function () {
+        clipStartSeconds = Number(rangeClipStart.value);
+        labelClipStart.textContent = clipStartSeconds + "s";
+      };
+
+      document.getElementById("btnPreview15s").onclick = function () {
+        if (!audioPlayer.src) {
+          alert("Choose a short song first.");
+          return;
+        }
+        clearTimeout(clipTimerHandle);
+        audioPlayer.currentTime = clipStartSeconds;
+        audioPlayer.play();
+        clipTimerHandle = setTimeout(function () {
+          audioPlayer.pause();
+        }, 15000);
+      };
+
+      selectEffectFilter.onchange = function () {
+        labelActiveEffect.textContent = "Effect: " + selectEffectFilter.options[selectEffectFilter.selectedIndex].text;
+        const preview = document.getElementById("composerMediaPreview");
+        const el = preview.querySelector("img, video");
+        if (el) {
+          el.style.filter = selectEffectFilter.value;
+        }
+      };
+
+      // Photo & Video Selection for Large Display
+      const fileFeedPhoto = document.getElementById("fileFeedPhoto");
+      const fileFeedVideo = document.getElementById("fileFeedVideo");
+      const composerPreview = document.getElementById("composerMediaPreview");
+
+      document.getElementById("btnSelectPhoto").onclick = function () {
+        fileFeedPhoto.click();
+      };
+
+      document.getElementById("btnSelectVideo").onclick = function () {
+        fileFeedVideo.click();
+      };
+
+      fileFeedPhoto.onchange = function () {
+        const f = fileFeedPhoto.files && fileFeedPhoto.files[0];
+        if (!f) return;
+        draftMediaUrl = URL.createObjectURL(f);
+        draftMediaType = "image";
+        composerPreview.innerHTML = '<img src="' + draftMediaUrl + '" alt="Selected Photo" style="filter:' + selectEffectFilter.value + ';" />';
+        composerPreview.classList.add("visible");
+      };
+
+      fileFeedVideo.onchange = function () {
+        const f = fileFeedVideo.files && fileFeedVideo.files[0];
+        if (!f) return;
+        draftMediaUrl = URL.createObjectURL(f);
+        draftMediaType = "video";
+        composerPreview.innerHTML = '<video src="' + draftMediaUrl + '" controls playsinline style="filter:' + selectEffectFilter.value + ';"></video>';
+        composerPreview.classList.add("visible");
+      };
+
+      // Publish Post into Feed
+      document.getElementById("btnPublishFeedPost").onclick = function () {
+        const topText = document.getElementById("inputTopText").value.trim();
+        const priceText = document.getElementById("inputPriceTsh").value.trim();
+        const bodyText = document.getElementById("inputPostCaption").value.trim();
+        const author = document.getElementById("displayMemberName").textContent.trim() || "mussa justine";
+
+        if (!bodyText && !draftMediaUrl && !topText) {
+          alert("Write something or pick a photo/video first.");
+          return;
+        }
+
+        const avatarInner = savedProfileImgData
+          ? '<img src="' + savedProfileImgData + '" alt="' + author + '" />'
+          : author.slice(0, 2).toUpperCase();
+
+        let bigMediaBlock = "";
+        if (draftMediaUrl && draftMediaType === "image") {
+          bigMediaBlock = '<div class="feed-large-media"><img src="' + draftMediaUrl + '" alt="Post Photo" style="filter:' + selectEffectFilter.value + ';" /></div>';
+        } else if (draftMediaUrl && draftMediaType === "video") {
+          bigMediaBlock = '<div class="feed-large-media"><video src="' + draftMediaUrl + '" controls playsinline style="filter:' + selectEffectFilter.value + ';"></video></div>';
+        }
+
+        const metaInfo = [];
+        if (topText) metaInfo.push("Top Text: " + topText);
+        if (songFileName) metaInfo.push("Song: " + songFileName + " (" + clipStartSeconds + "s - 15s)");
+        if (selectEffectFilter.value !== "none") metaInfo.push("Effect: " + selectEffectFilter.options[selectEffectFilter.selectedIndex].text);
+
+        const card = document.createElement("div");
+        card.className = "feed-card";
+        card.innerHTML =
+          '<div class="feed-top">' +
+            '<div class="feed-user-box">' +
+              '<div class="feed-avatar">' + avatarInner + '</div>' +
+              '<div>' +
+                '<div style="font-size:13px; font-weight:800;">' + author + '</div>' +
+                '<div style="font-size:11px; color:#94a3b8;">Public · Just now</div>' +
+              '</div>' +
+            '</div>' +
+            (priceText ? '<span class="price-badge">' + priceText + '</span>' : '') +
+          '</div>' +
+          (metaInfo.length ? '<div class="feed-tags">' + metaInfo.join(" · ") + '</div>' : '') +
+          (bodyText ? '<div class="feed-caption">' + bodyText + '</div>' : '') +
+          bigMediaBlock +
+          '<div class="feed-bottom-bar">' +
+            '<button type="button" class="feed-action" onclick="this.textContent=\'Like (1)\'">Like (0)</button>' +
+            '<button type="button" class="feed-action">Comment (0)</button>' +
+            '<button type="button" class="feed-action">Share</button>' +
+          '</div>';
+
+        const stream = document.getElementById("homeFeedStream");
+        stream.insertBefore(card, stream.firstChild);
+
+        document.getElementById("inputTopText").value = "";
+        document.getElementById("inputPriceTsh").value = "";
+        document.getElementById("inputPostCaption").value = "";
+        composerPreview.innerHTML = "";
+        composerPreview.classList.remove("visible");
+        draftMediaUrl = "";
+        draftMediaType = "";
+      };
+    })();
+  </script>
+</body>
+</html>

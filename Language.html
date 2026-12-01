@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MTRABO - World Languages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(170deg, #131822 0%, #19202e 55%, #121720 100%);
+            color: #f1f5f9;
+            padding: 14px 12px 36px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .lang-app {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            height: fit-content;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1e2636;
+            border: 1px solid #303c54;
+            padding: 11px 14px;
+            border-radius: 14px;
+        }
+
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: #283348;
+            border: 1px solid #3b4b68;
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .active-badge {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #60a5fa;
+            color: #93c5fd;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #1e2636;
+            border: 1px solid #303c54;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+        }
+
+        .section-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #93c5fd;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: #141923;
+            border: 1px solid #2e3b52;
+            border-radius: 11px;
+            padding: 10px 12px 10px 36px;
+            color: #ffffff;
+            font-size: 13.5px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: #3b82f6;
+        }
+
+        .language-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .lang-row {
+            background: #161d2a;
+            border: 1px solid #2c384f;
+            border-radius: 11px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .lang-row.selected {
+            background: rgba(37, 99, 235, 0.2);
+            border-color: #3b82f6;
+        }
+
+        .lang-meta strong {
+            display: block;
+            font-size: 13.5px;
+            color: #ffffff;
+        }
+
+        .lang-meta span {
+            font-size: 11.5px;
+            color: #94a3b8;
+        }
+
+        .lang-code-pill {
+            background: #253044;
+            border: 1px solid #384763;
+            color: #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .apply-btn {
+            width: 100%;
+            background: #2563eb;
+            border: none;
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .apply-btn:active {
+            transform: scale(0.98);
+            background: #1d4ed8;
+        }
+
+        .status-banner {
+            display: none;
+            margin-top: 12px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        .preview-box {
+            background: #151b26;
+            border: 1px solid #2b3850;
+            border-radius: 11px;
+            padding: 11px 12px;
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+    </style>
+</head>
+<body>
+
+<div class="lang-app">
+    <div class="top-bar">
+        <div class="top-left">
+            <button type="button" class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
+            <span class="page-title">World Languages</span>
+        </div>
+        <span class="active-badge" id="activeLangBadge">EN • English</span>
+    </div>
+
+    <!-- Current Selection Summary -->
+    <div class="card">
+        <div class="section-label">
+            <span>Selected Setting</span>
+            <span id="totalLangCount">40+ Languages</span>
+        </div>
+        <div class="preview-box" id="selectionPreview">
+            Current interface language: <strong>English (en)</strong>. Any registered user can switch languages anytime in settings.
+        </div>
+    </div>
+
+    <!-- Search and Choose Any World Language -->
+    <div class="card">
+        <div class="section-label">
+            <span>Choose World Language</span>
+            <span>All Accepted</span>
+        </div>
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="langSearchInput" class="search-input" placeholder="Search any world language or code (e.g. Swahili, Arabic, French)..." oninput="filterLanguages()">
+        </div>
+
+        <div class="language-list" id="languageList"></div>
+
+        <button type="button" class="apply-btn" onclick="saveLanguagePreference()">
+            <i class="fas fa-check-circle"></i>
+            <span>Save & Apply Language</span>
+        </button>
+
+        <div class="status-banner" id="statusBanner"></div>
+    </div>
+</div>
+
+<script>
+    const WORLD_LANGUAGES = [
+        { code: 'en', name: 'English', native: 'English', dir: 'ltr' },
+        { code: 'sw', name: 'Swahili', native: 'Kiswahili', dir: 'ltr' },
+        { code: 'fr', name: 'French', native: 'Francais', dir: 'ltr' },
+        { code: 'ar', name: 'Arabic', native: 'العربية', dir: 'rtl' },
+        { code: 'es', name: 'Spanish', native: 'Espanol', dir: 'ltr' },
+        { code: 'pt', name: 'Portuguese', native: 'Portugues', dir: 'ltr' },
+        { code: 'zh', name: 'Chinese (Mandarin)', native: '中文', dir: 'ltr' },
+        { code: 'hi', name: 'Hindi', native: 'हिन्दी', dir: 'ltr' },
+        { code: 'bn', name: 'Bengali', native: 'বাংলা', dir: 'ltr' },
+        { code: 'ru', name: 'Russian', native: 'Русский', dir: 'ltr' },
+        { code: 'ja', name: 'Japanese', native: '日本語', dir: 'ltr' },
+        { code: 'ko', name: 'Korean', native: '한국어', dir: 'ltr' },
+        { code: 'de', name: 'German', native: 'Deutsch', dir: 'ltr' },
+        { code: 'it', name: 'Italian', native: 'Italiano', dir: 'ltr' },
+        { code: 'tr', name: 'Turkish', native: 'Turkce', dir: 'ltr' },
+        { code: 'ur', name: 'Urdu', native: 'اردو', dir: 'rtl' },
+        { code: 'fa', name: 'Persian', native: 'فارسی', dir: 'rtl' },
+        { code: 'vi', name: 'Vietnamese', native: 'Tieng Viet', dir: 'ltr' },
+        { code: 'th', name: 'Thai', native: 'ไทย', dir: 'ltr' },
+        { code: 'id', name: 'Indonesian', native: 'Bahasa Indonesia', dir: 'ltr' },
+        { code: 'ms', name: 'Malay', native: 'Bahasa Melayu', dir: 'ltr' },
+        { code: 'am', name: 'Amharic', native: 'አማርኛ', dir: 'ltr' },
+        { code: 'ha', name: 'Hausa', native: 'Hausa', dir: 'ltr' },
+        { code: 'yo', name: 'Yoruba', native: 'Yoruba', dir: 'ltr' },
+        { code: 'ig', name: 'Igbo', native: 'Igbo', dir: 'ltr' },
+        { code: 'zu', name: 'Zulu', native: 'isiZulu', dir: 'ltr' },
+        { code: 'xh', name: 'Xhosa', native: 'isiXhosa', dir: 'ltr' },
+        { code: 'so', name: 'Somali', native: 'Soomaali', dir: 'ltr' },
+        { code: 'rw', name: 'Kinyarwanda', native: 'Ikinyarwanda', dir: 'ltr' },
+        { code: 'om', name: 'Oromo', native: 'Afaan Oromoo', dir: 'ltr' },
+        { code: 'nl', name: 'Dutch', native: 'Nederlands', dir: 'ltr' },
+        { code: 'pl', name: 'Polish', native: 'Polski', dir: 'ltr' },
+        { code: 'uk', name: 'Ukrainian', native: 'Українська', dir: 'ltr' },
+        { code: 'el', name: 'Greek', native: 'Ελληνικα', dir: 'ltr' },
+        { code: 'he', name: 'Hebrew', native: 'עברית', dir: 'rtl' },
+        { code: 'sv', name: 'Swedish', native: 'Svenska', dir: 'ltr' },
+        { code: 'no', name: 'Norwegian', native: 'Norsk', dir: 'ltr' },
+        { code: 'da', name: 'Danish', native: 'Dansk', dir: 'ltr' },
+        { code: 'fi', name: 'Finnish', native: 'Suomi', dir: 'ltr' },
+        { code: 'ro', name: 'Romanian', native: 'Romana', dir: 'ltr' },
+        { code: 'hu', name: 'Hungarian', native: 'Magyar', dir: 'ltr' },
+        { code: 'cs', name: 'Czech', native: 'Cestina', dir: 'ltr' },
+        { code: 'fil', name: 'Filipino', native: 'Filipino', dir: 'ltr' }
+    ];
+
+    let currentSelected = loadSavedLanguage();
+
+    function loadSavedLanguage() {
+        try {
+            const raw = localStorage.getItem('mtrabo_selected_language');
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.code && parsed.name) {
+                    return parsed;
+                }
+            }
+        } catch (e) {
+            // Fallback to English
+        }
+        return WORLD_LANGUAGES[0];
+    }
+
+    function renderLanguageList(filterText = '') {
+        const listEl = document.getElementById('languageList');
+        const query = filterText.trim().toLowerCase();
+        listEl.innerHTML = '';
+
+        const filtered = WORLD_LANGUAGES.filter((lang) =>
+            lang.name.toLowerCase().includes(query) ||
+            lang.native.toLowerCase().includes(query) ||
+            lang.code.toLowerCase().includes(query)
+        );
+
+        document.getElementById('totalLangCount').textContent = `${filtered.length} Shown`;
+
+        filtered.forEach((lang) => {
+            const isSelected = lang.code === currentSelected.code;
+            const row = document.createElement('div');
+            row.className = `lang-row ${isSelected ? 'selected' : ''}`;
+            row.onclick = () => pickLanguage(lang);
+            row.innerHTML = `
+                <div class="lang-meta">
+                    <strong>${lang.name}</strong>
+                    <span>${lang.native}</span>
+                </div>
+                <span class="lang-code-pill">${lang.code.toUpperCase()}</span>
+            `;
+            listEl.appendChild(row);
+        });
+    }
+
+    function pickLanguage(lang) {
+        currentSelected = lang;
+        document.getElementById('activeLangBadge').textContent = `${lang.code.toUpperCase()} • ${lang.name}`;
+        document.getElementById('selectionPreview').innerHTML = `
+            Selected language: <strong>${lang.name} (${lang.code})</strong> • Direction: <strong>${lang.dir.toUpperCase()}</strong>. Tap Save & Apply Language to confirm.
+        `;
+        renderLanguageList(document.getElementById('langSearchInput').value);
+    }
+
+    function filterLanguages() {
+        renderLanguageList(document.getElementById('langSearchInput').value);
+    }
+
+    function saveLanguagePreference() {
+        try {
+            localStorage.setItem('mtrabo_selected_language', JSON.stringify(currentSelected));
+            document.documentElement.lang = currentSelected.code;
+            document.documentElement.dir = currentSelected.dir || 'ltr';
+        } catch (e) {
+            // Storage fallback
+        }
+
+        const banner = document.getElementById('statusBanner');
+        banner.style.display = 'block';
+        banner.innerHTML = `
+            Language setting accepted and saved: <strong>${currentSelected.name} (${currentSelected.code})</strong>.<br>
+            Users can change this anytime in settings.
+        `;
+    }
+
+    function goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = '../../home.html';
+        }
+    }
+
+    pickLanguage(currentSelected);
+</script>
+
+</body>
+</html>

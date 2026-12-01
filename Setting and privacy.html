@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTRABO - Settings & Privacy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #102a56 0%, #061024 62%, #020611 100%);
+      color: #f8fafc;
+      padding: 14px 12px 48px;
+    }
+
+    .sp-container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .sp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+
+    .sp-back-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sp-brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #38bdf8, #34d399, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sp-sub-label {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* Active Account Summary Banner */
+    .sp-profile-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.25), rgba(37, 99, 235, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .sp-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .sp-user-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sp-user-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sp-user-id {
+      font-family: monospace;
+      font-size: 12px;
+      color: #facc15;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Cards & Sections */
+    .sp-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .sp-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sp-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .sp-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .sp-row-text strong {
+      display: block;
+      font-size: 13px;
+      color: #f8fafc;
+    }
+
+    .sp-row-text span {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* Toggle Switch */
+    .sp-switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .sp-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .sp-slider {
+      position: absolute;
+      inset: 0;
+      background: #334155;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .sp-slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .sp-switch input:checked + .sp-slider {
+      background: #16a34a;
+    }
+
+    .sp-switch input:checked + .sp-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Inputs & Selects */
+    .sp-field {
+      margin-bottom: 10px;
+    }
+
+    .sp-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    .sp-input, .sp-select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(2, 6, 23, 0.8);
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .sp-input:focus, .sp-select:focus {
+      border-color: #38bdf8;
+    }
+
+    /* Buttons */
+    .sp-btn-gold {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #facc15, #eab308);
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sp-btn-blue {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sp-btn-green {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sp-btn-red {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sp-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* New Account Generator Box inside Settings */
+    .sp-create-box {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(56, 189, 248, 0.4);
+    }
+
+    .sp-create-box.open {
+      display: block;
+    }
+
+    .sp-id-preview {
+      font-family: monospace;
+      font-size: 17px;
+      font-weight: 900;
+      color: #facc15;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px dashed rgba(250, 204, 21, 0.7);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      margin: 8px 0 10px;
+      letter-spacing: 1.2px;
+      user-select: all;
+    }
+
+    .sp-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      z-index: 99999;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="sp-container">
+    <!-- Top Navigation Header -->
+    <div class="sp-topbar">
+      <button id="spBackHomeBtn" type="button" class="sp-back-btn">← Home</button>
+      <div>
+        <div class="sp-brand-title">MTRABO SETTINGS</div>
+        <div class="sp-sub-label">Account, Privacy & App Controls</div>
+      </div>
+      <button id="spSaveAllBtn" type="button" class="sp-btn-green">Save</button>
+    </div>
+
+    <!-- Active Account Banner -->
+    <div class="sp-profile-banner">
+      <div id="spAvatarInitials" class="sp-avatar">MT</div>
+      <div class="sp-user-meta">
+        <div id="spBannerName" class="sp-user-name">MTRABO Member</div>
+        <div id="spBannerId" class="sp-user-id">ID: MTR-0000-XXXX</div>
+      </div>
+      <button id="spToggleNewAccBtn" type="button" class="sp-btn-blue">+ New Account</button>
+    </div>
+
+    <!-- 1. ACCOUNT SETUP & CREATE ACCOUNT INSIDE SETTINGS -->
+    <div class="sp-card">
+      <div class="sp-card-header">
+        <div class="sp-card-title">1. Account & Create Account</div>
+      </div>
+
+      <div class="sp-field">
+        <label for="spEditName">Display Name</label>
+        <input id="spEditName" type="text" class="sp-input" placeholder="Your full name" />
+      </div>
+
+      <div class="sp-field">
+        <label for="spEditContact">Phone or Email</label>
+        <input id="spEditContact" type="text" class="sp-input" placeholder="Phone number or email" />
+      </div>
+
+      <div class="sp-field">
+        <label for="spEditBio">Bio / Business Tagline</label>
+        <input id="spEditBio" type="text" class="sp-input" placeholder="e.g. Seller, Creator, or MTRABO Member" />
+      </div>
+
+      <button id="spUpdateAccBtn" type="button" class="sp-btn-gold">Update Current Account</button>
+
+      <!-- Collapsible Create New Account + Unique ID inside Settings -->
+      <div id="spNewAccountPanel" class="sp-create-box">
+        <div style="font-size: 13px; font-weight: 800; color: #38bdf8; margin-bottom: 8px;">
+          Create New MTRABO Account (Unique Secret ID)
+        </div>
+
+        <div class="sp-field">
+          <label for="spNewName">New Account Full Name</label>
+          <input id="spNewName" type="text" class="sp-input" placeholder="Enter new member name" />
+        </div>
+
+        <div class="sp-field">
+          <label for="spNewContact">New Phone or Email</label>
+          <input id="spNewContact" type="text" class="sp-input" placeholder="Enter phone or email" />
+        </div>
+
+        <div class="sp-field">
+          <label for="spNewPass">New Password</label>
+          <input id="spNewPass" type="password" class="sp-input" placeholder="Create password (min 4 chars)" />
+        </div>
+
+        <button id="spCreateAccNowBtn" type="button" class="sp-btn-green" style="width:100%;">
+          Generate Unique ID & Create Account
+        </button>
+
+        <div id="spGeneratedIdBox" class="sp-id-preview">MTR-0000-XXXX</div>
+        <div class="sp-grid-2">
+          <button id="spCopyNewIdBtn" type="button" class="sp-btn-blue">📋 Copy ID</button>
+          <button id="spSaveNewIdGalleryBtn" type="button" class="sp-btn-green">🖼️ Save to Gallery</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. PRIVACY SETTINGS -->
+    <div class="sp-card">
+      <div class="sp-card-header">
+        <div class="sp-card-title">2. Privacy Controls</div>
+      </div>
+
+      <div class="sp-row">
+        <div class="sp-row-text">
+          <strong>Private Profile Mode</strong>
+          <span>Only approved followers see full profile details</span>
+        </div>
+        <label class="sp-switch">
+          <input id="spPrivateProfile" type="checkbox" />
+          <span class="sp-slider"></span>
+        </label>
+      </div>
+
+      <div class="sp-row">
+        <div class="sp-row-text">
+          <strong>Show Online Status</strong>
+          <span>Let chats and friends see when you are active</span>
+        </div>
+        <label class="sp-switch">
+          <input id="spOnlineStatus" type="checkbox" checked />
+          <span class="sp-slider"></span>
+        </label>
+      </div>
+
+      <div class="sp-row">
+        <div class="sp-row-text">
+          <strong>Allow Direct Chats & Calls</strong>
+          <span>Receive messages and video calls from members</span>
+        </div>
+        <label class="sp-switch">
+          <input id="spAllowChats" type="checkbox" checked />
+          <span class="sp-slider"></span>
+        </label>
+      </div>
+
+      <div class="sp-field" style="margin-top: 10px; margin-bottom: 0;">
+        <label for="spDefaultAudience">Default Post & Business Visibility</label>
+        <select id="spDefaultAudience" class="sp-select">
+          <option value="public">Public (Everyone)</option>
+          <option value="followers">Followers Only</option>
+          <option value="business">Business Buyers & Public</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 3. SECURITY & PASSWORD -->
+    <div class="sp-card">
+      <div class="sp-card-header">
+        <div class="sp-card-title">3. Security & Password</div>
+      </div>
+
+      <div class="sp-field">
+        <label for="spChangePassInput">Set / Update Account Password</label>
+        <input id="spChangePassInput" type="password" class="sp-input" placeholder="Enter new password" />
+      </div>
+
+      <div class="sp-grid-2">
+        <button id="spSavePassBtn" type="button" class="sp-btn-blue">Update Password</button>
+        <button id="spShowSecretBtn" type="button" class="sp-btn-green">Show My Secret ID</button>
+      </div>
+    </div>
+
+    <!-- 4. NOTIFICATIONS & LANGUAGE -->
+    <div class="sp-card">
+      <div class="sp-card-header">
+        <div class="sp-card-title">4. Notifications & Language</div>
+      </div>
+
+      <div class="sp-row">
+        <div class="sp-row-text">
+          <strong>Post, Like & Comment Alerts</strong>
+          <span>Notify when people interact with your posts</span>
+        </div>
+        <label class="sp-switch">
+          <input id="spNotifPosts" type="checkbox" checked />
+          <span class="sp-slider"></span>
+        </label>
+      </div>
+
+      <div class="sp-row">
+        <div class="sp-row-text">
+          <strong>Business, Gifts & Payments Alerts</strong>
+          <span>Notify on orders, gifts, and Tsh transactions</span>
+        </div>
+        <label class="sp-switch">
+          <input id="spNotifMoney" type="checkbox" checked />
+          <span class="sp-slider"></span>
+        </label>
+      </div>
+
+      <div class="sp-field" style="margin-top: 10px; margin-bottom: 0;">
+        <label for="spLanguageSelect">App Language</label>
+        <select id="spLanguageSelect" class="sp-select">
+          <option value="en">English</option>
+          <option value="sw">Kiswahili</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 5. QUICK PAGES & SESSION -->
+    <div class="sp-card">
+      <div class="sp-card-header">
+        <div class="sp-card-title">5. Quick Links & Session</div>
+      </div>
+
+      <div class="sp-grid-2">
+        <button id="spGoPaymentsBtn" type="button" class="sp-btn-blue">Payments</button>
+        <button id="spGoChatsBtn" type="button" class="sp-btn-blue">Chats</button>
+        <button id="spClearCacheBtn" type="button" class="sp-btn-green">Clear Temp Cache</button>
+        <button id="spLogoutBtn" type="button" class="sp-btn-red">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="spToast" class="sp-toast"></div>
+  <canvas id="spIdCanvas" width="900" height="520" style="display:none;"></canvas>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "mtrabo_settings_state";
+      const ACCOUNTS_KEY = "mtrabo_accounts";
+      const ACTIVE_KEY = "mtrabo_active_account";
+
+      const toastEl = document.getElementById("spToast");
+      let toastTimer = null;
+
+      function showToast(msg, isErr) {
+        toastEl.textContent = msg;
+        toastEl.style.background = isErr ? "#dc2626" : "#16a34a";
+        toastEl.style.display = "block";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.style.display = "none";
+        }, 2600);
+      }
+
+      function getActiveAccount() {
+        try {
+          return JSON.parse(localStorage.getItem(ACTIVE_KEY) || "null");
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setActiveAccount(acc) {
+        try {
+          localStorage.setItem(ACTIVE_KEY, JSON.stringify(acc));
+        } catch (e) {}
+      }
+
+      function createUniqueCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const stamp = Date.now().toString(36).toUpperCase().slice(-4);
+        let rand = "";
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint32Array(4);
+          window.crypto.getRandomValues(arr);
+          for (let i = 0; i < 4; i++) {
+            rand += chars.charAt(arr[i] % chars.length);
+          }
+        } else {
+          for (let j = 0; j < 4; j++) {
+            rand += chars.charAt(Math.floor(Math.random() * chars.length));
+          }
+        }
+        return "MTR-" + stamp + "-" + rand;
+      }
+
+      const editName = document.getElementById("spEditName");
+      const editContact = document.getElementById("spEditContact");
+      const editBio = document.getElementById("spEditBio");
+      const bannerName = document.getElementById("spBannerName");
+      const bannerId = document.getElementById("spBannerId");
+      const avatarInitials = document.getElementById("spAvatarInitials");
+
+      const privateProfile = document.getElementById("spPrivateProfile");
+      const onlineStatus = document.getElementById("spOnlineStatus");
+      const allowChats = document.getElementById("spAllowChats");
+      const defaultAudience = document.getElementById("spDefaultAudience");
+      const notifPosts = document.getElementById("spNotifPosts");
+      const notifMoney = document.getElementById("spNotifMoney");
+      const languageSelect = document.getElementById("spLanguageSelect");
+
+      function refreshBanner(acc) {
+        const name = (acc && acc.fullName) || editName.value.trim() || "MTRABO Member";
+        const uid = (acc && acc.uniqueId) || "MTR-0000-XXXX";
+        bannerName.textContent = name;
+        bannerId.textContent = "ID: " + uid;
+
+        const parts = name.trim().split(/\s+/);
+        const initials = parts.length >= 2
+          ? (parts[0][0] + parts[1][0]).toUpperCase()
+          : name.slice(0, 2).toUpperCase();
+        avatarInitials.textContent = initials || "MT";
+      }
+
+      function loadAllSettings() {
+        const active = getActiveAccount();
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch (e) {}
+
+        editName.value = (active && active.fullName) || saved.name || "";
+        editContact.value = (active && active.contact) || saved.contact || "";
+        editBio.value = saved.bio || "MTRABO Member · Public Feed";
+
+        privateProfile.checked = Boolean(saved.privateProfile);
+        onlineStatus.checked = saved.onlineStatus !== undefined ? Boolean(saved.onlineStatus) : true;
+        allowChats.checked = saved.allowChats !== undefined ? Boolean(saved.allowChats) : true;
+        defaultAudience.value = saved.defaultAudience || "public";
+        notifPosts.checked = saved.notifPosts !== undefined ? Boolean(saved.notifPosts) : true;
+        notifMoney.checked = saved.notifMoney !== undefined ? Boolean(saved.notifMoney) : true;
+        languageSelect.value = saved.language || "en";
+
+        refreshBanner(active);
+      }
+
+      function saveAllSettings() {
+        const payload = {
+          name: editName.value.trim(),
+          contact: editContact.value.trim(),
+          bio: editBio.value.trim(),
+          privateProfile: privateProfile.checked,
+          onlineStatus: onlineStatus.checked,
+          allowChats: allowChats.checked,
+          defaultAudience: defaultAudience.value,
+          notifPosts: notifPosts.checked,
+          notifMoney: notifMoney.checked,
+          language: languageSelect.value,
+          updatedAt: new Date().toISOString()
+        };
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {}
+
+        const active = getActiveAccount() || {};
+        if (payload.name) active.fullName = payload.name;
+        if (payload.contact) active.contact = payload.contact;
+        if (!active.uniqueId) active.uniqueId = createUniqueCode();
+        setActiveAccount(active);
+        refreshBanner(active);
+
+        showToast("All settings saved!");
+      }
+
+      // Top & Section Buttons
+      document.getElementById("spBackHomeBtn").onclick = function () {
+        window.location.href = "home.html";
+      };
+
+      document.getElementById("spSaveAllBtn").onclick = saveAllSettings;
+      document.getElementById("spUpdateAccBtn").onclick = saveAllSettings;
+
+      // Toggle Create Account Panel inside Settings
+      const newAccPanel = document.getElementById("spNewAccountPanel");
+      document.getElementById("spToggleNewAccBtn").onclick = function () {
+        newAccPanel.classList.toggle("open");
+      };
+
+      let latestCreatedId = "";
+      let latestCreatedName = "";
+
+      document.getElementById("spCreateAccNowBtn").onclick = function () {
+        const nName = document.getElementById("spNewName").value.trim();
+        const nContact = document.getElementById("spNewContact").value.trim();
+        const nPass = document.getElementById("spNewPass").value;
+
+        if (!nName || !nContact || nPass.length < 4) {
+          showToast("Enter name, contact, and password (4+ chars).", true);
+          return;
+        }
+
+        const uid = createUniqueCode();
+        latestCreatedId = uid;
+        latestCreatedName = nName;
+
+        const newAccount = {
+          fullName: nName,
+          contact: nContact,
+          password: nPass,
+          uniqueId: uid,
+          createdAt: new Date().toISOString()
+        };
+
+        try {
+          const all = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
+          all.push(newAccount);
+          localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(all));
+        } catch (e) {}
+
+        setActiveAccount(newAccount);
+        editName.value = nName;
+        editContact.value = nContact;
+        document.getElementById("spGeneratedIdBox").textContent = uid;
+        refreshBanner(newAccount);
+        showToast("New account created! ID: " + uid);
+      };
+
+      function copyTextHelper(val) {
+        if (!val || val === "MTR-0000-XXXX") {
+          showToast("Create or select an ID first.", true);
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            showToast("Copied: " + val);
+          }).catch(function () {
+            fallbackCopy(val);
+          });
+        } else {
+          fallbackCopy(val);
+        }
+      }
+
+      function fallbackCopy(val) {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Copied: " + val);
+      }
+
+      document.getElementById("spCopyNewIdBtn").onclick = function () {
+        const val = latestCreatedId || document.getElementById("spGeneratedIdBox").textContent.trim();
+        copyTextHelper(val);
+      };
+
+      document.getElementById("spSaveNewIdGalleryBtn").onclick = function () {
+        const active = getActiveAccount();
+        const codeToSave = latestCreatedId || (active && active.uniqueId) || "";
+        const ownerName = latestCreatedName || (active && active.fullName) || editName.value.trim() || "MTRABO Member";
+
+        if (!codeToSave) {
+          showToast("No Unique ID available to save.", true);
+          return;
+        }
+
+        const canvas = document.getElementById("spIdCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const grad = ctx.createLinearGradient(0, 0, 900, 520);
+        grad.addColorStop(0, "#091f42");
+        grad.addColorStop(1, "#030917");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 900, 520);
+
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(24, 24, 852, 472);
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 40px sans-serif";
+        ctx.fillText("MTRABO UNIQUE SECRET ID", 58, 92);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "26px sans-serif";
+        ctx.fillText("Member: " + ownerName, 58, 162);
+
+        ctx.fillStyle = "#020617";
+        ctx.fillRect(58, 225, 784, 125);
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(58, 225, 784, 125);
+
+        ctx.fillStyle = "#facc15";
+        ctx.font = "bold 50px monospace";
+        ctx.fillText(codeToSave, 96, 304);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "22px sans-serif";
+        ctx.fillText("Saved from MTRABO Settings & Privacy.", 58, 426);
+
+        const link = document.createElement("a");
+        link.download = "MTRABO-ID-" + codeToSave + ".png";
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        showToast("Saved ID card to Gallery / Downloads!");
+      };
+
+      document.getElementById("spSavePassBtn").onclick = function () {
+        const newPass = document.getElementById("spChangePassInput").value;
+        if (newPass.length < 4) {
+          showToast("Password must be at least 4 characters.", true);
+          return;
+        }
+        const active = getActiveAccount() || {};
+        active.password = newPass;
+        setActiveAccount(active);
+        document.getElementById("spChangePassInput").value = "";
+        showToast("Password updated!");
+      };
+
+      document.getElementById("spShowSecretBtn").onclick = function () {
+        const active = getActiveAccount();
+        const idVal = (active && active.uniqueId) || "MTR-0000-XXXX";
+        showToast("Your Secret ID: " + idVal);
+      };
+
+      document.getElementById("spGoPaymentsBtn").onclick = function () {
+        window.location.href = "payments.html";
+      };
+
+      document.getElementById("spGoChatsBtn").onclick = function () {
+        window.location.href = "Chats.html";
+      };
+
+      document.getElementById("spClearCacheBtn").onclick = function () {
+        try {
+          sessionStorage.clear();
+        } catch (e) {}
+        showToast("Temporary cache cleared!");
+      };
+
+      document.getElementById("spLogoutBtn").onclick = function () {
+        try {
+          localStorage.removeItem(ACTIVE_KEY);
+        } catch (e) {}
+        window.location.href = "Logout.html";
+      };
+
+      loadAllSettings();
+    })();
+  </script>
+</body>
+</html>
