@@ -1,286 +1,111 @@
-<script>
-(function () {
-  const rawUser = localStorage.getItem("mtrabo_user");
-  const user = rawUser ? JSON.parse(rawUser) : null;
-
-  // Redirect back to signin.html if not signed in
-  if (!user || !user.loggedIn) {
-    window.location.replace("signin.html");
-    return;
-  }
-
-  const userName = user.name || "Mussa Justine";
-  const userRole = user.role || "MTRABO Member · Public Feed";
-
-  // Update user name and role elements
-  document.querySelectorAll("[data-mtrabo-name], .user-name, #profileName").forEach((el) => {
-    el.textContent = userName;
-  });
-
-  document.querySelectorAll("h1, h2, h3, h4, strong, span, div").forEach((el) => {
-    if (el.children.length === 0 && el.textContent.trim() === "Mussa Justine") {
-      el.textContent = userName;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTRABO - Register &amp; Sign In</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: #0b132b;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
     }
-    if (el.children.length === 0 && el.textContent.trim().startsWith("MTRABO Member")) {
-      el.textContent = userRole;
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #1c2541;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
-  });
-
-  // Page routes for navigation buttons
-  const pageMap = {
-    groups: "Groups.html",
-    group: "Groups.html",
-    chats: "Chats.html",
-    chat: "Chats.html",
-    settings: "Setting and privacy.html",
-    setting: "Setting and privacy.html",
-    support: "Support.html",
-    logout: "signin.html",
-    signin: "signin.html",
-    home: "Home.html"
-  };
-
-  function openTargetPage(target) {
-    if (!target) return;
-    if (target === "signin.html" || target === "Logout") {
-      localStorage.removeItem("mtrabo_user");
-      window.location.href = "signin.html";
-      return;
+    h1 { margin: 0 0 6px; font-size: 26px; color: #5bc0be; }
+    p.sub { margin: 0 0 18px; color: #cbd5e1; font-size: 14px; }
+    label { display: block; margin-top: 12px; font-size: 14px; color: #e2e8f0; }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #3a506b;
+      background: #0b132b;
+      color: #ffffff;
+      font-size: 15px;
     }
-    window.location.href = target;
-  }
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .msg {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #fde047;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>MTRABO</h1>
+    <p class="sub">Register first to enter your Home page.</p>
 
-  // Handle elements with data-target
-  document.querySelectorAll("[data-target]").forEach((el) => {
-    if (el.dataset.mtraboNavBound) return;
-    el.dataset.mtraboNavBound = "1";
-    el.addEventListener("click", function (e) {
+    <form id="registerForm">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" placeholder="Enter your full name" required />
+
+      <label for="contactInfo">Phone or Email</label>
+      <input type="text" id="contactInfo" placeholder="Enter phone or email" required />
+
+      <label for="accountRole">Account Type</label>
+      <select id="accountRole">
+        <option value="MTRABO Member · Public Feed">Member / Public Feed</option>
+        <option value="MTRABO Business · Seller">Business / Seller</option>
+        <option value="MTRABO Creator">Creator</option>
+      </select>
+
+      <button type="submit">Register &amp; Enter Home</button>
+    </form>
+
+    <div class="msg" id="statusMsg"></div>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      openTargetPage(el.getAttribute("data-target"));
-    });
-  });
+      const fullName = document.getElementById("fullName").value.trim();
+      const contactInfo = document.getElementById("contactInfo").value.trim();
+      const accountRole = document.getElementById("accountRole").value;
 
-  // Handle clickable buttons and links (including Groups, Chats, Settings, Support, Logout)
-  document.querySelectorAll("button, a").forEach((el) => {
-    if (el.dataset.mtraboActionBound) return;
-    const label = (el.textContent || "").trim().toLowerCase();
-
-    if (pageMap[label]) {
-      const href = el.getAttribute("href");
-      if (!href || href === "#" || href.trim() === "") {
-        el.dataset.mtraboActionBound = "1";
-        el.addEventListener("click", function (e) {
-          e.preventDefault();
-          openTargetPage(pageMap[label]);
-        });
+      if (!fullName || !contactInfo) {
+        document.getElementById("statusMsg").textContent = "Please fill in your name and phone or email.";
+        return;
       }
-    }
 
-    // Like button toggle
-    if (/^like(\s*\(\d+\))?$/i.test(el.textContent.trim())) {
-      el.dataset.mtraboActionBound = "1";
-      el.addEventListener("click", function () {
-        const match = el.textContent.match(/\((\d+)\)/);
-        const count = match ? parseInt(match[1], 10) : 0;
-        const liked = el.dataset.liked === "1";
-        const next = liked ? Math.max(0, count - 1) : count + 1;
-        el.dataset.liked = liked ? "0" : "1";
-        el.textContent = "Like (" + next + ")";
-      });
-    }
+      const userData = {
+        name: fullName,
+        contact: contactInfo,
+        role: accountRole,
+        loggedIn: true,
+        registeredAt: new Date().toISOString()
+      };
 
-    // Comment button prompt & counter
-    if (/^comment(\s*\(\d+\))?$/i.test(el.textContent.trim())) {
-      el.dataset.mtraboActionBound = "1";
-      el.addEventListener("click", function () {
-        const reply = prompt("Write a comment:");
-        if (reply && reply.trim()) {
-          const match = el.textContent.match(/\((\d+)\)/);
-          const count = match ? parseInt(match[1], 10) : 0;
-          el.textContent = "Comment (" + (count + 1) + ")";
-        }
-      });
-    }
-
-    // Share button
-    if (/^share$/i.test(el.textContent.trim())) {
-      el.dataset.mtraboActionBound = "1";
-      el.addEventListener("click", function () {
-        if (navigator.share) {
-          navigator.share({ title: "MTRABO", url: window.location.href }).catch(() => {});
-        } else {
-          alert("Link copied/ready: " + window.location.href);
-        }
-      });
-    }
-
-    // Post button quick publish feedback
-    if (/^post$/i.test(el.textContent.trim())) {
-      el.dataset.mtraboActionBound = "1";
-      el.addEventListener("click", function (e) {
-        const card = el.closest(".card, form, section, div") || document.body;
-        const textarea = card.querySelector("textarea");
-        const priceInput = card.querySelector("input[type='text'], input[type='number']");
-        const textVal = textarea ? textarea.value.trim() : "";
-        const priceVal = priceInput ? priceInput.value.trim() : "";
-
-        if (!textVal && !priceVal) return;
-        e.preventDefault();
-
-        const feedItem = document.createElement("div");
-        feedItem.style.cssText = "background:#1c2541;color:#fff;padding:14px;border-radius:12px;margin-top:14px;border:1px solid #3a506b;";
-        feedItem.innerHTML =
-          "<strong>" + userName + "</strong>" +
-          (priceVal ? " <span style='color:#facc15;float:right;'>" + priceVal + "</span>" : "") +
-          "<p style='margin:8px 0 0;'>" + (textVal || "New post") + "</p>";
-
-        card.insertAdjacentElement("afterend", feedItem);
-        if (textarea) textarea.value = "";
-      });
-    }
-  });
-})();
-</script>
-<script>
-(function () {
-  const rawUser = localStorage.getItem("mtrabo_user");
-  const user = rawUser ? JSON.parse(rawUser) : null;
-
-  // Redirect back to signin.html if not signed in
-  if (!user || !user.loggedIn) {
-    window.location.replace("signin.html");
-    return;
-  }
-
-  const userName = user.name || "Mussa Justine";
-  const userRole = user.role || "MTRABO Member · Public Feed";
-
-  // Update user name and role elements
-  document.querySelectorAll("[data-mtrabo-name], .user-name, #profileName").forEach((el) => {
-    el.textContent = userName;
-  });
-
-  document.querySelectorAll("h1, h2, h3, h4, strong, span, div").forEach((el) => {
-    if (el.children.length === 0 && el.textContent.trim() === "Mussa Justine") {
-      el.textContent = userName;
-    }
-    if (el.children.length === 0 && el.textContent.trim().startsWith("MTRABO Member")) {
-      el.textContent = userRole;
-    }
-  });
-
-  // Page routes for navigation buttons
-  const pageMap = {
-    groups: "Groups.html",
-    group: "Groups.html",
-    chats: "Chats.html",
-    chat: "Chats.html",
-    settings: "Setting and privacy.html",
-    setting: "Setting and privacy.html",
-    support: "Support.html",
-    logout: "signin.html",
-    signin: "signin.html",
-    home: "Home.html"
-  };
-
-  function openTargetPage(target) {
-    if (!target) return;
-    if (target === "signin.html" || target === "Logout") {
-      localStorage.removeItem("mtrabo_user");
-      window.location.href = "signin.html";
-      return;
-    }
-    window.location.href = target;
-  }
-
-  // Handle elements with data-target
-  document.querySelectorAll("[data-target]").forEach((el) => {
-    if (el.dataset.mtraboNavBound) return;
-    el.dataset.mtraboNavBound = "1";
-    el.addEventListener("click", function (e) {
-      e.preventDefault();
-      openTargetPage(el.getAttribute("data-target"));
+      localStorage.setItem("mtrabo_user", JSON.stringify(userData));
+      document.getElementById("statusMsg").textContent = "Registration complete! Opening Home.html...";
+      window.location.replace("Home.html");
     });
-  });
-
-  // Handle clickable buttons and links (including Groups, Chats, Settings, Support, Logout)
-  document.querySelectorAll("button, a").forEach((el) => {
-    if (el.dataset.mtraboActionBound) return;
-    const label = (el.textContent || "").trim().toLowerCase();
-
-    if (pageMap[label]) {
-      const href = el.getAttribute("href");
-      if (!href || href === "#" || href.trim() === "") {
-        el.dataset.mtraboActionBound = "1";
-        el.addEventListener("click", function (e) {
-          e.preventDefault();
-          openTargetPage(pageMap[label]);
-        });
-      }
-    }
-
-    // Like button toggle
-    if (/^like(\s*\(\d+\))?$/i.test(el.textContent.trim())) {
-      el.dataset.mtraboActionBound = "1";
-      el.addEventListener("click", function () {
-        const match = el.textContent.match(/\((\d+)\)/);
-        const count = match ? parseInt(match[1], 10) : 0;
-        const liked = el.dataset.liked === "1";
-        const next = liked ? Math.max(0, count - 1) : count + 1;
-        el.dataset.liked = liked ? "0" : "1";
-        el.textContent = "Like (" + next + ")";
-      });
-    }
-
-    // Comment button prompt & counter
-    if (/^comment(\s*\(\d+\))?$/i.test(el.textContent.trim())) {
-      el.dataset.mtraboActionBound = "1";
-      el.addEventListener("click", function () {
-        const reply = prompt("Write a comment:");
-        if (reply && reply.trim()) {
-          const match = el.textContent.match(/\((\d+)\)/);
-          const count = match ? parseInt(match[1], 10) : 0;
-          el.textContent = "Comment (" + (count + 1) + ")";
-        }
-      });
-    }
-
-    // Share button
-    if (/^share$/i.test(el.textContent.trim())) {
-      el.dataset.mtraboActionBound = "1";
-      el.addEventListener("click", function () {
-        if (navigator.share) {
-          navigator.share({ title: "MTRABO", url: window.location.href }).catch(() => {});
-        } else {
-          alert("Link copied/ready: " + window.location.href);
-        }
-      });
-    }
-
-    // Post button quick publish feedback
-    if (/^post$/i.test(el.textContent.trim())) {
-      el.dataset.mtraboActionBound = "1";
-      el.addEventListener("click", function (e) {
-        const card = el.closest(".card, form, section, div") || document.body;
-        const textarea = card.querySelector("textarea");
-        const priceInput = card.querySelector("input[type='text'], input[type='number']");
-        const textVal = textarea ? textarea.value.trim() : "";
-        const priceVal = priceInput ? priceInput.value.trim() : "";
-
-        if (!textVal && !priceVal) return;
-        e.preventDefault();
-
-        const feedItem = document.createElement("div");
-        feedItem.style.cssText = "background:#1c2541;color:#fff;padding:14px;border-radius:12px;margin-top:14px;border:1px solid #3a506b;";
-        feedItem.innerHTML =
-          "<strong>" + userName + "</strong>" +
-          (priceVal ? " <span style='color:#facc15;float:right;'>" + priceVal + "</span>" : "") +
-          "<p style='margin:8px 0 0;'>" + (textVal || "New post") + "</p>";
-
-        card.insertAdjacentElement("afterend", feedItem);
-        if (textarea) textarea.value = "";
-      });
-    }
-  });
-})();
-</script>
+  </script>
+</body>
+</html>
