@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MTRABO - Register &amp; Sign In</title>
+  <title>MTRABO - Create Account</title>
   <style>
     * { box-sizing: border-box; font-family: Arial, sans-serif; }
     body {
@@ -13,210 +13,243 @@
       min-height: 100vh;
       padding: 10px;
     }
-    .page-wrap {
+    .page-shell {
       width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
+      max-width: 620px;
+      margin: 0 auto 30px;
     }
-    .top-logo-area {
+    .logo-top {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 18px 10px 14px;
+      padding: 16px 8px 14px;
     }
-    .m-logo {
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
+    .m-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
       background: linear-gradient(135deg, #2563eb, #06b6d4);
       border: 3px solid #facc15;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 44px;
+      font-size: 46px;
       font-weight: 900;
       color: #ffffff;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45);
     }
-    .card {
+    .signup-box {
       width: 100%;
       background: #1c2541;
       border-radius: 18px;
       padding: 22px 18px 26px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       border: 1px solid #3a506b;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    .brand-banner {
+    .hero-banner {
       background: linear-gradient(135deg, #1d4ed8, #0f172a);
       border: 1px solid #38bdf8;
       border-radius: 14px;
       padding: 18px 14px;
-      margin-bottom: 18px;
       text-align: center;
+      margin-bottom: 18px;
     }
     h1 {
       margin: 0 0 6px;
-      font-size: 30px;
-      letter-spacing: 1px;
+      font-size: 32px;
       color: #5bc0be;
     }
-    p.sub {
+    .hero-sub {
       margin: 0;
+      font-size: 15px;
       color: #e2e8f0;
-      font-size: 14px;
       line-height: 1.45;
     }
     label {
       display: block;
-      margin-top: 15px;
-      font-size: 15px;
+      margin-top: 16px;
+      font-size: 16px;
       font-weight: bold;
-      color: #f8fafc;
+      color: #ffffff;
     }
     input, select {
       width: 100%;
-      padding: 15px 14px;
-      margin-top: 7px;
-      border-radius: 11px;
+      padding: 16px 14px;
+      margin-top: 8px;
+      border-radius: 12px;
       border: 1px solid #475569;
       background: #0b132b;
       color: #ffffff;
       font-size: 16px;
     }
-    button {
+    .submit-big {
       width: 100%;
-      padding: 16px;
-      margin-top: 22px;
+      padding: 17px;
+      margin-top: 24px;
       border: none;
       border-radius: 12px;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
       background: #2563eb;
       color: #ffffff;
-    }
-    .msg {
-      margin-top: 14px;
-      font-size: 14px;
-      color: #fde047;
-      min-height: 22px;
-      text-align: center;
+      font-size: 18px;
       font-weight: bold;
+      cursor: pointer;
+    }
+    .error-msg {
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #fca5a5;
+      text-align: center;
+      min-height: 22px;
+    }
+    .ok-msg {
+      color: #fde047;
     }
   </style>
 </head>
 <body>
-  <div class="page-wrap">
-    <div class="top-logo-area">
-      <div class="m-logo">M</div>
+  <div class="page-shell">
+    <div class="logo-top">
+      <div class="m-badge">M</div>
     </div>
 
-    <div class="card">
-      <div class="brand-banner">
+    <div class="signup-box">
+      <div class="hero-banner">
         <h1>MTRABO</h1>
-        <p class="sub">Register first to enter Home. Your unique MTRABO ID and profile card image are created automatically.</p>
+        <p class="hero-sub">Create your new MTRABO account with valid name, email, phone, and eligible age to enter Home.</p>
       </div>
 
-      <form id="registerForm">
+      <form id="createAccountForm" novalidate>
         <label for="fullName">Full Name</label>
-        <input type="text" id="fullName" placeholder="Enter your full name" required />
+        <input type="text" id="fullName" placeholder="e.g. Mussa Justine" required />
 
-        <label for="contactInfo">Phone or Email</label>
-        <input type="text" id="contactInfo" placeholder="Enter phone or email" required />
+        <label for="emailAddr">Valid Email Address</label>
+        <input type="email" id="emailAddr" placeholder="e.g. name@gmail.com" required />
 
-        <label for="accountRole">Account Type</label>
-        <select id="accountRole">
+        <label for="phoneNum">Phone Number</label>
+        <input type="tel" id="phoneNum" placeholder="e.g. +255 712 000 000" required />
+
+        <label for="userAge">Your Age (Must be 13+)</label>
+        <input type="number" id="userAge" min="1" max="120" placeholder="Enter your age (e.g. 22)" required />
+
+        <label for="acctType">Account Type</label>
+        <select id="acctType">
           <option value="MTRABO Member · Public Feed">Member / Public Feed</option>
           <option value="MTRABO Business · Seller">Business / Seller</option>
           <option value="MTRABO Creator">Creator</option>
         </select>
 
-        <button type="submit" id="registerSubmitBtn">Register &amp; Enter Home</button>
+        <button type="submit" class="submit-big">Create Account &amp; Enter Home</button>
       </form>
 
-      <div class="msg" id="statusMsg"></div>
+      <div class="error-msg" id="formFeedback"></div>
     </div>
   </div>
 
   <script>
-    function generateMtraboNumber() {
-      const randomSix = Math.floor(100000 + Math.random() * 900000);
-      return "MTB-" + randomSix;
+    function isValidEmailStrict(email) {
+      const clean = email.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(clean)) return false;
+      const domain = clean.split("@")[1];
+      const blockedOrFake = ["test.com", "example.com", "fake.com", "invalid.com", "asdf.com", "mailinator.com"];
+      if (blockedOrFake.includes(domain)) return false;
+      return true;
     }
 
-    function createProfileCardImage(fullName, mtraboId) {
+    function isValidPhoneStrict(phone) {
+      const digits = phone.replace(/\D/g, "");
+      return digits.length >= 9 && digits.length <= 15;
+    }
+
+    function buildMtraboCard(name, idCode) {
       const canvas = document.createElement("canvas");
       canvas.width = 600;
       canvas.height = 600;
       const ctx = canvas.getContext("2d");
 
-      const grad = ctx.createLinearGradient(0, 0, 600, 600);
-      grad.addColorStop(0, "#1d4ed8");
-      grad.addColorStop(1, "#0f172a");
-      ctx.fillStyle = grad;
+      const g = ctx.createLinearGradient(0, 0, 600, 600);
+      g.addColorStop(0, "#1d4ed8");
+      g.addColorStop(1, "#0f172a");
+      ctx.fillStyle = g;
       ctx.fillRect(0, 0, 600, 600);
 
       ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 14;
       ctx.beginPath();
-      ctx.arc(300, 240, 140, 0, Math.PI * 2);
+      ctx.arc(300, 235, 135, 0, Math.PI * 2);
       ctx.stroke();
 
-      const parts = fullName.trim().split(/\s+/);
+      const parts = name.trim().split(/\s+/);
       const initials = ((parts[0]?.[0] || "M") + (parts[1]?.[0] || parts[0]?.[1] || "T")).toUpperCase();
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 96px Arial";
+      ctx.font = "bold 94px Arial";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(initials, 300, 245);
+      ctx.fillText(initials, 300, 240);
 
       ctx.fillStyle = "#facc15";
-      ctx.fillRect(80, 430, 440, 72);
+      ctx.fillRect(80, 425, 440, 74);
       ctx.fillStyle = "#0b132b";
       ctx.font = "bold 36px Arial";
-      ctx.fillText(mtraboId, 300, 467);
+      ctx.fillText(idCode, 300, 463);
 
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "bold 22px Arial";
-      ctx.fillText("MTRABO VERIFIED ID", 300, 545);
+      ctx.fillText("MTRABO ACCOUNT VERIFIED", 300, 542);
 
       return canvas.toDataURL("image/png");
     }
 
-    document.getElementById("registerForm").addEventListener("submit", function (e) {
+    document.getElementById("createAccountForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const fullName = document.getElementById("fullName").value.trim();
-      const contactInfo = document.getElementById("contactInfo").value.trim();
-      const accountRole = document.getElementById("accountRole").value;
-      const msgEl = document.getElementById("statusMsg");
+      const emailAddr = document.getElementById("emailAddr").value.trim();
+      const phoneNum = document.getElementById("phoneNum").value.trim();
+      const ageVal = Number(document.getElementById("userAge").value);
+      const acctType = document.getElementById("acctType").value;
+      const fb = document.getElementById("formFeedback");
 
-      if (!fullName || !contactInfo) {
-        msgEl.textContent = "Please fill in your name and phone or email.";
+      fb.classList.remove("ok-msg");
+
+      if (fullName.length < 2) {
+        fb.textContent = "Please enter your full name (at least 2 characters).";
+        return;
+      }
+      if (!isValidEmailStrict(emailAddr)) {
+        fb.textContent = "Invalid email format or placeholder domain. Enter a real email like name@gmail.com.";
+        return;
+      }
+      if (!isValidPhoneStrict(phoneNum)) {
+        fb.textContent = "Please enter a valid phone number (9 to 15 digits).";
+        return;
+      }
+      if (!ageVal || ageVal < 13 || ageVal > 120) {
+        fb.textContent = "Eligible age is 13 years or older. Please enter a valid age.";
         return;
       }
 
-      const mtraboId = generateMtraboNumber();
-      let avatarDataUrl = "";
+      const mtraboId = "MTB-" + Math.floor(100000 + Math.random() * 900000);
+      let avatarUrl = "";
       try {
-        avatarDataUrl = createProfileCardImage(fullName, mtraboId);
+        avatarUrl = buildMtraboCard(fullName, mtraboId);
       } catch (_) {}
 
-      const userData = {
+      const accountObj = {
         name: fullName,
-        contact: contactInfo,
+        email: emailAddr,
+        contact: phoneNum,
+        age: ageVal,
         mtraboId: mtraboId,
-        role: accountRole,
-        avatar: avatarDataUrl,
+        role: acctType,
+        avatar: avatarUrl,
         loggedIn: true,
-        registeredAt: new Date().toISOString()
+        createdAt: new Date().toISOString()
       };
 
-      try {
-        localStorage.setItem("mtrabo_user", JSON.stringify(userData));
-      } catch (_) {}
+      localStorage.setItem("mtrabo_user", JSON.stringify(accountObj));
+      fb.classList.add("ok-msg");
+      fb.textContent = "Account created (" + mtraboId + ")! Entering Home.html...";
 
-      msgEl.textContent = "ID " + mtraboId + " created! Opening Home.html...";
       setTimeout(function () {
         window.location.assign("Home.html");
       }, 250);
