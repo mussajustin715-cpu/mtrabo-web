@@ -10,57 +10,88 @@
       margin: 0;
       background: #0b132b;
       color: #ffffff;
+      min-height: 100vh;
+      padding: 12px;
       display: flex;
       justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px;
+      align-items: stretch;
     }
     .card {
       width: 100%;
-      max-width: 420px;
+      max-width: 540px;
       background: #1c2541;
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      border: 1px solid #3a506b;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-    h1 { margin: 0 0 6px; font-size: 26px; color: #5bc0be; }
-    p.sub { margin: 0 0 18px; color: #cbd5e1; font-size: 14px; }
-    label { display: block; margin-top: 12px; font-size: 14px; color: #e2e8f0; }
+    .brand-banner {
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      border: 1px solid #38bdf8;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 32px;
+      letter-spacing: 1px;
+      color: #5bc0be;
+    }
+    p.sub {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    label {
+      display: block;
+      margin-top: 16px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #f8fafc;
+    }
     input, select {
       width: 100%;
-      padding: 12px;
-      margin-top: 6px;
-      border-radius: 8px;
-      border: 1px solid #3a506b;
+      padding: 15px 14px;
+      margin-top: 8px;
+      border-radius: 11px;
+      border: 1px solid #475569;
       background: #0b132b;
       color: #ffffff;
-      font-size: 15px;
+      font-size: 16px;
     }
     button {
       width: 100%;
-      padding: 13px;
-      margin-top: 20px;
+      padding: 16px;
+      margin-top: 24px;
       border: none;
-      border-radius: 8px;
-      font-size: 16px;
+      border-radius: 12px;
+      font-size: 17px;
       font-weight: bold;
       cursor: pointer;
       background: #2563eb;
       color: #ffffff;
     }
     .msg {
-      margin-top: 12px;
-      font-size: 13px;
+      margin-top: 14px;
+      font-size: 14px;
       color: #fde047;
-      min-height: 18px;
+      min-height: 20px;
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>MTRABO</h1>
-    <p class="sub">Register first to enter your Home page.</p>
+    <div class="brand-banner">
+      <h1>MTRABO</h1>
+      <p class="sub">Register first to enter Home. Your unique MTRABO ID and profile card image are created automatically.</p>
+    </div>
 
     <form id="registerForm">
       <label for="fullName">Full Name</label>
@@ -83,6 +114,50 @@
   </div>
 
   <script>
+    function generateMtraboNumber() {
+      const randomSix = Math.floor(100000 + Math.random() * 900000);
+      return "MTB-" + randomSix;
+    }
+
+    function createProfileCardImage(fullName, mtraboId) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 600;
+      canvas.height = 600;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 600, 600);
+      grad.addColorStop(0, "#1d4ed8");
+      grad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 600, 600);
+
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.arc(300, 240, 140, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const parts = fullName.trim().split(/\s+/);
+      const initials = ((parts[0]?.[0] || "M") + (parts[1]?.[0] || parts[0]?.[1] || "T")).toUpperCase();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 96px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(initials, 300, 245);
+
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(80, 430, 440, 72);
+      ctx.fillStyle = "#0b132b";
+      ctx.font = "bold 36px Arial";
+      ctx.fillText(mtraboId, 300, 467);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 22px Arial";
+      ctx.fillText("MTRABO VERIFIED ID", 300, 545);
+
+      return canvas.toDataURL("image/png");
+    }
+
     document.getElementById("registerForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const fullName = document.getElementById("fullName").value.trim();
@@ -94,18 +169,24 @@
         return;
       }
 
+      const mtraboId = generateMtraboNumber();
+      const avatarDataUrl = createProfileCardImage(fullName, mtraboId);
+
       const userData = {
         name: fullName,
         contact: contactInfo,
+        mtraboId: mtraboId,
         role: accountRole,
+        avatar: avatarDataUrl,
         loggedIn: true,
         registeredAt: new Date().toISOString()
       };
 
       localStorage.setItem("mtrabo_user", JSON.stringify(userData));
-      document.getElementById("statusMsg").textContent = "Registration complete! Opening Home.html...";
-      window.location.replace("Home.html");
+      document.getElementById("statusMsg").textContent = "ID " + mtraboId + " created! Opening Home.html...";
+      window.location.href = "Home.html";
     });
   </script>
 </body>
 </html>
+
