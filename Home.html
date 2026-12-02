@@ -1,788 +1,686 @@
 <script>
 (function () {
-  if (window.__mtraboCompleteHomeEngine) return;
-  window.__mtraboCompleteHomeEngine = true;
+  if (window.__mtraboHomeReady) return;
+  window.__mtraboHomeReady = true;
 
-  const rawUser = localStorage.getItem("mtrabo_user");
-  const user = rawUser ? JSON.parse(rawUser) : null;
-  if (!user || !user.loggedIn) {
-    window.location.replace("signin.html");
-    return;
-  }
+  try {
+    const rawUser = localStorage.getItem("mtrabo_user");
+    const user = rawUser ? JSON.parse(rawUser) : null;
 
-  const settings = JSON.parse(localStorage.getItem("mtrabo_settings") || "{}");
-  const memberName = user.name || "Mussa Justine";
-  const memberId = user.mtraboId || "";
-  const defaultBusinessName = settings.bankAccountName || user.username || "MTRABO Store";
-  const defaultPhone = settings.mobileMoney || user.contact || "+255 700 000 000";
-  const defaultCurrency = settings.currencyFormat || "Tsh";
-
-  // Short online songs library (auto-matched or manually picked)
-  const shortOnlineSongs = [
-    {
-      id: "auto-photo",
-      title: "Photo Story Short Beat (15s)",
-      mood: "photo",
-      url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-    },
-    {
-      id: "auto-video",
-      title: "Reel & Video Vibe Short (20s)",
-      mood: "video",
-      url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
-    },
-    {
-      id: "auto-biz",
-      title: "Market & Hustle Short Loop (15s)",
-      mood: "business",
-      url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+    // Redirect back to signin.html if registration/login is missing
+    if (!user || !user.loggedIn || !user.name) {
+      window.location.replace("signin.html");
+      return;
     }
-  ];
 
-  let reelsStore = JSON.parse(localStorage.getItem("mtrabo_reels_items") || "[]");
-  if (!reelsStore.length) {
-    reelsStore = [
+    const userName = user.name;
+    const userId = user.mtraboId || "";
+    const userRole = user.role || "MTRABO Member · Public Feed";
+    const settings = JSON.parse(localStorage.getItem("mtrabo_settings") || "{}");
+    const defaultBiz = settings.bankAccountName || user.username || "MTRABO Store";
+    const defaultPhone = settings.mobileMoney || user.contact || "+255 700 000 000";
+    const defaultCurrency = settings.currencyFormat || "Tsh";
+
+    // Short online songs library (auto-matched or manually chosen)
+    const shortSongs = [
       {
-        id: "demo-reel-1",
-        author: memberName,
-        business: defaultBusinessName || "Mobile Store",
-        price: "Tsh 450,000/=",
-        phone: defaultPhone,
-        delivery: "Nationwide",
-        caption: "Brand new smartphones available in our store at an affordable price. Place your order now!",
-        songTitle: shortOnlineSongs[2].title,
-        songUrl: shortOnlineSongs[2].url,
-        styleMode: "solid",
-        bgColor: "#0f172a",
-        textColor: "#ffffff",
-        mediaType: "card",
-        mediaUrls: [],
-        likes: 1000,
-        comments: 22,
-        shares: 34,
-        saves: 7,
-        liked: false,
-        saved: false
+        title: "Photo Story Short Beat (15s)",
+        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+      },
+      {
+        title: "Reel & Video Vibe Short (20s)",
+        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+      },
+      {
+        title: "Market & Hustle Short Loop (15s)",
+        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
       }
     ];
-  }
 
-  // Inject CSS animations for dancing/cycling colors & auto-changing photos
-  const styleTag = document.createElement("style");
-  styleTag.textContent = `
-    @keyframes mtraboDanceColor {
-      0% { background-color: #1d4ed8; filter: hue-rotate(0deg); }
-      25% { background-color: #7e22ce; filter: hue-rotate(45deg); }
-      50% { background-color: #be185d; filter: hue-rotate(90deg); }
-      75% { background-color: #047857; filter: hue-rotate(135deg); }
-      100% { background-color: #1d4ed8; filter: hue-rotate(360deg); }
+    let joinedGroups = JSON.parse(localStorage.getItem("mtrabo_joined_groups") || '["M-Trabo Official"]');
+    let reelsList = JSON.parse(localStorage.getItem("mtrabo_reels_items") || "[]");
+    if (!reelsList.length) {
+      reelsList = [
+        {
+          id: "default-reel-1",
+          author: userName,
+          business: defaultBiz || "Mobile Store",
+          price: "Tsh 450,000/=",
+          phone: defaultPhone,
+          delivery: "Nationwide",
+          caption: "Brand new smartphones available in our store at an affordable price. Place your order now!",
+          songTitle: shortSongs[2].title,
+          songUrl: shortSongs[2].url,
+          styleMode: "solid",
+          bgColor: "#0f172a",
+          photo: "",
+          likes: 1000,
+          comments: 22,
+          shares: 34,
+          saves: 7,
+          liked: false,
+          saved: false
+        }
+      ];
     }
-    .mtrabo-dance-bg {
-      animation: mtraboDanceColor 4.5s infinite linear !important;
-    }
-    @keyframes mtraboRecPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.04); }
-    }
-    .mtrabo-rec-badge {
-      animation: mtraboRecPulse 1s infinite ease-in-out;
-    }
-  `;
-  document.head.appendChild(styleTag);
 
-  // =========================================================================
-  // 1. LIVE VIDEO RECORDER WITH MINUTES & SECONDS COUNTER (MM:SS)
-  // =========================================================================
-  const liveModal = document.createElement("div");
-  liveModal.id = "mtraboLiveRecorderModal";
-  liveModal.style.cssText =
-    "display:none;position:fixed;inset:0;background:rgba(2,6,23,0.92);z-index:10000;padding:14px;overflow-y:auto;font-family:Arial,sans-serif;color:#fff;";
+    // Update profile name, role, ID, and generated avatar card
+    document.querySelectorAll("[data-mtrabo-name], .user-name, #profileName").forEach((el) => {
+      el.textContent = userName;
+    });
 
-  liveModal.innerHTML = `
-    <div style="max-width:520px;margin:10px auto;background:#1c2541;border-radius:16px;padding:16px;border:1px solid #ef4444;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span id="mtraboRecDot" style="width:12px;height:12px;border-radius:50%;background:#64748b;display:inline-block;"></span>
-          <strong id="mtraboRecStatusText" style="font-size:15px;color:#f87171;">READY TO RECORD</strong>
-        </div>
-        <div id="mtraboRecTimer" style="background:#0b132b;padding:6px 12px;border-radius:8px;font-family:monospace;font-size:16px;font-weight:bold;color:#facc15;border:1px solid #334155;">00:00</div>
-      </div>
-
-      <video id="mtraboLiveCameraPreview" autoplay playsinline muted style="width:100%;height:260px;object-fit:cover;background:#000;border-radius:12px;margin-top:12px;border:1px solid #334155;"></video>
-      <video id="mtraboRecordedPlayback" controls playsinline style="display:none;width:100%;height:210px;background:#000;border-radius:12px;margin-top:10px;border:1px solid #22c55e;"></video>
-
-      <div id="mtraboRecSummary" style="margin-top:10px;font-size:13px;color:#cbd5e1;">Press Start Recording to see seconds and minutes counting live.</div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-        <button type="button" id="mtraboStartRecBtn" style="padding:12px;border:none;border-radius:10px;background:#dc2626;color:#fff;font-weight:bold;cursor:pointer;">● Start Recording</button>
-        <button type="button" id="mtraboStopRecBtn" disabled style="padding:12px;border:none;border-radius:10px;background:#475569;color:#fff;font-weight:bold;cursor:pointer;">■ Stop &amp; Save</button>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-        <button type="button" id="mtraboSendLiveToReelBtn" disabled style="padding:11px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer;">Send to Reels</button>
-        <button type="button" id="mtraboCloseLiveModalBtn" style="padding:11px;border:none;border-radius:10px;background:#334155;color:#fff;font-weight:bold;cursor:pointer;">Close</button>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(liveModal);
-
-  let cameraStream = null;
-  let mediaRecorder = null;
-  let recordedChunks = [];
-  let recordedVideoUrl = "";
-  let recordedSeconds = 0;
-  let timerInterval = null;
-
-  function formatMMSS(totalSec) {
-    const mins = Math.floor(totalSec / 60);
-    const secs = totalSec % 60;
-    return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
-  }
-
-  async function openLiveRecorderModal() {
-    liveModal.style.display = "block";
-    document.getElementById("mtraboRecordedPlayback").style.display = "none";
-    document.getElementById("mtraboSendLiveToReelBtn").disabled = true;
-
-    try {
-      if (!cameraStream && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        document.getElementById("mtraboLiveCameraPreview").srcObject = cameraStream;
+    document.querySelectorAll("h1, h2, h3, h4, strong, span, div").forEach((el) => {
+      if (el.children.length === 0 && el.textContent.trim() === "Mussa Justine") {
+        el.textContent = userName;
       }
-    } catch (err) {
-      document.getElementById("mtraboRecSummary").textContent =
-        "Camera permission unavailable or blocked; timer will still count seconds/minutes for demo.";
-    }
-  }
+      if (el.children.length === 0 && el.textContent.trim().startsWith("MTRABO Member")) {
+        el.textContent = userId ? (userRole + " · ID: " + userId) : userRole;
+      }
+    });
 
-  function closeLiveRecorderModal() {
-    if (mediaRecorder && mediaRecorder.state === "recording") {
-      mediaRecorder.stop();
+    if (user.avatar) {
+      const imgs = document.querySelectorAll("img");
+      if (imgs.length > 0) {
+        imgs[0].src = user.avatar;
+        imgs[0].alt = userId || userName;
+      }
     }
-    clearInterval(timerInterval);
-    timerInterval = null;
-    if (cameraStream) {
-      cameraStream.getTracks().forEach((t) => t.stop());
-      cameraStream = null;
+
+    // Styles for dancing/changing colors & recording pulse
+    const animStyle = document.createElement("style");
+    animStyle.textContent = `
+      @keyframes mtraboColorCycle {
+        0% { background-color: #1d4ed8; }
+        25% { background-color: #7e22ce; }
+        50% { background-color: #be185d; }
+        75% { background-color: #047857; }
+        100% { background-color: #1d4ed8; }
+      }
+      .mtrabo-color-dance {
+        animation: mtraboColorCycle 4s infinite linear !important;
+      }
+      @keyframes mtraboPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+      }
+      .mtrabo-pulse {
+        animation: mtraboPulse 1s infinite ease-in-out;
+      }
+    `;
+    document.head.appendChild(animStyle);
+
+    // -----------------------------------------------------------------------
+    // 1. LIVE VIDEO RECORDER WITH MINUTES & SECONDS COUNTER (MM:SS)
+    // -----------------------------------------------------------------------
+    const liveModal = document.createElement("div");
+    liveModal.id = "mtraboLiveRecorder";
+    liveModal.style.cssText =
+      "display:none;position:fixed;inset:0;background:rgba(2,6,23,0.92);z-index:10000;padding:14px;overflow-y:auto;font-family:Arial,sans-serif;color:#fff;";
+    liveModal.innerHTML = `
+      <div style="max-width:500px;margin:12px auto;background:#1c2541;border-radius:16px;padding:16px;border:1px solid #ef4444;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="mtraboRecIndicator" style="width:12px;height:12px;border-radius:50%;background:#64748b;display:inline-block;"></span>
+            <strong id="mtraboRecLabel" style="color:#f87171;font-size:15px;">READY TO RECORD</strong>
+          </div>
+          <span id="mtraboRecClock" style="background:#0b132b;padding:6px 12px;border-radius:8px;font-family:monospace;font-size:16px;font-weight:bold;color:#facc15;">00:00</span>
+        </div>
+        <video id="mtraboLiveCam" autoplay playsinline muted style="width:100%;height:240px;object-fit:cover;background:#000;border-radius:12px;margin-top:12px;"></video>
+        <div id="mtraboLiveInfo" style="margin-top:10px;font-size:13px;color:#cbd5e1;">Tap Start Recording to track minutes and seconds while recording.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+          <button type="button" id="mtraboStartLiveBtn" style="padding:12px;border:none;border-radius:10px;background:#dc2626;color:#fff;font-weight:bold;cursor:pointer;">● Start Recording</button>
+          <button type="button" id="mtraboStopLiveBtn" disabled style="padding:12px;border:none;border-radius:10px;background:#475569;color:#fff;font-weight:bold;cursor:pointer;">■ Stop Recording</button>
+        </div>
+        <button type="button" id="mtraboCloseLiveBtn" style="width:100%;margin-top:8px;padding:11px;border:none;border-radius:10px;background:#334155;color:#fff;font-weight:bold;cursor:pointer;">Close</button>
+      </div>
+    `;
+    document.body.appendChild(liveModal);
+
+    let camStream = null;
+    let recInstance = null;
+    let recChunks = [];
+    let elapsedSec = 0;
+    let recTimerId = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
     }
-    liveModal.style.display = "none";
-  }
 
-  document.getElementById("mtraboStartRecBtn").addEventListener("click", function () {
-    recordedChunks = [];
-    recordedSeconds = 0;
-    document.getElementById("mtraboRecTimer").textContent = "00:00";
-    document.getElementById("mtraboRecStatusText").textContent = "RECORDING LIVE...";
-    document.getElementById("mtraboRecDot").style.background = "#ef4444";
-    document.getElementById("mtraboRecDot").className = "mtrabo-rec-badge";
-    document.getElementById("mtraboStartRecBtn").disabled = true;
-    document.getElementById("mtraboStopRecBtn").disabled = false;
-    document.getElementById("mtraboRecordedPlayback").style.display = "none";
-    document.getElementById("mtraboRecSummary").textContent = "Recording in progress...";
-
-    if (cameraStream && window.MediaRecorder) {
+    async function openLiveRecorder() {
+      liveModal.style.display = "block";
       try {
-        mediaRecorder = new MediaRecorder(cameraStream);
-        mediaRecorder.ondataavailable = function (ev) {
-          if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
-        };
-        mediaRecorder.onstop = function () {
-          if (recordedChunks.length) {
-            const blob = new Blob(recordedChunks, { type: "video/webm" });
-            recordedVideoUrl = URL.createObjectURL(blob);
-            const pb = document.getElementById("mtraboRecordedPlayback");
-            pb.src = recordedVideoUrl;
-            pb.style.display = "block";
-            document.getElementById("mtraboSendLiveToReelBtn").disabled = false;
-          }
-        };
-        mediaRecorder.start();
-      } catch (_) {}
+        if (!camStream && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          document.getElementById("mtraboLiveCam").srcObject = camStream;
+        }
+      } catch (_) {
+        document.getElementById("mtraboLiveInfo").textContent = "Camera preview unavailable; timer still counts MM:SS.";
+      }
     }
 
-    timerInterval = setInterval(function () {
-      recordedSeconds += 1;
-      document.getElementById("mtraboRecTimer").textContent = formatMMSS(recordedSeconds);
-    }, 1000);
-  });
-
-  document.getElementById("mtraboStopRecBtn").addEventListener("click", function () {
-    clearInterval(timerInterval);
-    timerInterval = null;
-    if (mediaRecorder && mediaRecorder.state === "recording") {
-      mediaRecorder.stop();
+    function closeLiveRecorder() {
+      if (recInstance && recInstance.state === "recording") recInstance.stop();
+      clearInterval(recTimerId);
+      recTimerId = null;
+      if (camStream) {
+        camStream.getTracks().forEach((t) => t.stop());
+        camStream = null;
+      }
+      liveModal.style.display = "none";
     }
-    const finalTime = formatMMSS(recordedSeconds);
-    document.getElementById("mtraboRecStatusText").textContent = "RECORDED (" + finalTime + ")";
-    document.getElementById("mtraboRecDot").style.background = "#22c55e";
-    document.getElementById("mtraboRecDot").className = "";
-    document.getElementById("mtraboStartRecBtn").disabled = false;
-    document.getElementById("mtraboStopRecBtn").disabled = true;
-    document.getElementById("mtraboSendLiveToReelBtn").disabled = false;
-    document.getElementById("mtraboRecSummary").textContent =
-      "Recorded duration: " + finalTime + " (" + recordedSeconds + " seconds). Ready to post or send to Reels!";
-  });
 
-  document.getElementById("mtraboCloseLiveModalBtn").addEventListener("click", closeLiveRecorderModal);
+    document.getElementById("mtraboStartLiveBtn").addEventListener("click", function () {
+      recChunks = [];
+      elapsedSec = 0;
+      document.getElementById("mtraboRecClock").textContent = "00:00";
+      document.getElementById("mtraboRecLabel").textContent = "RECORDING LIVE...";
+      document.getElementById("mtraboRecIndicator").style.background = "#ef4444";
+      document.getElementById("mtraboRecIndicator").className = "mtrabo-pulse";
+      document.getElementById("mtraboStartLiveBtn").disabled = true;
+      document.getElementById("mtraboStopLiveBtn").disabled = false;
 
-  // =========================================================================
-  // 2. CREATIVE STUDIO (SHORT ONLINE SONGS + AUTO-MATCH + DANCING/AUTO PHOTOS)
-  // =========================================================================
-  const studioModal = document.createElement("div");
-  studioModal.id = "mtraboCreativeStudioModal";
-  studioModal.style.cssText =
-    "display:none;position:fixed;inset:0;background:rgba(2,6,23,0.9);z-index:9998;overflow-y:auto;padding:14px;font-family:Arial,sans-serif;color:#fff;";
+      if (camStream && window.MediaRecorder) {
+        try {
+          recInstance = new MediaRecorder(camStream);
+          recInstance.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+          recInstance.start();
+        } catch (_) {}
+      }
 
-  studioModal.innerHTML = `
-    <div style="max-width:620px;margin:10px auto 34px;background:#1c2541;border-radius:16px;padding:18px;border:1px solid #38bdf8;">
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
-        <div>
-          <div id="mtraboStudioTitle" style="font-size:18px;font-weight:bold;color:#5bc0be;">MTRABO Post &amp; Group Studio</div>
-          <div id="mtraboStudioSub" style="font-size:12px;color:#facc15;">Short songs, dancing/changing colors, auto-changing photos &amp; Reels sync</div>
+      recTimerId = setInterval(function () {
+        elapsedSec += 1;
+        document.getElementById("mtraboRecClock").textContent = formatTime(elapsedSec);
+      }, 1000);
+    });
+
+    document.getElementById("mtraboStopLiveBtn").addEventListener("click", function () {
+      clearInterval(recTimerId);
+      recTimerId = null;
+      if (recInstance && recInstance.state === "recording") recInstance.stop();
+      const totalClock = formatTime(elapsedSec);
+      document.getElementById("mtraboRecLabel").textContent = "RECORDED (" + totalClock + ")";
+      document.getElementById("mtraboRecIndicator").style.background = "#22c55e";
+      document.getElementById("mtraboRecIndicator").className = "";
+      document.getElementById("mtraboStartLiveBtn").disabled = false;
+      document.getElementById("mtraboStopLiveBtn").disabled = true;
+      document.getElementById("mtraboLiveInfo").textContent = "Recorded duration: " + totalClock + " (" + elapsedSec + " seconds).";
+    });
+
+    document.getElementById("mtraboCloseLiveBtn").addEventListener("click", closeLiveRecorder);
+
+    // -----------------------------------------------------------------------
+    // 2. CREATIVE POST & GROUPS STUDIO (PHOTO, VIDEO, COLORS, AUTO-PHOTOS, SONG)
+    // -----------------------------------------------------------------------
+    const creatorModal = document.createElement("div");
+    creatorModal.id = "mtraboCreatorStudio";
+    creatorModal.style.cssText =
+      "display:none;position:fixed;inset:0;background:rgba(2,6,23,0.9);z-index:9999;overflow-y:auto;padding:14px;font-family:Arial,sans-serif;color:#fff;";
+    creatorModal.innerHTML = `
+      <div style="max-width:600px;margin:10px auto 30px;background:#1c2541;border-radius:16px;padding:18px;border:1px solid #38bdf8;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;">
+          <div>
+            <div style="font-size:18px;font-weight:bold;color:#5bc0be;">MTRABO Post &amp; Group Studio</div>
+            <div id="mtraboGroupJoinedInfo" style="font-size:12px;color:#facc15;">Joined: M-Trabo Official</div>
+          </div>
+          <button type="button" id="mtraboCloseCreatorBtn" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-weight:bold;cursor:pointer;">Close</button>
         </div>
-        <button type="button" id="mtraboCloseStudioModalBtn" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-weight:bold;cursor:pointer;">Close</button>
-      </div>
 
-      <div id="mtraboGroupSelectorRow" style="margin-top:12px;">
-        <label style="display:block;font-size:13px;color:#e2e8f0;">Target Group / Destination</label>
-        <select id="mtraboDestinationSelect" style="width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;">
-          <option value="Home & Reels Feed">Home &amp; Reels Feed</option>
-          <option value="M-Trabo Official">M-Trabo Official Group</option>
-          <option value="Business & Trade">Business &amp; Trade Group</option>
-          <option value="Gold & Mining Hub">Gold &amp; Mining Hub Group</option>
-          <option value="Agribusiness & Farming">Agribusiness &amp; Farming Group</option>
-          <option value="Tech, Skills & Jobs">Tech, Skills &amp; Jobs Group</option>
-          <option value="Staff & Operations">Staff &amp; Operations Group</option>
-        </select>
-      </div>
-
-      <label style="display:block;margin-top:12px;font-size:13px;color:#e2e8f0;">Caption / Words</label>
-      <textarea id="mtraboStudioText" rows="2" placeholder="Write your post text, offer, or caption..." style="width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;box-sizing:border-box;"></textarea>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
-        <div>
-          <label style="display:block;font-size:12px;color:#facc15;">Price / Amount (${defaultCurrency})</label>
-          <input type="text" id="mtraboStudioPrice" placeholder="e.g. Tsh 450,000/=" style="width:100%;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;box-sizing:border-box;" />
-        </div>
-        <div>
-          <label style="display:block;font-size:12px;color:#86efac;">Business / Shop Name</label>
-          <input type="text" id="mtraboStudioBiz" value="${defaultBusinessName}" style="width:100%;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;box-sizing:border-box;" />
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
-        <div>
-          <label style="display:block;font-size:12px;color:#93c5fd;">Photos (Pick 1 or Multiple for Auto-Change)</label>
-          <input type="file" id="mtraboStudioPhotos" accept="image/*" multiple style="width:100%;margin-top:5px;padding:8px;border-radius:8px;background:#0b132b;color:#e2e8f0;border:1px solid #3a506b;font-size:12px;box-sizing:border-box;" />
-        </div>
-        <div>
-          <label style="display:block;font-size:12px;color:#c4b5fd;">Video File (Optional)</label>
-          <input type="file" id="mtraboStudioVideo" accept="video/*" style="width:100%;margin-top:5px;padding:8px;border-radius:8px;background:#0b132b;color:#e2e8f0;border:1px solid #3a506b;font-size:12px;box-sizing:border-box;" />
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
-        <div>
-          <label style="display:block;font-size:12px;color:#facc15;">Color / Motion Edit</label>
-          <select id="mtraboColorMode" style="width:100%;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;">
-            <option value="solid">Any Single Color</option>
-            <option value="dancing">Dancing / Changing Colors</option>
+        <label style="display:block;margin-top:12px;font-size:13px;">Group / Feed Target</label>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <select id="mtraboTargetGroup" style="flex:1;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;">
+            <option value="M-Trabo Official">M-Trabo Official</option>
+            <option value="Business & Trade">Business &amp; Trade</option>
+            <option value="Gold & Mining Hub">Gold &amp; Mining Hub</option>
+            <option value="Agribusiness & Farming">Agribusiness &amp; Farming</option>
+            <option value="Tech, Skills & Jobs">Tech, Skills &amp; Jobs</option>
+            <option value="Staff & Operations">Staff &amp; Operations</option>
           </select>
+          <button type="button" id="mtraboJoinBtn" style="background:#16a34a;color:#fff;border:none;border-radius:8px;padding:0 14px;font-weight:bold;cursor:pointer;">Join</button>
         </div>
-        <div>
-          <label style="display:block;font-size:12px;color:#facc15;">Pick Color</label>
-          <input type="color" id="mtraboPickColor" value="#1e3a8a" style="width:100%;height:40px;margin-top:5px;padding:4px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;cursor:pointer;" />
-        </div>
-      </div>
 
-      <label style="display:block;margin-top:10px;font-size:12px;color:#fde047;">Short Online Song (Auto-Matches Photo/Video or Choose Any)</label>
-      <div style="display:flex;gap:8px;margin-top:5px;">
-        <select id="mtraboShortSongSelect" style="flex:1;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;">
-          <option value="auto">Auto-Match Short Song to Media</option>
+        <label style="display:block;margin-top:12px;font-size:13px;">Write Words / Caption</label>
+        <textarea id="mtraboPostWords" rows="2" placeholder="Write what you want to post..." style="width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;box-sizing:border-box;"></textarea>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+          <div>
+            <label style="display:block;font-size:12px;color:#facc15;">Price / Amount (${defaultCurrency})</label>
+            <input type="text" id="mtraboPostPrice" placeholder="e.g. Tsh 450,000/=" style="width:100%;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;box-sizing:border-box;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;color:#86efac;">Business Name</label>
+            <input type="text" id="mtraboPostBiz" value="${defaultBiz}" style="width:100%;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;box-sizing:border-box;" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+          <div>
+            <label style="display:block;font-size:12px;color:#93c5fd;">Photos (Auto-Changes if Multiple)</label>
+            <input type="file" id="mtraboPhotoFiles" accept="image/*" multiple style="width:100%;margin-top:5px;padding:8px;border-radius:8px;background:#0b132b;color:#e2e8f0;border:1px solid #3a506b;font-size:12px;box-sizing:border-box;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;color:#c4b5fd;">Video File</label>
+            <input type="file" id="mtraboVideoFile" accept="video/*" style="width:100%;margin-top:5px;padding:8px;border-radius:8px;background:#0b132b;color:#e2e8f0;border:1px solid #3a506b;font-size:12px;box-sizing:border-box;" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+          <div>
+            <label style="display:block;font-size:12px;color:#facc15;">Color Style</label>
+            <select id="mtraboColorStyle" style="width:100%;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;">
+              <option value="solid">Any Color</option>
+              <option value="dancing">Dancing / Changing Colors</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;color:#facc15;">Pick Color</label>
+            <input type="color" id="mtraboCustomColor" value="#1e3a8a" style="width:100%;height:40px;margin-top:5px;padding:4px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;cursor:pointer;" />
+          </div>
+        </div>
+
+        <label style="display:block;margin-top:10px;font-size:12px;color:#fde047;">Short Online Song</label>
+        <select id="mtraboShortSongChoice" style="width:100%;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3a506b;background:#0b132b;color:#fff;">
+          <option value="auto">Auto-Match Short Song</option>
           <option value="0">Photo Story Short Beat (15s)</option>
           <option value="1">Reel &amp; Video Vibe Short (20s)</option>
           <option value="2">Market &amp; Hustle Short Loop (15s)</option>
           <option value="none">No Song</option>
         </select>
-        <button type="button" id="mtraboAutoMatchSongBtn" style="background:#7c3aed;color:#fff;border:none;border-radius:8px;padding:0 12px;font-weight:bold;cursor:pointer;white-space:nowrap;">Auto Pick</button>
-      </div>
-      <audio id="mtraboStudioAudio" controls style="width:100%;margin-top:8px;display:none;"></audio>
+        <audio id="mtraboCreatorAudio" controls style="width:100%;margin-top:8px;display:none;"></audio>
 
-      <!-- Live Preview Box -->
-      <div id="mtraboStudioPreviewBox" style="margin-top:14px;padding:14px;border-radius:12px;background:#1e3a8a;color:#fff;border:1px solid rgba(255,255,255,0.22);">
-        <div style="font-size:12px;font-weight:bold;">
-          <span id="mtraboPrevAuthor">${memberName}</span> · <span id="mtraboPrevBiz">${defaultBusinessName}</span>
-          <span id="mtraboPrevPriceBadge" style="float:right;background:#facc15;color:#0b132b;padding:2px 8px;border-radius:999px;font-size:11px;"></span>
+        <div id="mtraboCreatorPreview" style="margin-top:14px;padding:14px;border-radius:12px;background:#1e3a8a;color:#fff;border:1px solid rgba(255,255,255,0.2);">
+          <div style="font-size:12px;font-weight:bold;">
+            <span id="mtraboPrevGrpTag">M-Trabo Official</span> · <span>${userName}</span>
+          </div>
+          <p id="mtraboPrevWords" style="margin:8px 0;font-size:14px;">Preview your post, colors, photo slideshow, and short song...</p>
+          <div id="mtraboPrevMedia"></div>
+          <div id="mtraboPrevSong" style="margin-top:8px;font-size:12px;color:#fde047;"></div>
         </div>
-        <p id="mtraboPrevCaption" style="margin:8px 0;font-size:14px;">Preview your post, colors, photo slideshow, and short song...</p>
-        <div id="mtraboPrevVisual"></div>
-        <div id="mtraboPrevSongInfo" style="margin-top:8px;font-size:12px;color:#fde047;"></div>
+
+        <button type="button" id="mtraboPublishNowBtn" style="width:100%;margin-top:14px;padding:13px;border:none;border-radius:10px;background:#16a34a;color:#fff;font-size:15px;font-weight:bold;cursor:pointer;">
+          Publish &amp; Open Reels
+        </button>
       </div>
+    `;
+    document.body.appendChild(creatorModal);
 
-      <button type="button" id="mtraboPublishStudioBtn" style="width:100%;margin-top:14px;padding:13px;border:none;border-radius:10px;background:#16a34a;color:#fff;font-size:15px;font-weight:bold;cursor:pointer;">
-        Publish &amp; Sync to Reels
-      </button>
-    </div>
-  `;
-  document.body.appendChild(studioModal);
+    let pickedPhotos = [];
+    let pickedVideoUrl = "";
+    let photoSlideIdx = 0;
 
-  let studioPhotos = [];
-  let studioVideoUrl = "";
-  let slideshowIndex = 0;
+    setInterval(function () {
+      if (pickedPhotos.length > 1 && creatorModal.style.display === "block") {
+        photoSlideIdx = (photoSlideIdx + 1) % pickedPhotos.length;
+        updateCreatorPreview();
+      }
+    }, 1800);
 
-  setInterval(function () {
-    if (studioPhotos.length > 1 && studioModal.style.display === "block") {
-      slideshowIndex = (slideshowIndex + 1) % studioPhotos.length;
-      renderStudioPreview();
-    }
-  }, 1800);
-
-  function resolveSelectedSong() {
-    const choice = document.getElementById("mtraboShortSongSelect").value;
-    if (choice === "none") return null;
-    if (choice === "auto") {
-      if (studioVideoUrl) return shortOnlineSongs[1];
-      if (document.getElementById("mtraboStudioPrice").value.trim()) return shortOnlineSongs[2];
-      return shortOnlineSongs[0];
-    }
-    return shortOnlineSongs[Number(choice)] || null;
-  }
-
-  function renderStudioPreview() {
-    const box = document.getElementById("mtraboStudioPreviewBox");
-    const mode = document.getElementById("mtraboColorMode").value;
-    const pickedColor = document.getElementById("mtraboPickColor").value;
-    const textVal = document.getElementById("mtraboStudioText").value.trim();
-    const priceVal = document.getElementById("mtraboStudioPrice").value.trim();
-    const bizVal = document.getElementById("mtraboStudioBiz").value.trim() || defaultBusinessName;
-
-    box.classList.remove("mtrabo-dance-bg");
-    if (mode === "dancing") {
-      box.classList.add("mtrabo-dance-bg");
-    } else {
-      box.style.backgroundColor = pickedColor;
+    function getSongObj() {
+      const val = document.getElementById("mtraboShortSongChoice").value;
+      if (val === "none") return null;
+      if (val === "auto") {
+        if (pickedVideoUrl) return shortSongs[1];
+        if (document.getElementById("mtraboPostPrice").value.trim()) return shortSongs[2];
+        return shortSongs[0];
+      }
+      return shortSongs[Number(val)] || null;
     }
 
-    document.getElementById("mtraboPrevBiz").textContent = bizVal;
-    const priceBadge = document.getElementById("mtraboPrevPriceBadge");
-    if (priceVal) {
-      priceBadge.textContent = priceVal;
-      priceBadge.style.display = "inline-block";
-    } else {
-      priceBadge.style.display = "none";
-    }
+    function updateCreatorPreview() {
+      const grp = document.getElementById("mtraboTargetGroup").value;
+      const isJoined = joinedGroups.includes(grp);
+      document.getElementById("mtraboGroupJoinedInfo").textContent = (isJoined ? "Joined: " : "Ready to join: ") + grp;
+      document.getElementById("mtraboJoinBtn").textContent = isJoined ? "Joined ✓" : "Join";
+      document.getElementById("mtraboPrevGrpTag").textContent = grp;
 
-    document.getElementById("mtraboPrevCaption").textContent =
-      textVal || "Preview your post, colors, photo slideshow, and short song...";
+      const box = document.getElementById("mtraboCreatorPreview");
+      const styleMode = document.getElementById("mtraboColorStyle").value;
+      const colorVal = document.getElementById("mtraboCustomColor").value;
+      box.classList.remove("mtrabo-color-dance");
+      if (styleMode === "dancing") {
+        box.classList.add("mtrabo-color-dance");
+      } else {
+        box.style.backgroundColor = colorVal;
+      }
 
-    const visual = document.getElementById("mtraboPrevVisual");
-    visual.innerHTML = "";
-    if (studioPhotos.length > 0) {
-      const currentImg = studioPhotos[slideshowIndex % studioPhotos.length];
-      visual.innerHTML +=
-        "<img src='" + currentImg + "' alt='Preview photo' style='width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:8px;' />";
-      if (studioPhotos.length > 1) {
-        visual.innerHTML +=
-          "<div style='font-size:11px;margin-top:4px;color:#fde047;'>Auto-changing photo " +
-          ((slideshowIndex % studioPhotos.length) + 1) + " of " + studioPhotos.length + "</div>";
+      const words = document.getElementById("mtraboPostWords").value.trim();
+      const price = document.getElementById("mtraboPostPrice").value.trim();
+      document.getElementById("mtraboPrevWords").textContent =
+        (words || "Preview your post, colors, photo slideshow, and short song...") + (price ? " · " + price : "");
+
+      const mediaDiv = document.getElementById("mtraboPrevMedia");
+      mediaDiv.innerHTML = "";
+      if (pickedPhotos.length) {
+        const imgSrc = pickedPhotos[photoSlideIdx % pickedPhotos.length];
+        mediaDiv.innerHTML += "<img src='" + imgSrc + "' style='width:100%;max-height:210px;object-fit:cover;border-radius:10px;margin-top:8px;' />";
+      }
+      if (pickedVideoUrl) {
+        mediaDiv.innerHTML += "<video src='" + pickedVideoUrl + "' controls style='width:100%;max-height:210px;border-radius:10px;margin-top:8px;background:#000;'></video>";
+      }
+
+      const song = getSongObj();
+      const songDiv = document.getElementById("mtraboPrevSong");
+      const audioEl = document.getElementById("mtraboCreatorAudio");
+      if (song) {
+        songDiv.textContent = "♪ " + song.title;
+        audioEl.src = song.url;
+        audioEl.style.display = "block";
+      } else {
+        songDiv.textContent = "";
+        audioEl.pause();
+        audioEl.style.display = "none";
       }
     }
-    if (studioVideoUrl) {
-      visual.innerHTML +=
-        "<video src='" + studioVideoUrl + "' controls style='width:100%;max-height:220px;border-radius:10px;margin-top:8px;background:#000;'></video>";
+
+    function openCreatorModal(presetGroup) {
+      if (presetGroup) {
+        document.getElementById("mtraboTargetGroup").value = presetGroup;
+      }
+      updateCreatorPreview();
+      creatorModal.style.display = "block";
     }
 
-    const song = resolveSelectedSong();
-    const songInfo = document.getElementById("mtraboPrevSongInfo");
-    const audioEl = document.getElementById("mtraboStudioAudio");
-    if (song) {
-      songInfo.textContent = "♪ Short Song: " + song.title;
-      audioEl.src = song.url;
-      audioEl.style.display = "block";
-    } else {
-      songInfo.textContent = "";
-      audioEl.pause();
-      audioEl.style.display = "none";
-    }
-  }
-
-  function openCreativeStudio(options) {
-    const opts = options || {};
-    if (opts.destination) {
-      document.getElementById("mtraboDestinationSelect").value = opts.destination;
-    }
-    if (opts.videoUrl) {
-      studioVideoUrl = opts.videoUrl;
-    }
-    renderStudioPreview();
-    studioModal.style.display = "block";
-  }
-
-  document.getElementById("mtraboCloseStudioModalBtn").addEventListener("click", function () {
-    document.getElementById("mtraboStudioAudio").pause();
-    studioModal.style.display = "none";
-  });
-
-  document.getElementById("mtraboAutoMatchSongBtn").addEventListener("click", function () {
-    document.getElementById("mtraboShortSongSelect").value = "auto";
-    renderStudioPreview();
-  });
-
-  ["mtraboStudioText", "mtraboStudioPrice", "mtraboStudioBiz", "mtraboColorMode", "mtraboPickColor", "mtraboShortSongSelect"].forEach((id) => {
-    document.getElementById(id).addEventListener("input", renderStudioPreview);
-    document.getElementById(id).addEventListener("change", renderStudioPreview);
-  });
-
-  document.getElementById("mtraboStudioPhotos").addEventListener("change", function (e) {
-    const files = Array.from(e.target.files || []).slice(0, 5);
-    studioPhotos = [];
-    slideshowIndex = 0;
-    if (!files.length) {
-      renderStudioPreview();
-      return;
-    }
-    let loaded = 0;
-    files.forEach((f) => {
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        studioPhotos.push(ev.target.result);
-        loaded += 1;
-        if (loaded === files.length) renderStudioPreview();
-      };
-      reader.readAsDataURL(f);
+    document.getElementById("mtraboCloseCreatorBtn").addEventListener("click", function () {
+      document.getElementById("mtraboCreatorAudio").pause();
+      creatorModal.style.display = "none";
     });
-  });
 
-  document.getElementById("mtraboStudioVideo").addEventListener("change", function (e) {
-    const file = e.target.files && e.target.files[0];
-    if (file) {
-      studioVideoUrl = URL.createObjectURL(file);
-      renderStudioPreview();
-    }
-  });
-
-  document.getElementById("mtraboSendLiveToReelBtn").addEventListener("click", function () {
-    if (recordedVideoUrl) {
-      studioVideoUrl = recordedVideoUrl;
-    }
-    closeLiveRecorderModal();
-    openCreativeStudio({
-      destination: "Home & Reels Feed",
-      videoUrl: studioVideoUrl
+    document.getElementById("mtraboJoinBtn").addEventListener("click", function () {
+      const grp = document.getElementById("mtraboTargetGroup").value;
+      if (!joinedGroups.includes(grp)) {
+        joinedGroups.push(grp);
+        localStorage.setItem("mtrabo_joined_groups", JSON.stringify(joinedGroups));
+      }
+      updateCreatorPreview();
     });
-  });
 
-  document.getElementById("mtraboPublishStudioBtn").addEventListener("click", function () {
-    const caption = document.getElementById("mtraboStudioText").value.trim() || "New MTRABO post";
-    const price = document.getElementById("mtraboStudioPrice").value.trim();
-    const biz = document.getElementById("mtraboStudioBiz").value.trim() || defaultBusinessName;
-    const mode = document.getElementById("mtraboColorMode").value;
-    const color = document.getElementById("mtraboPickColor").value;
-    const dest = document.getElementById("mtraboDestinationSelect").value;
-    const song = resolveSelectedSong();
+    ["mtraboTargetGroup", "mtraboPostWords", "mtraboPostPrice", "mtraboPostBiz", "mtraboColorStyle", "mtraboCustomColor", "mtraboShortSongChoice"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateCreatorPreview);
+      document.getElementById(id).addEventListener("change", updateCreatorPreview);
+    });
 
-    const reelEntry = {
-      id: "reel-" + Date.now(),
-      author: memberName,
-      business: biz,
-      price: price || "",
-      phone: defaultPhone,
-      delivery: "Nationwide",
-      caption: caption,
-      songTitle: song ? song.title : "",
-      songUrl: song ? song.url : "",
-      styleMode: mode,
-      bgColor: color,
-      textColor: "#ffffff",
-      mediaType: studioVideoUrl ? "video" : (studioPhotos.length ? "photos" : "card"),
-      mediaUrls: studioPhotos.slice(0, 3),
-      likes: 1,
-      comments: 0,
-      shares: 0,
-      saves: 0,
-      liked: false,
-      saved: false
-    };
+    document.getElementById("mtraboPhotoFiles").addEventListener("change", function (e) {
+      const files = Array.from(e.target.files || []).slice(0, 4);
+      pickedPhotos = [];
+      photoSlideIdx = 0;
+      if (!files.length) { updateCreatorPreview(); return; }
+      let count = 0;
+      files.forEach((file) => {
+        const r = new FileReader();
+        r.onload = (ev) => {
+          pickedPhotos.push(ev.target.result);
+          count += 1;
+          if (count === files.length) updateCreatorPreview();
+        };
+        r.readAsDataURL(file);
+      });
+    });
 
-    reelsStore.unshift(reelEntry);
-    try {
-      localStorage.setItem("mtrabo_reels_items", JSON.stringify(reelsStore.slice(0, 12)));
-    } catch (_) {}
+    document.getElementById("mtraboVideoFile").addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (file) {
+        pickedVideoUrl = URL.createObjectURL(file);
+        updateCreatorPreview();
+      }
+    });
 
-    // Insert visible post card on Home feed
-    const feedCard = document.createElement("div");
-    feedCard.className = mode === "dancing" ? "mtrabo-dance-bg" : "";
-    feedCard.style.cssText =
-      "background:" + color + ";color:#fff;padding:14px;border-radius:14px;margin:14px 0;border:1px solid rgba(255,255,255,0.2);";
-    feedCard.innerHTML =
-      "<div style='display:flex;justify-content:space-between;align-items:center;'>" +
-      "<strong>" + memberName + " · " + dest + "</strong>" +
-      (price ? "<span style='background:#facc15;color:#0b132b;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:bold;'>" + price + "</span>" : "") +
-      "</div>" +
-      "<p style='margin:8px 0;'>" + caption + "</p>" +
-      (studioPhotos[0] ? "<img src='" + studioPhotos[0] + "' style='width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin-top:6px;' />" : "") +
-      (song ? "<div style='margin-top:8px;font-size:12px;color:#fde047;'>♪ " + song.title + "</div>" : "");
-
-    const mainArea = document.querySelector("main, .container, body");
-    if (mainArea) mainArea.appendChild(feedCard);
-
-    studioPhotos = [];
-    studioVideoUrl = "";
-    document.getElementById("mtraboStudioText").value = "";
-    document.getElementById("mtraboStudioPrice").value = "";
-    document.getElementById("mtraboStudioAudio").pause();
-    studioModal.style.display = "none";
-
-    openReelsViewerModal(0);
-  });
-
-  // =========================================================================
-  // 3. REELS VIEWER (TOP ACTION BAR: LIKE, COMMENT, SHARE, SAVE + BIZ/PRICE)
-  // =========================================================================
-  const reelsModal = document.createElement("div");
-  reelsModal.id = "mtraboReelsViewerModal";
-  reelsModal.style.cssText =
-    "display:none;position:fixed;inset:0;background:rgba(2,6,23,0.95);z-index:10001;overflow-y:auto;padding:14px;font-family:Arial,sans-serif;color:#fff;";
-
-  reelsModal.innerHTML = `
-    <div style="max-width:480px;margin:8px auto 30px;background:#090d16;border-radius:18px;padding:14px;border:1px solid #334155;">
-      <!-- Top Header & Top Action Bar (Like, Comment, Share, Save moved to TOP as requested) -->
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span id="mtraboReelAvatar" style="width:34px;height:34px;border-radius:50%;background:#e11d48;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;">MJ</span>
+    // -----------------------------------------------------------------------
+    // 3. REELS VIEWER (TOP ACTION BAR: LIKE, COMMENT, SHARE, SAVE + BIZ/PRICE)
+    // -----------------------------------------------------------------------
+    const reelsViewer = document.createElement("div");
+    reelsViewer.id = "mtraboReelsViewer";
+    reelsViewer.style.cssText =
+      "display:none;position:fixed;inset:0;background:rgba(2,6,23,0.95);z-index:10001;overflow-y:auto;padding:14px;font-family:Arial,sans-serif;color:#fff;";
+    reelsViewer.innerHTML = `
+      <div style="max-width:480px;margin:8px auto 30px;background:#090d16;border-radius:18px;padding:14px;border:1px solid #334155;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <div>
-            <div id="mtraboReelAuthorName" style="font-weight:bold;font-size:14px;">mussa justine</div>
-            <div id="mtraboReelSongBadge" style="font-size:11px;color:#fde047;"></div>
+            <strong id="mtraboReelUser" style="font-size:15px;">${userName}</strong>
+            <div id="mtraboReelSongLine" style="font-size:11px;color:#fde047;"></div>
           </div>
+          <button type="button" id="mtraboCloseReelsBtn" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:6px 12px;font-weight:bold;cursor:pointer;">Close</button>
         </div>
-        <button type="button" id="mtraboCloseReelsBtn" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:6px 12px;font-weight:bold;cursor:pointer;">Close</button>
-      </div>
 
-      <!-- TOP BAR FOR LIKE, COMMENT, SHARE, SAVE -->
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#111827;padding:8px;border-radius:12px;border:1px solid #1f2937;margin-bottom:10px;text-align:center;">
-        <button type="button" id="mtraboReelTopLikeBtn" style="background:#1e293b;color:#fff;border:1px solid #374151;border-radius:8px;padding:7px 4px;cursor:pointer;font-size:12px;font-weight:bold;">
-          <div id="mtraboReelLikeCount" style="font-size:11px;color:#facc15;">1K</div>
-          <div>Like</div>
-        </button>
-        <button type="button" id="mtraboReelTopCommentBtn" style="background:#1e293b;color:#fff;border:1px solid #374151;border-radius:8px;padding:7px 4px;cursor:pointer;font-size:12px;font-weight:bold;">
-          <div id="mtraboReelCommentCount" style="font-size:11px;color:#93c5fd;">22</div>
-          <div>Comment</div>
-        </button>
-        <button type="button" id="mtraboReelTopShareBtn" style="background:#1e293b;color:#fff;border:1px solid #374151;border-radius:8px;padding:7px 4px;cursor:pointer;font-size:12px;font-weight:bold;">
-          <div id="mtraboReelShareCount" style="font-size:11px;color:#86efac;">34</div>
-          <div>Share</div>
-        </button>
-        <button type="button" id="mtraboReelTopSaveBtn" style="background:#1e293b;color:#fff;border:1px solid #374151;border-radius:8px;padding:7px 4px;cursor:pointer;font-size:12px;font-weight:bold;">
-          <div id="mtraboReelSaveCount" style="font-size:11px;color:#f9a8d4;">7</div>
-          <div>Save</div>
-        </button>
-      </div>
+        <!-- TOP BAR FOR LIKE, COMMENT, SHARE, SAVE -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#111827;padding:8px;border-radius:12px;margin-bottom:10px;text-align:center;">
+          <button type="button" id="reelLikeTop" style="background:#1e293b;color:#fff;border:1px solid #374151;border-radius:8px;padding:7px 4px;font-size:12px;font-weight:bold;cursor:pointer;">Like (<span id="reelLikeVal">1K</span>)</button>
+          <button type="button" id="reelCommentTop" style="background:#1e293b;color:#fff;border:1px solid #374151;border-radius:8px;padding:7px 4px;font-size:12px;font-weight:bold;cursor:pointer;">Comment (<span id="reelCommentVal">22</span>)</button>
+          <button type="button" id="reelShareTop" style="background:#1e293b;color:#fff;border:1px solid #374151;border-radius:8px;padding:7px 4px;font-size:12px;font-weight:bold;cursor:pointer;">Share (<span id="reelShareVal">34</span>)</button>
+          <button type="button" id="reelSaveTop" style="background:#1e293b;color:#fff;border:1px solid #374151;border-radius:8px;padding:7px 4px;font-size:12px;font-weight:bold;cursor:pointer;">Save (<span id="reelSaveVal">7</span>)</button>
+        </div>
 
-      <!-- Reel Stage + Right Side Business / Price / Call / Buy / Delivery Stack -->
-      <div id="mtraboReelStage" style="position:relative;min-height:360px;background:#020617;border-radius:14px;padding:14px;border:1px solid #1e293b;display:flex;flex-direction:column;justify-content:flex-end;">
-        <div id="mtraboReelVisualContent" style="margin-bottom:12px;"></div>
-
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;">
-          <div style="flex:1;">
-            <div id="mtraboReelCaptionTitle" style="font-weight:bold;font-size:14px;margin-bottom:4px;"></div>
-            <div id="mtraboReelCaptionBody" style="font-size:13px;color:#e2e8f0;line-height:1.4;"></div>
-          </div>
-
-          <!-- Right-side Business & Price Badges -->
-          <div style="display:flex;flex-direction:column;gap:7px;min-width:136px;">
-            <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:7px 10px;text-align:right;">
-              <div style="font-size:10px;color:#94a3b8;font-weight:bold;">BUSINESS</div>
-              <div id="mtraboReelBizVal" style="font-size:12px;font-weight:bold;color:#fff;">Mobile Store</div>
+        <div id="mtraboReelBox" style="min-height:330px;background:#020617;border-radius:14px;padding:14px;border:1px solid #1e293b;display:flex;flex-direction:column;justify-content:flex-end;">
+          <div id="mtraboReelMediaSlot" style="margin-bottom:10px;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;">
+            <div style="flex:1;">
+              <p id="mtraboReelCaptionTxt" style="margin:0;font-size:14px;color:#f8fafc;line-height:1.4;"></p>
             </div>
-            <div style="background:#1e1b08;border:1px solid #eab308;border-radius:10px;padding:7px 10px;text-align:right;">
-              <div style="font-size:10px;color:#fde047;font-weight:bold;">PRICE (TSH/)</div>
-              <div id="mtraboReelPriceVal" style="font-size:12px;font-weight:bold;color:#facc15;">Tsh 450,000/=</div>
-            </div>
-            <a id="mtraboReelCallLink" href="tel:+255700000000" style="background:#052e16;border:1px solid #22c55e;border-radius:10px;padding:7px 10px;text-align:right;text-decoration:none;">
-              <div style="font-size:10px;color:#86efac;font-weight:bold;">PHONE</div>
-              <div style="font-size:12px;font-weight:bold;color:#fff;">📞 Call Now</div>
-            </a>
-            <button type="button" id="mtraboReelBuyBtn" style="background:#f43f5e;color:#fff;border:none;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:bold;cursor:pointer;">
-              🛍 Buy Now
-            </button>
-            <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:7px 10px;text-align:right;">
-              <div style="font-size:10px;color:#94a3b8;font-weight:bold;">DELIVERY</div>
-              <div id="mtraboReelDeliveryVal" style="font-size:12px;font-weight:bold;color:#fff;">Nationwide</div>
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:132px;text-align:right;">
+              <div style="background:#0f172a;border:1px solid #334155;border-radius:9px;padding:6px 9px;">
+                <div style="font-size:10px;color:#94a3b8;">BUSINESS</div>
+                <div id="mtraboReelBizTxt" style="font-size:12px;font-weight:bold;">Mobile Store</div>
+              </div>
+              <div style="background:#1e1b08;border:1px solid #eab308;border-radius:9px;padding:6px 9px;">
+                <div style="font-size:10px;color:#fde047;">PRICE (${defaultCurrency.toUpperCase()}/)</div>
+                <div id="mtraboReelPriceTxt" style="font-size:12px;font-weight:bold;color:#facc15;">Tsh 450,000/=</div>
+              </div>
+              <a id="mtraboReelPhoneHref" href="tel:+255700000000" style="background:#052e16;border:1px solid #22c55e;border-radius:9px;padding:6px 9px;text-decoration:none;color:#fff;font-size:12px;font-weight:bold;">📞 Call Now</a>
+              <button type="button" id="mtraboReelBuyAction" style="background:#f43f5e;color:#fff;border:none;border-radius:9px;padding:8px 9px;font-size:12px;font-weight:bold;cursor:pointer;">🛍 Buy Now</button>
+              <div style="background:#0f172a;border:1px solid #334155;border-radius:9px;padding:6px 9px;">
+                <div style="font-size:10px;color:#94a3b8;">DELIVERY</div>
+                <div id="mtraboReelDeliveryTxt" style="font-size:12px;font-weight:bold;">Nationwide</div>
+              </div>
             </div>
           </div>
         </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button type="button" id="mtraboPrevReel" style="flex:1;padding:10px;border:none;border-radius:10px;background:#1e293b;color:#fff;font-weight:bold;cursor:pointer;">← Prev</button>
+          <button type="button" id="mtraboNextReel" style="flex:1;padding:10px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer;">Next →</button>
+        </div>
       </div>
+    `;
+    document.body.appendChild(reelsViewer);
 
-      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px;">
-        <button type="button" id="mtraboPrevReelBtn" style="flex:1;padding:10px;border:none;border-radius:10px;background:#1e293b;color:#fff;font-weight:bold;cursor:pointer;">← Previous Reel</button>
-        <button type="button" id="mtraboNextReelBtn" style="flex:1;padding:10px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer;">Next Reel →</button>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(reelsModal);
+    let activeReelIdx = 0;
+    function fmtNum(n) {
+      return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "K" : String(n);
+    }
 
-  let currentReelIndex = 0;
+    function showReelAt(i) {
+      if (!reelsList.length) return;
+      activeReelIdx = ((i % reelsList.length) + reelsList.length) % reelsList.length;
+      const item = reelsList[activeReelIdx];
+      const box = document.getElementById("mtraboReelBox");
+      box.classList.remove("mtrabo-color-dance");
+      if (item.styleMode === "dancing") {
+        box.classList.add("mtrabo-color-dance");
+      } else {
+        box.style.backgroundColor = item.bgColor || "#020617";
+      }
+      document.getElementById("mtraboReelUser").textContent = item.author || userName;
+      document.getElementById("mtraboReelCaptionTxt").textContent = item.caption || "";
+      document.getElementById("mtraboReelBizTxt").textContent = item.business || defaultBiz || "Business";
+      document.getElementById("mtraboReelPriceTxt").textContent = item.price || (defaultCurrency + " 0/=");
+      document.getElementById("mtraboReelDeliveryTxt").textContent = item.delivery || "Nationwide";
+      document.getElementById("mtraboReelSongLine").textContent = item.songTitle ? ("♪ " + item.songTitle) : "";
+      document.getElementById("mtraboReelPhoneHref").href = "tel:" + (item.phone || defaultPhone || "+255700000000").replace(/[^\d+]/g, "");
 
-  function formatCompactCount(n) {
-    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
-    return String(n);
+      document.getElementById("reelLikeVal").textContent = fmtNum(item.likes || 0);
+      document.getElementById("reelCommentVal").textContent = fmtNum(item.comments || 0);
+      document.getElementById("reelShareVal").textContent = fmtNum(item.shares || 0);
+      document.getElementById("reelSaveVal").textContent = fmtNum(item.saves || 0);
+
+      const slot = document.getElementById("mtraboReelMediaSlot");
+      slot.innerHTML = "";
+      if (item.photo) {
+        slot.innerHTML += "<img src='" + item.photo + "' style='width:100%;max-height:200px;object-fit:cover;border-radius:10px;' />";
+      }
+      if (item.songUrl) {
+        slot.innerHTML += "<audio src='" + item.songUrl + "' controls autoplay style='width:100%;margin-top:8px;'></audio>";
+      }
+    }
+
+    function openReelsAt(idx) {
+      showReelAt(typeof idx === "number" ? idx : 0);
+      reelsViewer.style.display = "block";
+    }
+
+    document.getElementById("mtraboCloseReelsBtn").addEventListener("click", function () {
+      reelsViewer.querySelectorAll("audio").forEach((a) => a.pause());
+      reelsViewer.style.display = "none";
+    });
+    document.getElementById("mtraboPrevReel").addEventListener("click", () => showReelAt(activeReelIdx - 1));
+    document.getElementById("mtraboNextReel").addEventListener("click", () => showReelAt(activeReelIdx + 1));
+
+    document.getElementById("reelLikeTop").addEventListener("click", function () {
+      const r = reelsList[activeReelIdx];
+      if (!r) return;
+      r.liked = !r.liked;
+      r.likes = Math.max(0, (r.likes || 0) + (r.liked ? 1 : -1));
+      showReelAt(activeReelIdx);
+    });
+    document.getElementById("reelCommentTop").addEventListener("click", function () {
+      const r = reelsList[activeReelIdx];
+      if (!r) return;
+      const c = prompt("Write a comment:");
+      if (c && c.trim()) { r.comments = (r.comments || 0) + 1; showReelAt(activeReelIdx); }
+    });
+    document.getElementById("reelShareTop").addEventListener("click", function () {
+      const r = reelsList[activeReelIdx];
+      if (!r) return;
+      r.shares = (r.shares || 0) + 1;
+      showReelAt(activeReelIdx);
+      if (navigator.share) navigator.share({ title: "MTRABO Reel", url: window.location.href }).catch(() => {});
+    });
+    document.getElementById("reelSaveTop").addEventListener("click", function () {
+      const r = reelsList[activeReelIdx];
+      if (!r) return;
+      r.saved = !r.saved;
+      r.saves = Math.max(0, (r.saves || 0) + (r.saved ? 1 : -1));
+      showReelAt(activeReelIdx);
+    });
+    document.getElementById("mtraboReelBuyAction").addEventListener("click", function () {
+      const r = reelsList[activeReelIdx];
+      if (!r) return;
+      alert("Order Details:\nBusiness: " + (r.business || defaultBiz) + "\nPrice: " + (r.price || defaultCurrency) + "\nDelivery: " + (r.delivery || "Nationwide"));
+    });
+
+    document.getElementById("mtraboPublishNowBtn").addEventListener("click", function () {
+      const words = document.getElementById("mtraboPostWords").value.trim() || "New MTRABO post";
+      const price = document.getElementById("mtraboPostPrice").value.trim();
+      const biz = document.getElementById("mtraboPostBiz").value.trim() || defaultBiz;
+      const mode = document.getElementById("mtraboColorStyle").value;
+      const color = document.getElementById("mtraboCustomColor").value;
+      const grp = document.getElementById("mtraboTargetGroup").value;
+      const song = getSongObj();
+
+      if (!joinedGroups.includes(grp)) {
+        joinedGroups.push(grp);
+        localStorage.setItem("mtrabo_joined_groups", JSON.stringify(joinedGroups));
+      }
+
+      const entry = {
+        id: "r-" + Date.now(),
+        author: userName,
+        business: biz,
+        price: price,
+        phone: defaultPhone,
+        delivery: "Nationwide",
+        caption: words + " (" + grp + ")",
+        songTitle: song ? song.title : "",
+        songUrl: song ? song.url : "",
+        styleMode: mode,
+        bgColor: color,
+        photo: pickedPhotos[0] || "",
+        likes: 1,
+        comments: 0,
+        shares: 0,
+        saves: 0,
+        liked: false,
+        saved: false
+      };
+
+      reelsList.unshift(entry);
+      try { localStorage.setItem("mtrabo_reels_items", JSON.stringify(reelsList.slice(0, 12))); } catch (_) {}
+
+      pickedPhotos = [];
+      pickedVideoUrl = "";
+      document.getElementById("mtraboPostWords").value = "";
+      document.getElementById("mtraboPostPrice").value = "";
+      document.getElementById("mtraboCreatorAudio").pause();
+      creatorModal.style.display = "none";
+      openReelsAt(0);
+    });
+
+    // -----------------------------------------------------------------------
+    // 4. GLOBAL CLICK ROUTER FOR ALL BUTTONS ON HOME.HTML
+    // -----------------------------------------------------------------------
+    document.addEventListener("click", function (e) {
+      const el = e.target.closest("button, a, [data-target], [role='button']");
+      if (!el) return;
+
+      const label = (el.textContent || "").trim().toLowerCase();
+      const explicitTarget = el.getAttribute("data-target");
+      const href = (el.getAttribute("href") || "").toLowerCase();
+
+      if (explicitTarget) {
+        e.preventDefault();
+        window.location.href = explicitTarget;
+        return;
+      }
+
+      if (label === "settings" || label === "setting" || href.includes("setting and privacy")) {
+        e.preventDefault();
+        window.location.href = "Setting and privacy.html";
+        return;
+      }
+
+      if (label === "live" || label.startsWith("live ")) {
+        e.preventDefault();
+        openLiveRecorder();
+        return;
+      }
+
+      if (label === "reels" || label === "reel" || label === "riri" || href.includes("reel")) {
+        e.preventDefault();
+        openReelsAt(0);
+        return;
+      }
+
+      if (label === "groups" || label === "group" || label.startsWith("join group") || href.includes("groups.html")) {
+        e.preventDefault();
+        openCreatorModal("M-Trabo Official");
+        return;
+      }
+
+      if (label.includes("edit media") || label === "photo" || label === "video" || label === "business post") {
+        e.preventDefault();
+        openCreatorModal("M-Trabo Official");
+        return;
+      }
+
+      const pageRoutes = {
+        chats: "Chats.html",
+        chat: "Chats.html",
+        support: "Support.html",
+        language: "Language.html",
+        link: "Link.html",
+        links: "Link.html",
+        notifications: "notifications.html",
+        updates: "Updates.html",
+        logout: "signin.html"
+      };
+
+      if (pageRoutes[label] && (!el.getAttribute("href") || el.getAttribute("href") === "#")) {
+        e.preventDefault();
+        if (label === "logout") localStorage.removeItem("mtrabo_user");
+        window.location.href = pageRoutes[label];
+      }
+    });
+  } catch (err) {
+    console.error("MTRABO Home init error:", err);
   }
-
-  function renderReelItem(index) {
-    if (!reelsStore.length) return;
-    currentReelIndex = ((index % reelsStore.length) + reelsStore.length) % reelsStore.length;
-    const item = reelsStore[currentReelIndex];
-
-    const stage = document.getElementById("mtraboReelStage");
-    stage.classList.remove("mtrabo-dance-bg");
-    if (item.styleMode === "dancing") {
-      stage.classList.add("mtrabo-dance-bg");
-    } else {
-      stage.style.backgroundColor = item.bgColor || "#020617";
-    }
-
-    document.getElementById("mtraboReelAuthorName").textContent = item.author || memberName;
-    document.getElementById("mtraboReelCaptionTitle").textContent = item.author || memberName;
-    document.getElementById("mtraboReelCaptionBody").textContent = item.caption || "";
-    document.getElementById("mtraboReelBizVal").textContent = item.business || defaultBusinessName || "Business";
-    document.getElementById("mtraboReelPriceVal").textContent = item.price || (defaultCurrency + " 0/=");
-    document.getElementById("mtraboReelDeliveryVal").textContent = item.delivery || "Nationwide";
-    document.getElementById("mtraboReelSongBadge").textContent = item.songTitle ? ("♪ " + item.songTitle) : "";
-
-    const cleanPhone = (item.phone || defaultPhone || "").replace(/[^\d+]/g, "");
-    document.getElementById("mtraboReelCallLink").href = "tel:" + (cleanPhone || "+255700000000");
-
-    document.getElementById("mtraboReelLikeCount").textContent = formatCompactCount(item.likes || 0);
-    document.getElementById("mtraboReelCommentCount").textContent = formatCompactCount(item.comments || 0);
-    document.getElementById("mtraboReelShareCount").textContent = formatCompactCount(item.shares || 0);
-    document.getElementById("mtraboReelSaveCount").textContent = formatCompactCount(item.saves || 0);
-
-    const vis = document.getElementById("mtraboReelVisualContent");
-    vis.innerHTML = "";
-    if (item.mediaUrls && item.mediaUrls.length) {
-      vis.innerHTML +=
-        "<img src='" + item.mediaUrls[0] + "' style='width:100%;max-height:210px;object-fit:cover;border-radius:12px;' />";
-    }
-    if (item.songUrl) {
-      vis.innerHTML +=
-        "<audio src='" + item.songUrl + "' controls autoplay style='width:100%;margin-top:8px;'></audio>";
-    }
-  }
-
-  function openReelsViewerModal(startIdx) {
-    renderReelItem(typeof startIdx === "number" ? startIdx : 0);
-    reelsModal.style.display = "block";
-  }
-
-  document.getElementById("mtraboCloseReelsBtn").addEventListener("click", function () {
-    reelsModal.querySelectorAll("audio").forEach((a) => a.pause());
-    reelsModal.style.display = "none";
-  });
-
-  document.getElementById("mtraboPrevReelBtn").addEventListener("click", function () {
-    renderReelItem(currentReelIndex - 1);
-  });
-
-  document.getElementById("mtraboNextReelBtn").addEventListener("click", function () {
-    renderReelItem(currentReelIndex + 1);
-  });
-
-  document.getElementById("mtraboReelTopLikeBtn").addEventListener("click", function () {
-    const r = reelsStore[currentReelIndex];
-    if (!r) return;
-    r.liked = !r.liked;
-    r.likes = Math.max(0, (r.likes || 0) + (r.liked ? 1 : -1));
-    renderReelItem(currentReelIndex);
-  });
-
-  document.getElementById("mtraboReelTopCommentBtn").addEventListener("click", function () {
-    const r = reelsStore[currentReelIndex];
-    if (!r) return;
-    const note = prompt("Write a comment on this Reel:");
-    if (note && note.trim()) {
-      r.comments = (r.comments || 0) + 1;
-      renderReelItem(currentReelIndex);
-    }
-  });
-
-  document.getElementById("mtraboReelTopShareBtn").addEventListener("click", function () {
-    const r = reelsStore[currentReelIndex];
-    if (!r) return;
-    r.shares = (r.shares || 0) + 1;
-    renderReelItem(currentReelIndex);
-    if (navigator.share) {
-      navigator.share({ title: "MTRABO Reel", url: window.location.href }).catch(() => {});
-    }
-  });
-
-  document.getElementById("mtraboReelTopSaveBtn").addEventListener("click", function () {
-    const r = reelsStore[currentReelIndex];
-    if (!r) return;
-    r.saved = !r.saved;
-    r.saves = Math.max(0, (r.saves || 0) + (r.saved ? 1 : -1));
-    renderReelItem(currentReelIndex);
-  });
-
-  document.getElementById("mtraboReelBuyBtn").addEventListener("click", function () {
-    const r = reelsStore[currentReelIndex];
-    if (!r) return;
-    alert(
-      "Order Request:\nBusiness: " + (r.business || defaultBusinessName) +
-      "\nPrice: " + (r.price || defaultCurrency) +
-      "\nDelivery: " + (r.delivery || "Nationwide")
-    );
-  });
-
-  // =========================================================================
-  // 4. GLOBAL BUTTON HOOKS ON HOME.HTML (LIVE, REELS, GROUPS, SETTINGS, ETC.)
-  // =========================================================================
-  document.addEventListener("click", function (e) {
-    const targetEl = e.target.closest("button, a, [data-target], [role='button']");
-    if (!targetEl) return;
-
-    const rawText = (targetEl.textContent || "").trim();
-    const text = rawText.toLowerCase();
-    const attrTarget = (targetEl.getAttribute("data-target") || targetEl.getAttribute("href") || "").toLowerCase();
-
-    // Settings button -> Setting and privacy.html
-    if (text === "settings" || text === "setting" || attrTarget.includes("setting and privacy")) {
-      e.preventDefault();
-      window.location.href = "Setting and privacy.html";
-      return;
-    }
-
-    // Live button -> Open Live Video Recorder with MM:SS timer
-    if (text === "live" || text.startsWith("live ")) {
-      e.preventDefault();
-      openLiveRecorderModal();
-      return;
-    }
-
-    // Reels / Riri button -> Open Reels Viewer with TOP Like/Comment/Share/Save
-    if (text === "reels" || text === "reel" || text === "riri" || attrTarget.includes("reel")) {
-      e.preventDefault();
-      openReelsViewerModal(0);
-      return;
-    }
-
-    // Groups / Join Group -> Open Studio set to Groups
-    if (text === "groups" || text === "group" || text.startsWith("join group") || attrTarget.includes("groups.html")) {
-      e.preventDefault();
-      openCreativeStudio({ destination: "M-Trabo Official" });
-      return;
-    }
-
-    // Edit Media / Photo / Video / Business Post -> Open Creative Studio
-    if (
-      text.includes("edit media") ||
-      text === "photo" ||
-      text === "video" ||
-      text === "business post"
-    ) {
-      e.preventDefault();
-      openCreativeStudio({ destination: "Home & Reels Feed" });
-      return;
-    }
-  });
 })();
 </script>
