@@ -10,53 +10,55 @@
       margin: 0;
       background: #0b132b;
       color: #ffffff;
-      padding: 12px;
+      padding: 10px;
+      font-size: 16px;
     }
     .wrap {
-      max-width: 680px;
-      margin: 0 auto 40px;
+      max-width: 720px;
+      margin: 0 auto 44px;
     }
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: #1c2541;
-      padding: 12px 14px;
-      border-radius: 14px;
+      padding: 14px;
+      border-radius: 16px;
       border: 1px solid #334155;
       margin-bottom: 14px;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 900;
-      font-size: 20px;
+      font-size: 22px;
       color: #5bc0be;
     }
     .mini-m {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #2563eb, #06b6d4);
       border: 2px solid #facc15;
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 20px;
     }
     .top-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .btn {
+    .btn-lg {
       border: none;
-      border-radius: 9px;
-      padding: 9px 13px;
-      font-size: 13px;
+      border-radius: 11px;
+      padding: 12px 15px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
       color: #ffffff;
@@ -65,122 +67,142 @@
       align-items: center;
       justify-content: center;
     }
-    .btn-blue { background: #2563eb; }
-    .btn-dark { background: #334155; }
-    .btn-green { background: #16a34a; }
-    .btn-amber { background: #d97706; }
-    .btn-red { background: #dc2626; }
-    .btn-purple { background: #7c3aed; }
+    .b-blue { background: #2563eb; }
+    .b-dark { background: #334155; }
+    .b-green { background: #16a34a; }
+    .b-amber { background: #d97706; }
+    .b-red { background: #dc2626; }
+    .b-purple { background: #7c3aed; }
 
-    .card {
+    .card-lg {
       background: #1c2541;
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 20px 16px;
       border: 1px solid #2b3a55;
       margin-bottom: 14px;
     }
-    .profile-box {
-      text-align: center;
-    }
-    .stats {
+    .profile-top { text-align: center; }
+    .stats-row {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .stat-box {
+    .stat-card {
       background: #0b132b;
-      padding: 10px;
-      border-radius: 12px;
+      padding: 12px 8px;
+      border-radius: 14px;
       border: 1px solid #2b3a55;
     }
-    .stat-num { font-size: 17px; font-weight: bold; color: #facc15; }
-    .stat-lbl { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
-    .avatar-img {
-      width: 84px;
-      height: 84px;
+    .stat-n { font-size: 19px; font-weight: bold; color: #facc15; }
+    .stat-t { font-size: 14px; color: #cbd5e1; margin-top: 3px; }
+    .avatar-lg {
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid #38bdf8;
       background: #0b132b;
     }
-    .user-title { font-size: 20px; font-weight: bold; margin: 6px 0 4px; }
-    .user-sub { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; }
-    .action-row-3 {
+    .name-lg { font-size: 22px; font-weight: bold; margin: 6px 0 4px; }
+    .meta-lg { font-size: 14px; color: #cbd5e1; margin-bottom: 16px; }
+    .row-3-lg {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
     }
 
-    h2 { margin: 0 0 12px; font-size: 17px; color: #5bc0be; }
-    label { display: block; margin-top: 10px; font-size: 13px; color: #e2e8f0; }
+    h2 { margin: 0 0 12px; font-size: 20px; color: #5bc0be; }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #f8fafc;
+    }
     input, select, textarea {
       width: 100%;
-      padding: 11px;
-      margin-top: 5px;
-      border-radius: 9px;
+      padding: 14px 12px;
+      margin-top: 6px;
+      border-radius: 11px;
       border: 1px solid #3a506b;
       background: #0b132b;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 16px;
     }
-    .media-bar {
+    .media-grid-4 {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
     }
-    .feed-item {
+    .post-card {
       background: #0f172a;
       border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-    .feed-head {
+    .post-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
-    .price-pill {
+    .price-tag {
       background: #facc15;
       color: #0b132b;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: bold;
     }
-    .feed-btns {
+    .post-video-big {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 12px;
+      margin-top: 10px;
+      background: #000;
+    }
+    .post-img-big {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    .post-actions-3 {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
-    @keyframes mtraboCycle {
+    @keyframes mtraboRainbow {
       0% { background-color: #1d4ed8; }
-      33% { background-color: #7e22ce; }
-      66% { background-color: #be185d; }
+      25% { background-color: #7e22ce; }
+      50% { background-color: #be185d; }
+      75% { background-color: #047857; }
       100% { background-color: #1d4ed8; }
     }
-    .dance-bg { animation: mtraboCycle 4s infinite linear !important; }
+    .dance-colors { animation: mtraboRainbow 4s infinite linear !important; }
 
-    .modal-bg {
+    .overlay-full {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.92);
-      z-index: 9999;
-      padding: 14px;
+      background: rgba(2, 6, 23, 0.96);
+      z-index: 10000;
       overflow-y: auto;
+      padding: 12px;
     }
-    .modal-card {
-      max-width: 560px;
-      margin: 12px auto 30px;
+    .overlay-panel {
+      width: 100%;
+      max-width: 680px;
+      margin: 6px auto 30px;
       background: #1c2541;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
       border: 1px solid #38bdf8;
     }
@@ -188,62 +210,61 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- Top Bar -->
+    <!-- Top Header -->
     <div class="topbar">
       <div class="brand">
         <span class="mini-m">M</span>
         <span>MTRABO</span>
       </div>
       <div class="top-actions">
-        <button type="button" class="btn btn-purple" id="openReelsBtn">Reels</button>
-        <button type="button" class="btn btn-dark" id="openGroupsBtn">Groups</button>
-        <button type="button" class="btn btn-blue" id="openSettingsBtn">Settings</button>
+        <button type="button" class="btn-lg b-purple" id="openReelsTopBtn">Reels</button>
+        <button type="button" class="btn-lg b-dark" id="openGroupsTopBtn">Groups</button>
+        <button type="button" class="btn-lg b-blue" id="openSettingsTopBtn">Settings</button>
       </div>
     </div>
 
-    <!-- Profile Summary Card -->
-    <div class="card profile-box">
-      <div class="stats">
-        <div class="stat-box">
-          <div class="stat-num">128</div>
-          <div class="stat-lbl">Followers</div>
+    <!-- Profile Card -->
+    <div class="card-lg profile-top">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-n">128</div>
+          <div class="stat-t">Followers</div>
         </div>
-        <img id="homeAvatar" class="avatar-img" src="" alt="MTRABO ID" />
-        <div class="stat-box">
-          <div class="stat-num">64</div>
-          <div class="stat-lbl">Following</div>
+        <img id="homeAvatarImg" class="avatar-lg" src="" alt="MTRABO ID" />
+        <div class="stat-card">
+          <div class="stat-n">64</div>
+          <div class="stat-t">Following</div>
         </div>
       </div>
-      <div class="user-title" id="homeUserName">MTRABO Member</div>
-      <div class="user-sub" id="homeUserMeta">MTRABO Member · Public Feed</div>
-      <div class="action-row-3">
-        <button type="button" class="btn btn-blue" id="bizPostBtn">Business Post</button>
-        <button type="button" class="btn btn-dark" id="chatsBtn">Chats</button>
-        <button type="button" class="btn btn-dark" id="supportBtn">Support</button>
+      <div class="name-lg" id="homeNameDisplay">MTRABO Member</div>
+      <div class="meta-lg" id="homeMetaDisplay">MTRABO Member · Public Feed</div>
+      <div class="row-3-lg">
+        <button type="button" class="btn-lg b-blue" id="bizFocusBtn">Business Post</button>
+        <button type="button" class="btn-lg b-dark" id="goChatsBtn">Chats</button>
+        <button type="button" class="btn-lg b-dark" id="goSupportBtn">Support</button>
       </div>
     </div>
 
-    <!-- Create a Post Card -->
-    <div class="card">
+    <!-- Create Post Card -->
+    <div class="card-lg">
       <h2>Create a Post</h2>
-      <label for="postPriceInput">Price / Amount (Tsh)</label>
-      <input type="text" id="postPriceInput" placeholder="e.g. Tsh 45,000/=" />
+      <label for="postPrice">Price / Amount (Tsh)</label>
+      <input type="text" id="postPrice" placeholder="e.g. Tsh 450,000/=" />
 
-      <label for="postTextInput">What is on your mind today?</label>
-      <textarea id="postTextInput" rows="2" placeholder="Write your update, offer, or message..."></textarea>
+      <label for="postText">What is on your mind today?</label>
+      <textarea id="postText" rows="2" placeholder="Write your message, product details, or story..."></textarea>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;">
         <div>
-          <label for="postColorMode">Color Edit</label>
-          <select id="postColorMode">
+          <label for="postColorType">Color Edit</label>
+          <select id="postColorType">
             <option value="solid">Single Color</option>
             <option value="dancing">Dancing Colors</option>
           </select>
         </div>
         <div>
-          <label for="postSongSelect">Short Online Song</label>
-          <select id="postSongSelect">
-            <option value="">Auto-Match Song</option>
+          <label for="postShortSong">Short Online Song</label>
+          <select id="postShortSong">
             <option value="Photo Story Short Beat (15s)">Photo Story Short Beat (15s)</option>
             <option value="Reel & Video Vibe Short (20s)">Reel &amp; Video Vibe Short (20s)</option>
             <option value="Market & Hustle Short Loop (15s)">Market &amp; Hustle Short Loop (15s)</option>
@@ -251,74 +272,161 @@
         </div>
       </div>
 
-      <div class="media-bar">
-        <button type="button" class="btn btn-blue" id="photoPickBtn">Photo</button>
-        <button type="button" class="btn btn-amber" id="videoPickBtn">Video</button>
-        <button type="button" class="btn btn-red" id="liveRecBtn">Live</button>
-        <button type="button" class="btn btn-green" id="publishFeedBtn">Post</button>
+      <div class="media-grid-4">
+        <button type="button" class="btn-lg b-blue" id="pickPhotoBtn">Photo</button>
+        <button type="button" class="btn-lg b-amber" id="pickVideoBtn">Video</button>
+        <button type="button" class="btn-lg b-red" id="openLiveFullBtn">Live</button>
+        <button type="button" class="btn-lg b-green" id="publishPostBtn">Post</button>
       </div>
-      <input type="file" id="hiddenPhotoFile" accept="image/*" multiple style="display:none;" />
-      <input type="file" id="hiddenVideoFile" accept="video/*" style="display:none;" />
+
+      <input type="file" id="photoInputHidden" accept="image/*" multiple style="display:none;" />
+      <input type="file" id="videoInputHidden" accept="video/*" style="display:none;" />
+      <div id="mediaReadyBadge" style="margin-top:10px;font-size:14px;color:#fde047;"></div>
     </div>
 
-    <!-- Feed List -->
-    <div id="homeFeedList">
-      <div class="feed-item">
-        <div class="feed-head">
+    <!-- Main Feed -->
+    <div id="mainFeedContainer">
+      <div class="post-card">
+        <div class="post-head">
           <div>
-            <strong id="sampleFeedAuthor">MTRABO Member</strong>
-            <div style="font-size:12px;color:#94a3b8;">Public · Just now</div>
+            <strong id="firstPostAuthor" style="font-size:17px;">MTRABO Member</strong>
+            <div style="font-size:13px;color:#94a3b8;">Public · Just now</div>
           </div>
-          <span class="price-pill">Tsh 45,000/=</span>
+          <span class="price-tag">Tsh 450,000/=</span>
         </div>
-        <p style="margin:10px 0 0;font-size:14px;color:#e2e8f0;">
-          Welcome to MTRABO home feed. Tap Reels, Groups, Live, or Settings anytime.
+        <p style="margin:10px 0 0;font-size:15px;color:#e2e8f0;line-height:1.45;">
+          Brand new smartphones available in our store. Tap Reels, Groups, Live, or Settings anytime.
         </p>
-        <div class="feed-btns">
-          <button type="button" class="btn btn-dark feed-like-btn" data-count="12">Like (12)</button>
-          <button type="button" class="btn btn-dark feed-comment-btn" data-count="1">Comment (1)</button>
-          <button type="button" class="btn btn-dark feed-share-btn">Share</button>
+        <div class="post-actions-3">
+          <button type="button" class="btn-lg b-dark like-action" data-n="12">Like (12)</button>
+          <button type="button" class="btn-lg b-dark comment-action" data-n="1">Comment (1)</button>
+          <button type="button" class="btn-lg b-dark share-action">Share</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Live Video Recorder Modal with MM:SS Counter -->
-  <div class="modal-bg" id="liveModal">
-    <div class="modal-card" style="border-color:#ef4444;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong id="liveStatusText" style="color:#f87171;">READY TO RECORD</strong>
-        <span id="liveTimerClock" style="background:#0b132b;padding:6px 12px;border-radius:8px;font-family:monospace;font-size:16px;font-weight:bold;color:#facc15;">00:00</span>
+  <!-- GROUPS STUDIO OVERLAY (JOIN & POST IN ANY GROUP) -->
+  <div class="overlay-full" id="groupsOverlay">
+    <div class="overlay-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:20px;color:#5bc0be;">MTRABO Groups Studio</strong>
+        <button type="button" class="btn-lg b-red" id="closeGroupsOverlay">Close</button>
       </div>
-      <video id="liveCamView" autoplay playsinline muted style="width:100%;height:230px;object-fit:cover;background:#000;border-radius:12px;margin-top:12px;"></video>
-      <div id="liveTimerNote" style="margin-top:10px;font-size:13px;color:#cbd5e1;">Press Start to count minutes and seconds while recording.</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-        <button type="button" class="btn btn-red" id="startLiveRecBtn">● Start Recording</button>
-        <button type="button" class="btn btn-dark" id="stopLiveRecBtn" disabled>■ Stop Recording</button>
+
+      <label for="groupChoiceSelect">Select Group</label>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <select id="groupChoiceSelect" style="flex:1;margin-top:0;">
+          <option value="M-Trabo Official">M-Trabo Official</option>
+          <option value="Staff & Operations">Staff &amp; Operations</option>
+          <option value="Gold & Mining Hub">Gold &amp; Mining Hub</option>
+          <option value="Agribusiness & Farming">Agribusiness &amp; Farming</option>
+          <option value="Business & Trade">Business &amp; Trade</option>
+          <option value="Tech, Skills & Jobs">Tech, Skills &amp; Jobs</option>
+        </select>
+        <button type="button" class="btn-lg b-green" id="joinSelectedGroupBtn">Join Group</button>
       </div>
-      <button type="button" class="btn btn-dark" style="width:100%;margin-top:8px;" id="closeLiveModalBtn">Close</button>
+
+      <div id="joinedGroupStatus" style="margin-top:10px;font-size:14px;color:#facc15;font-weight:bold;">Joined: M-Trabo Official</div>
+
+      <label for="groupPostText">Post Words in Group</label>
+      <textarea id="groupPostText" rows="2" placeholder="Write a post inside this group..."></textarea>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+        <div>
+          <label for="groupPhotoFile">Group Photo</label>
+          <input type="file" id="groupPhotoFile" accept="image/*" style="padding:10px;font-size:13px;" />
+        </div>
+        <div>
+          <label for="groupVideoFile">Group Video</label>
+          <input type="file" id="groupVideoFile" accept="video/*" style="padding:10px;font-size:13px;" />
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+        <div>
+          <label for="groupColorMode">Group Card Color</label>
+          <select id="groupColorMode">
+            <option value="solid">Deep Navy</option>
+            <option value="dancing">Dancing Colors</option>
+          </select>
+        </div>
+        <div>
+          <label for="groupSongChoice">Short Online Song</label>
+          <select id="groupSongChoice">
+            <option value="Photo Story Short Beat (15s)">Photo Story Short Beat (15s)</option>
+            <option value="Reel & Video Vibe Short (20s)">Reel &amp; Video Vibe Short (20s)</option>
+            <option value="Market & Hustle Short Loop (15s)">Market &amp; Hustle Short Loop (15s)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn-lg b-blue" style="width:100%;margin-top:14px;" id="publishGroupPostBtn">Post to Group</button>
+
+      <div id="groupPostsFeed" style="margin-top:16px;"></div>
     </div>
   </div>
 
-  <!-- Reels Modal (Top Action Bar: Like, Comment, Share, Save) -->
-  <div class="modal-bg" id="reelsModal">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong style="color:#5bc0be;font-size:16px;">MTRABO Reels</strong>
-        <button type="button" class="btn btn-dark" id="closeReelsModalBtn">Close</button>
+  <!-- FULL-SCREEN LIVE RECORDER OVERLAY WITH MM:SS TIMER & SWITCH CAMERA -->
+  <div class="overlay-full" id="liveOverlay">
+    <div class="overlay-panel" style="min-height:85vh;display:flex;flex-direction:column;justify-content:space-between;border-color:#ef4444;">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="liveBadgeTitle" style="font-size:18px;color:#f87171;">LIVE READY</strong>
+          <span id="liveClockDisplay" style="background:#0b132b;padding:8px 14px;border-radius:10px;font-family:monospace;font-size:20px;font-weight:bold;color:#facc15;">00:00</span>
+        </div>
+
+        <video id="liveFullVideo" autoplay playsinline muted style="width:100%;height:340px;object-fit:cover;background:#000;border-radius:14px;margin-top:14px;border:1px solid #334155;"></video>
+        <div id="liveDurationNote" style="margin-top:10px;font-size:15px;color:#e2e8f0;">Tap Start Recording to see minutes and seconds counting live.</div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0b132b;padding:8px;border-radius:12px;margin-bottom:12px;text-align:center;">
-        <button type="button" class="btn btn-dark" id="reelTopLike">Like (<span id="reelTopLikeN">1K</span>)</button>
-        <button type="button" class="btn btn-dark" id="reelTopComment">Comment (<span id="reelTopCommentN">22</span>)</button>
-        <button type="button" class="btn btn-dark" id="reelTopShare">Share (<span id="reelTopShareN">34</span>)</button>
-        <button type="button" class="btn btn-dark" id="reelTopSave">Save (<span id="reelTopSaveN">7</span>)</button>
+
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+          <button type="button" class="btn-lg b-red" id="liveStartActionBtn">● Start Recording</button>
+          <button type="button" class="btn-lg b-dark" id="liveStopActionBtn" disabled>■ Stop Recording</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+          <button type="button" class="btn-lg b-amber" id="switchCameraBtn">🔄 Switch Camera</button>
+          <button type="button" class="btn-lg b-dark" id="closeLiveOverlayBtn">Close Live</button>
+        </div>
       </div>
-      <div style="background:#0b132b;padding:14px;border-radius:12px;border:1px solid #334155;">
-        <div id="reelActiveAuthor" style="font-weight:bold;font-size:15px;">MTRABO Member</div>
-        <p id="reelActiveCaption" style="margin:8px 0;font-size:14px;color:#e2e8f0;">Featured Reel connected to your MTRABO profile and business settings.</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
-          <span id="reelActivePrice" class="price-pill">Tsh 450,000/=</span>
-          <button type="button" class="btn btn-red" id="reelBuyNowBtn">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- REELS OVERLAY (TOP LIKE, COMMENT, SHARE, SAVE + BUSINESS/PRICE BELOW) -->
+  <div class="overlay-full" id="reelsOverlay">
+    <div class="overlay-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:20px;color:#5bc0be;">MTRABO Reels</strong>
+        <button type="button" class="btn-lg b-dark" id="closeReelsOverlayBtn">Close</button>
+      </div>
+
+      <!-- TOP BAR FOR LIKE, COMMENT, SHARE, SAVE -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0b132b;padding:10px;border-radius:12px;margin-bottom:14px;text-align:center;">
+        <button type="button" class="btn-lg b-dark" style="padding:10px 4px;font-size:13px;" id="rLikeTop">Like (<span id="rLikeN">1K</span>)</button>
+        <button type="button" class="btn-lg b-dark" style="padding:10px 4px;font-size:13px;" id="rCommentTop">Comment (<span id="rCommentN">22</span>)</button>
+        <button type="button" class="btn-lg b-dark" style="padding:10px 4px;font-size:13px;" id="rShareTop">Share (<span id="rShareN">34</span>)</button>
+        <button type="button" class="btn-lg b-dark" style="padding:10px 4px;font-size:13px;" id="rSaveTop">Save (<span id="rSaveN">7</span>)</button>
+      </div>
+
+      <div id="reelStageCard" style="background:#090d16;border-radius:16px;padding:16px;border:1px solid #334155;">
+        <div id="reelMediaArea"></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:12px;">
+          <div style="flex:1;">
+            <div id="reelCreatorName" style="font-size:17px;font-weight:bold;">MTRABO Member</div>
+            <p id="reelDescText" style="margin:6px 0 0;font-size:15px;color:#e2e8f0;line-height:1.45;">Showcase video, photo, or product connected to your MTRABO settings.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:140px;text-align:right;">
+            <div style="background:#1c2541;padding:8px 10px;border-radius:10px;">
+              <div style="font-size:11px;color:#94a3b8;">BUSINESS</div>
+              <div id="reelBizLabel" style="font-size:14px;font-weight:bold;">MTRABO Store</div>
+            </div>
+            <div style="background:#272006;border:1px solid #eab308;padding:8px 10px;border-radius:10px;">
+              <div style="font-size:11px;color:#fde047;">PRICE (TSH/)</div>
+              <div id="reelPriceLabel" style="font-size:14px;font-weight:bold;color:#facc15;">Tsh 450,000/=</div>
+            </div>
+            <button type="button" class="btn-lg b-red" style="padding:10px;" id="reelBuyActionBtn">Buy Now</button>
+          </div>
         </div>
       </div>
     </div>
@@ -333,200 +441,311 @@
         return;
       }
 
+      const settings = JSON.parse(localStorage.getItem("mtrabo_settings") || "{}");
       const name = user.name;
       const id = user.mtraboId || "";
       const role = user.role || "MTRABO Member · Public Feed";
+      const bizName = settings.bankAccountName || "MTRABO Store";
 
-      document.getElementById("homeUserName").textContent = name;
-      document.getElementById("sampleFeedAuthor").textContent = name;
-      document.getElementById("reelActiveAuthor").textContent = name;
-      document.getElementById("homeUserMeta").textContent = id ? (role + " · ID: " + id) : role;
+      document.getElementById("homeNameDisplay").textContent = name;
+      document.getElementById("firstPostAuthor").textContent = name;
+      document.getElementById("reelCreatorName").textContent = name;
+      document.getElementById("reelBizLabel").textContent = bizName;
+      document.getElementById("homeMetaDisplay").textContent = id ? (role + " · ID: " + id) : role;
+      if (user.avatar) document.getElementById("homeAvatarImg").src = user.avatar;
 
-      if (user.avatar) {
-        document.getElementById("homeAvatar").src = user.avatar;
-      }
-
-      document.getElementById("openSettingsBtn").addEventListener("click", function () {
+      // Top navigation buttons
+      document.getElementById("openSettingsTopBtn").addEventListener("click", () => {
         window.location.href = "Setting and privacy.html";
       });
-      document.getElementById("openGroupsBtn").addEventListener("click", function () {
-        window.location.href = "Groups.html";
-      });
-      document.getElementById("chatsBtn").addEventListener("click", function () {
+      document.getElementById("goChatsBtn").addEventListener("click", () => {
         window.location.href = "Chats.html";
       });
-      document.getElementById("supportBtn").addEventListener("click", function () {
+      document.getElementById("goSupportBtn").addEventListener("click", () => {
         window.location.href = "Support.html";
       });
-      document.getElementById("bizPostBtn").addEventListener("click", function () {
-        document.getElementById("postPriceInput").focus();
+      document.getElementById("bizFocusBtn").addEventListener("click", () => {
+        document.getElementById("postPrice").focus();
       });
 
-      // Photo & Video pickers
-      let attachedPhoto = "";
-      document.getElementById("photoPickBtn").addEventListener("click", function () {
-        document.getElementById("hiddenPhotoFile").click();
+      // Photo & Video attachments for Home Post
+      let homePhotoData = "";
+      let homeVideoBlobUrl = "";
+
+      document.getElementById("pickPhotoBtn").addEventListener("click", () => {
+        document.getElementById("photoInputHidden").click();
       });
-      document.getElementById("videoPickBtn").addEventListener("click", function () {
-        document.getElementById("hiddenVideoFile").click();
-      });
-      document.getElementById("hiddenPhotoFile").addEventListener("change", function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = function (ev) { attachedPhoto = ev.target.result || ""; };
-        r.readAsDataURL(f);
-      });
-      document.getElementById("hiddenVideoFile").addEventListener("change", function (e) {
-        const f = e.target.files && e.target.files[0];
-        if (f) {
-          document.getElementById("postTextInput").value =
-            (document.getElementById("postTextInput").value + " [Video: " + f.name + "]").trim();
-        }
+      document.getElementById("pickVideoBtn").addEventListener("click", () => {
+        document.getElementById("videoInputHidden").click();
       });
 
-      // Publish post into feed & sync to Reels
-      document.getElementById("publishFeedBtn").addEventListener("click", function () {
-        const text = document.getElementById("postTextInput").value.trim();
-        const price = document.getElementById("postPriceInput").value.trim();
-        const mode = document.getElementById("postColorMode").value;
-        const chosenSong = document.getElementById("postSongSelect").value || "Photo Story Short Beat (15s)";
+      document.getElementById("photoInputHidden").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          homePhotoData = ev.target.result || "";
+          document.getElementById("mediaReadyBadge").textContent = "Photo attached: " + file.name;
+        };
+        reader.readAsDataURL(file);
+      });
 
-        if (!text && !price && !attachedPhoto) {
-          alert("Please write text, price, or attach a photo first.");
+      document.getElementById("videoInputHidden").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        homeVideoBlobUrl = URL.createObjectURL(file);
+        document.getElementById("mediaReadyBadge").textContent = "Video ready: " + file.name;
+      });
+
+      document.getElementById("publishPostBtn").addEventListener("click", () => {
+        const txt = document.getElementById("postText").value.trim();
+        const price = document.getElementById("postPrice").value.trim();
+        const mode = document.getElementById("postColorType").value;
+        const song = document.getElementById("postShortSong").value;
+
+        if (!txt && !price && !homePhotoData && !homeVideoBlobUrl) {
+          alert("Please write text, price, or attach a photo/video first.");
           return;
         }
 
-        const item = document.createElement("div");
-        item.className = "feed-item" + (mode === "dancing" ? " dance-bg" : "");
-        item.innerHTML =
-          "<div class='feed-head'><div><strong>" + name + "</strong><div style='font-size:12px;color:#e2e8f0;'>♪ " + chosenSong + "</div></div>" +
-          (price ? "<span class='price-pill'>" + price + "</span>" : "") +
+        const card = document.createElement("div");
+        card.className = "post-card" + (mode === "dancing" ? " dance-colors" : "");
+        card.innerHTML =
+          "<div class='post-head'><div><strong style='font-size:17px;'>" + name + "</strong><div style='font-size:13px;color:#fde047;'>♪ " + song + "</div></div>" +
+          (price ? "<span class='price-tag'>" + price + "</span>" : "") +
           "</div>" +
-          "<p style='margin:10px 0 0;font-size:14px;'>" + (text || "Shared post") + "</p>" +
-          (attachedPhoto ? "<img src='" + attachedPhoto + "' style='width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin-top:10px;' />" : "") +
-          "<div class='feed-btns'>" +
-          "<button type='button' class='btn btn-dark feed-like-btn' data-count='0'>Like (0)</button>" +
-          "<button type='button' class='btn btn-dark feed-comment-btn' data-count='0'>Comment (0)</button>" +
-          "<button type='button' class='btn btn-dark feed-share-btn'>Share</button>" +
+          "<p style='margin:10px 0 0;font-size:15px;'>" + (txt || "New post") + "</p>" +
+          (homePhotoData ? "<img src='" + homePhotoData + "' class='post-img-big' alt='Post photo' />" : "") +
+          (homeVideoBlobUrl ? "<video src='" + homeVideoBlobUrl + "' controls playsinline class='post-video-big'></video>" : "") +
+          "<div class='post-actions-3'>" +
+          "<button type='button' class='btn-lg b-dark like-action' data-n='0'>Like (0)</button>" +
+          "<button type='button' class='btn-lg b-dark comment-action' data-n='0'>Comment (0)</button>" +
+          "<button type='button' class='btn-lg b-dark share-action'>Share</button>" +
           "</div>";
 
-        document.getElementById("homeFeedList").prepend(item);
-        document.getElementById("reelActiveCaption").textContent = (text || "Shared post") + " · ♪ " + chosenSong;
-        if (price) document.getElementById("reelActivePrice").textContent = price;
+        document.getElementById("mainFeedContainer").prepend(card);
 
-        document.getElementById("postTextInput").value = "";
-        document.getElementById("postPriceInput").value = "";
-        attachedPhoto = "";
+        // Sync post to Reels viewer
+        document.getElementById("reelDescText").textContent = (txt || "New post") + " · ♪ " + song;
+        if (price) document.getElementById("reelPriceLabel").textContent = price;
+        const reelMedia = document.getElementById("reelMediaArea");
+        reelMedia.innerHTML = "";
+        if (homeVideoBlobUrl) {
+          reelMedia.innerHTML = "<video src='" + homeVideoBlobUrl + "' controls playsinline class='post-video-big'></video>";
+        } else if (homePhotoData) {
+          reelMedia.innerHTML = "<img src='" + homePhotoData + "' class='post-img-big' alt='Reel photo' />";
+        }
+
+        document.getElementById("postText").value = "";
+        document.getElementById("postPrice").value = "";
+        document.getElementById("mediaReadyBadge").textContent = "";
+        homePhotoData = "";
+        homeVideoBlobUrl = "";
       });
 
-      // Feed Like / Comment / Share
-      document.addEventListener("click", function (e) {
-        if (e.target.classList.contains("feed-like-btn")) {
-          const cur = Number(e.target.getAttribute("data-count") || 0) + 1;
-          e.target.setAttribute("data-count", String(cur));
-          e.target.textContent = "Like (" + cur + ")";
+      document.addEventListener("click", (e) => {
+        if (e.target.classList.contains("like-action")) {
+          const next = Number(e.target.getAttribute("data-n") || 0) + 1;
+          e.target.setAttribute("data-n", String(next));
+          e.target.textContent = "Like (" + next + ")";
         }
-        if (e.target.classList.contains("feed-comment-btn")) {
+        if (e.target.classList.contains("comment-action")) {
           const note = prompt("Write a comment:");
           if (note && note.trim()) {
-            const cur = Number(e.target.getAttribute("data-count") || 0) + 1;
-            e.target.setAttribute("data-count", String(cur));
-            e.target.textContent = "Comment (" + cur + ")";
+            const next = Number(e.target.getAttribute("data-n") || 0) + 1;
+            e.target.setAttribute("data-n", String(next));
+            e.target.textContent = "Comment (" + next + ")";
           }
         }
-        if (e.target.classList.contains("feed-share-btn")) {
+        if (e.target.classList.contains("share-action")) {
           if (navigator.share) navigator.share({ title: "MTRABO", url: window.location.href }).catch(() => {});
-          else alert("Link copied: " + window.location.href);
+          else alert("Share link: " + window.location.href);
         }
       });
 
-      // Live Recorder with MM:SS clock
-      const liveModal = document.getElementById("liveModal");
-      let liveStream = null;
-      let liveTimer = null;
-      let liveSecs = 0;
+      // Groups Overlay
+      const groupsOverlay = document.getElementById("groupsOverlay");
+      let joined = JSON.parse(localStorage.getItem("mtrabo_joined_groups") || '["M-Trabo Official"]');
+      let groupPhotoUrl = "";
+      let groupVideoUrl = "";
 
-      function fmtMMSS(s) {
-        const m = Math.floor(s / 60);
-        const rem = s % 60;
-        return String(m).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+      function syncGroupLabel() {
+        const g = document.getElementById("groupChoiceSelect").value;
+        const isIn = joined.includes(g);
+        document.getElementById("joinedGroupStatus").textContent = (isIn ? "Joined: " : "Not joined yet: ") + g;
+        document.getElementById("joinSelectedGroupBtn").textContent = isIn ? "Joined ✓" : "Join Group";
       }
 
-      async function openLive() {
-        liveModal.style.display = "block";
-        try {
-          if (!liveStream && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-            document.getElementById("liveCamView").srcObject = liveStream;
-          }
-        } catch (_) {}
-      }
+      document.getElementById("openGroupsTopBtn").addEventListener("click", () => {
+        syncGroupLabel();
+        groupsOverlay.style.display = "block";
+      });
+      document.getElementById("closeGroupsOverlay").addEventListener("click", () => {
+        groupsOverlay.style.display = "none";
+      });
+      document.getElementById("groupChoiceSelect").addEventListener("change", syncGroupLabel);
 
-      function closeLive() {
-        clearInterval(liveTimer);
-        liveTimer = null;
-        if (liveStream) {
-          liveStream.getTracks().forEach((t) => t.stop());
-          liveStream = null;
+      document.getElementById("joinSelectedGroupBtn").addEventListener("click", () => {
+        const g = document.getElementById("groupChoiceSelect").value;
+        if (!joined.includes(g)) {
+          joined.push(g);
+          localStorage.setItem("mtrabo_joined_groups", JSON.stringify(joined));
         }
-        liveModal.style.display = "none";
+        syncGroupLabel();
+      });
+
+      document.getElementById("groupPhotoFile").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => { groupPhotoUrl = ev.target.result || ""; };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById("groupVideoFile").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        groupVideoUrl = URL.createObjectURL(f);
+      });
+
+      document.getElementById("publishGroupPostBtn").addEventListener("click", () => {
+        const g = document.getElementById("groupChoiceSelect").value;
+        const txt = document.getElementById("groupPostText").value.trim();
+        const mode = document.getElementById("groupColorMode").value;
+        const song = document.getElementById("groupSongChoice").value;
+
+        if (!txt && !groupPhotoUrl && !groupVideoUrl) {
+          alert("Write words or choose a photo/video to post in " + g);
+          return;
+        }
+        if (!joined.includes(g)) {
+          joined.push(g);
+          localStorage.setItem("mtrabo_joined_groups", JSON.stringify(joined));
+          syncGroupLabel();
+        }
+
+        const item = document.createElement("div");
+        item.className = "post-card" + (mode === "dancing" ? " dance-colors" : "");
+        item.innerHTML =
+          "<strong style='font-size:16px;'>" + g + " · " + name + "</strong>" +
+          "<div style='font-size:13px;color:#fde047;margin-top:3px;'>♪ " + song + "</div>" +
+          "<p style='margin:8px 0 0;font-size:15px;'>" + (txt || "Shared in " + g) + "</p>" +
+          (groupPhotoUrl ? "<img src='" + groupPhotoUrl + "' class='post-img-big' alt='Group photo' />" : "") +
+          (groupVideoUrl ? "<video src='" + groupVideoUrl + "' controls playsinline class='post-video-big'></video>" : "");
+
+        document.getElementById("groupPostsFeed").prepend(item);
+        document.getElementById("groupPostText").value = "";
+        groupPhotoUrl = "";
+        groupVideoUrl = "";
+      });
+
+      // Full-screen Live Recorder with MM:SS & Switch Camera
+      const liveOverlay = document.getElementById("liveOverlay");
+      let activeStream = null;
+      let facingMode = "user";
+      let timerId = null;
+      let secs = 0;
+
+      function fmtMMSS(total) {
+        const m = Math.floor(total / 60);
+        const s = total % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
       }
 
-      document.getElementById("liveRecBtn").addEventListener("click", openLive);
-      document.getElementById("closeLiveModalBtn").addEventListener("click", closeLive);
+      async function startCamera(mode) {
+        if (activeStream) {
+          activeStream.getTracks().forEach((t) => t.stop());
+          activeStream = null;
+        }
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            activeStream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: mode },
+              audio: true
+            });
+            document.getElementById("liveFullVideo").srcObject = activeStream;
+          } catch (_) {
+            document.getElementById("liveDurationNote").textContent =
+              "Camera access unavailable on this browser; timer still counts MM:SS.";
+          }
+        }
+      }
 
-      document.getElementById("startLiveRecBtn").addEventListener("click", function () {
-        liveSecs = 0;
-        document.getElementById("liveTimerClock").textContent = "00:00";
-        document.getElementById("liveStatusText").textContent = "RECORDING LIVE...";
-        document.getElementById("startLiveRecBtn").disabled = true;
-        document.getElementById("stopLiveRecBtn").disabled = false;
-        liveTimer = setInterval(function () {
-          liveSecs += 1;
-          document.getElementById("liveTimerClock").textContent = fmtMMSS(liveSecs);
+      document.getElementById("openLiveFullBtn").addEventListener("click", async () => {
+        liveOverlay.style.display = "block";
+        await startCamera(facingMode);
+      });
+
+      document.getElementById("switchCameraBtn").addEventListener("click", async () => {
+        facingMode = facingMode === "user" ? "environment" : "user";
+        await startCamera(facingMode);
+        document.getElementById("liveDurationNote").textContent =
+          "Switched camera (" + (facingMode === "user" ? "Front" : "Back") + ").";
+      });
+
+      document.getElementById("liveStartActionBtn").addEventListener("click", () => {
+        secs = 0;
+        document.getElementById("liveClockDisplay").textContent = "00:00";
+        document.getElementById("liveBadgeTitle").textContent = "RECORDING LIVE...";
+        document.getElementById("liveStartActionBtn").disabled = true;
+        document.getElementById("liveStopActionBtn").disabled = false;
+        timerId = setInterval(() => {
+          secs += 1;
+          document.getElementById("liveClockDisplay").textContent = fmtMMSS(secs);
         }, 1000);
       });
 
-      document.getElementById("stopLiveRecBtn").addEventListener("click", function () {
-        clearInterval(liveTimer);
-        liveTimer = null;
-        const stamp = fmtMMSS(liveSecs);
-        document.getElementById("liveStatusText").textContent = "RECORDED (" + stamp + ")";
-        document.getElementById("liveTimerNote").textContent = "Recorded time: " + stamp + " (" + liveSecs + " seconds).";
-        document.getElementById("startLiveRecBtn").disabled = false;
-        document.getElementById("stopLiveRecBtn").disabled = true;
+      document.getElementById("liveStopActionBtn").addEventListener("click", () => {
+        clearInterval(timerId);
+        timerId = null;
+        const doneClock = fmtMMSS(secs);
+        document.getElementById("liveBadgeTitle").textContent = "RECORDED (" + doneClock + ")";
+        document.getElementById("liveDurationNote").textContent =
+          "Recorded duration: " + doneClock + " (" + secs + " seconds).";
+        document.getElementById("liveStartActionBtn").disabled = false;
+        document.getElementById("liveStopActionBtn").disabled = true;
       });
 
-      // Reels Modal
-      const reelsModal = document.getElementById("reelsModal");
-      document.getElementById("openReelsBtn").addEventListener("click", function () {
-        reelsModal.style.display = "block";
+      document.getElementById("closeLiveOverlayBtn").addEventListener("click", () => {
+        clearInterval(timerId);
+        timerId = null;
+        if (activeStream) {
+          activeStream.getTracks().forEach((t) => t.stop());
+          activeStream = null;
+        }
+        liveOverlay.style.display = "none";
       });
-      document.getElementById("closeReelsModalBtn").addEventListener("click", function () {
-        reelsModal.style.display = "none";
+
+      // Reels Overlay
+      const reelsOverlay = document.getElementById("reelsOverlay");
+      document.getElementById("openReelsTopBtn").addEventListener("click", () => {
+        reelsOverlay.style.display = "block";
       });
-      document.getElementById("reelTopLike").addEventListener("click", function () {
-        const el = document.getElementById("reelTopLikeN");
+      document.getElementById("closeReelsOverlayBtn").addEventListener("click", () => {
+        reelsOverlay.style.display = "none";
+      });
+
+      document.getElementById("rLikeTop").addEventListener("click", () => {
+        const el = document.getElementById("rLikeN");
         el.textContent = String((parseInt(el.textContent, 10) || 1) + 1) + "K";
       });
-      document.getElementById("reelTopComment").addEventListener("click", function () {
+      document.getElementById("rCommentTop").addEventListener("click", () => {
         const c = prompt("Write a comment:");
         if (c && c.trim()) {
-          const el = document.getElementById("reelTopCommentN");
+          const el = document.getElementById("rCommentN");
           el.textContent = String((parseInt(el.textContent, 10) || 0) + 1);
         }
       });
-      document.getElementById("reelTopShare").addEventListener("click", function () {
-        const el = document.getElementById("reelTopShareN");
+      document.getElementById("rShareTop").addEventListener("click", () => {
+        const el = document.getElementById("rShareN");
         el.textContent = String((parseInt(el.textContent, 10) || 0) + 1);
       });
-      document.getElementById("reelTopSave").addEventListener("click", function () {
-        const el = document.getElementById("reelTopSaveN");
+      document.getElementById("rSaveTop").addEventListener("click", () => {
+        const el = document.getElementById("rSaveN");
         el.textContent = String((parseInt(el.textContent, 10) || 0) + 1);
       });
-      document.getElementById("reelBuyNowBtn").addEventListener("click", function () {
-        alert("Order started for " + name + ".");
+      document.getElementById("reelBuyActionBtn").addEventListener("click", () => {
+        alert("Order started with " + bizName + " for " + name + ".");
       });
     })();
   </script>
